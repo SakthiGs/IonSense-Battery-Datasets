@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15",
+  "updated": "2026-11-22",
   "note": "Datasets and studies added to IonSense, by the day they first appeared in the catalogue.",
   "new_datasets": {
     "bath-tempest-lfp-280ah-700cycle": "2026-10-31",
@@ -99,12 +99,12 @@
         {
           "datasets": [
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
-            },
-            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
             }
           ],
           "title": "Accurate battery lifetime prediction across diverse aging conditions with deep learning",
@@ -131,12 +131,12 @@
         {
           "datasets": [
             {
-              "id": "randomized-battery-usage-data-set-nasa",
-              "name": "Randomized Battery Usage Data Set (NASA)"
-            },
-            {
               "id": "unibo-powertools-dataset",
               "name": "UNIBO Powertools Dataset"
+            },
+            {
+              "id": "randomized-battery-usage-data-set-nasa",
+              "name": "Randomized Battery Usage Data Set (NASA)"
             }
           ],
           "title": "To Charge or to Sell? EV Pack Useful Life Estimation via LSTMs, CNNs, and Autoencoders",
@@ -441,20 +441,20 @@
         {
           "datasets": [
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
-            },
-            {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
+              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
+              "name": "XJTU Battery Degradation Dataset"
             },
             {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
-              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
-              "name": "XJTU Battery Degradation Dataset"
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
+            },
+            {
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             }
           ],
           "title": "Battery health prognosis using Physics-informed neural network with Quantum Feature mapping",
@@ -465,8 +465,8 @@
         {
           "datasets": [
             {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
               "id": "data-driven-capacity-estimation-from-voltage-relaxation",
@@ -477,8 +477,8 @@
               "name": "XJTU Battery Degradation Dataset"
             },
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             }
           ],
           "title": "Coupled Quantum Reservoir Features for Multi-Chemistry Battery State-of-Health Estimation",
@@ -489,16 +489,16 @@
         {
           "datasets": [
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
-            },
-            {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
             },
             {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
               "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
@@ -513,12 +513,12 @@
         {
           "datasets": [
             {
-              "id": "calce-battery-data",
-              "name": "CALCE Battery Data (University of Maryland)"
-            },
-            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
+              "id": "calce-battery-data",
+              "name": "CALCE Battery Data (University of Maryland)"
             },
             {
               "id": "nasa-battery-data-set",
@@ -533,16 +533,16 @@
         {
           "datasets": [
             {
-              "id": "calce-battery-data",
-              "name": "CALCE Battery Data (University of Maryland)"
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
+              "id": "calce-battery-data",
+              "name": "CALCE Battery Data (University of Maryland)"
             }
           ],
           "title": "Quantum-Enhanced Recurrent Neural Networks via Variational Quantum Gating for Battery State of Health Prediction",
@@ -553,12 +553,12 @@
         {
           "datasets": [
             {
-              "id": "tum-commercial-aging",
-              "name": "Experimental Degradation Study of Commercial Li-Ion Cells"
-            },
-            {
               "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
               "name": "Discovery Learning Predicts Battery Cycle Life from Minimal Experiments"
+            },
+            {
+              "id": "tum-commercial-aging",
+              "name": "Experimental Degradation Study of Commercial Li-Ion Cells"
             }
           ],
           "title": "Discovery Learning predicts battery cycle life from minimal experiments",
