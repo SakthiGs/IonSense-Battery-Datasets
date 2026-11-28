@@ -1,6 +1,6 @@
 # IonSense — Battery Research Dataset Finder
 
-![IonSense — Battery Research Dataset Finder: 106 indexed resources in 9 categories](battery_banner_106.svg)
+![IonSense — Battery Research Dataset Finder: 109 indexed resources in 9 categories](battery_banner_106.svg)
 
 **Discover battery research resources across electric mobility, stationary energy storage, laboratory testing, diagnostics, safety, recycling, and specialised applications.**
 
@@ -10,7 +10,7 @@
 
 IonSense is a **curated discovery catalogue**, not an EV-only dataset collection and not a host of third-party data. It helps researchers locate and compare links to battery datasets and associated research resources, then navigate to the original publishers and authors.
 
-The current index contains **106 entries in 9 research categories**. It covers real-world battery telemetry, experimental cell testing, electrochemical characterisation, imaging, second-life studies, synthetic data and certain related code or model resources. **An indexed record does not automatically mean a downloadable or independently verified dataset.**
+The current index contains **109 entries in 9 research categories**. It covers real-world battery telemetry, experimental cell testing, electrochemical characterisation, imaging, second-life studies, synthetic data and certain related code or model resources. **An indexed record does not automatically mean a downloadable or independently verified dataset.**
 
 ## What you can do
 
@@ -19,7 +19,7 @@ The current index contains **106 entries in 9 research categories**. It covers r
 - **Explore coverage** by research task and catalogue category; switch among cards, table, and coverage views.
 - **Export a research manifest** for all matching records as timestamped JSON, including the applied search and filters, original source URLs, citation references, licence fields, and known cohort-relationship cautions. The export is a *metadata snapshot*, not an independent dataset or a reproducibility certificate.
 - **Inspect related datasets** when source records share a portal, one collection hosts another, or a study reports reusing aged cells. Curated relationships appear in dataset detail panels and as warnings when comparing linked records; unlisted relationships have not been audited.
-- **See Phase 2 audit status on all 106 entries**, including source-review evidence, local-file inspection status, historical landing-page checks and original-provider authentication. Fifteen records have source-level reviews; only three have locally inspected file subsets. **None has a complete original-publisher-authenticated audit.**
+- **See Phase 2 audit status on the original 106 entries**, including source-review evidence, local-file inspection status, historical landing-page checks and original-provider authentication. Fifteen records have source-level reviews; only three have locally inspected file subsets. **None has a complete original-publisher-authenticated audit.**
 - **Inspect a Data Readiness Passport** for every indexed resource. Eight dimensions separate source-reviewed evidence, desk audits, catalogue-only claims, known cautions and unassessed fields. Export any passport as JSON; research-manifest exports include the relevant passports.
 - **Inspect metadata coverage** for each search or filter result: chemistry labels reviewed against sources, records with licence metadata, and resources with an identified application domain. These counts describe catalogue documentation, not independently verified data access.
 - **Review pending candidates** using the open GitHub Issues queue; discovered suggestions are not included in the catalogue until curated.
@@ -28,9 +28,9 @@ The current index contains **106 entries in 9 research categories**. It covers r
 
 ## Data Readiness Passports (initial metadata-only snapshot)
 
-Every one of the **106 indexed resources** now has a passport in its detail view. Each passport covers identity/provenance, data-file accessibility, measurements, chemistry, ground-truth labels/tasks, cohort independence, licensing and reproducibility. Individual passports and filtered research manifests can be downloaded as JSON.
+Each of the **original 106 indexed resources** has a passport in its detail view. Each passport covers identity/provenance, data-file accessibility, measurements, chemistry, ground-truth labels/tasks, cohort independence, licensing and reproducibility. Individual passports and filtered research manifests can be downloaded as JSON.
 
-**Do not interpret these as 106 fully verified datasets.** The initial passports were generated from existing catalogue fields, 58 previously source-reviewed chemistry annotations, 13 existing knee desk audits, and three documented relationships affecting six records. None of the 106 original data access records has been marked as file-downloaded or verified; the code/model/paper/portal entries are not automatically raw datasets. Missing checks are deliberately shown as **Not assessed**, not as failures or implicit approvals.
+**Do not interpret the existing 106 passports as fully verified datasets.** The initial passports were generated from existing catalogue fields, 58 previously source-reviewed chemistry annotations, 13 existing knee desk audits, and three documented relationships affecting six records. None of the 106 original data access records has been marked as file-downloaded or verified; the code/model/paper/portal entries are not automatically raw datasets. Missing checks are deliberately shown as **Not assessed**, not as failures or implicit approvals.
 
 See the [readiness assessment rubric and future verification protocol](docs/READINESS_METHOD.md). Researchers must verify original files, labels, reuse terms and cell-level independence before training and reporting benchmarks.
 
@@ -46,14 +46,16 @@ See the [readiness assessment rubric and future verification protocol](docs/READ
 |---|---:|
 | Field & Real-World | 12 |
 | Safety & Failure | 7 |
-| Lab Aging & Degradation | 45 |
-| State Estimation & Health Monitoring | 16 |
+| Lab Aging & Degradation | 46 |
+| State Estimation & Health Monitoring | 17 |
 | Electrochemical Characterisation | 8 |
 | Battery Imaging | 2 |
 | Second-Life & Recycling | 3 |
 | Aerospace & Specialised | 7 |
-| Synthetic & Derived Battery Datasets | 6 |
-| **Total** | **106** |
+| Synthetic & Derived Battery Datasets | 7 |
+| **Total** | **109** |
+
+**Catalogue additions (28 November 2026):** Three publisher-sourced records were added: [symmetric bipolar-pulse battery capacity diagnostics](https://zenodo.org/records/23634967) (709 candidate cells), [NASA RW9–RW11 derived event-level SOH features](https://zenodo.org/records/23180066) (141,455 events; not a new independent source cohort), and [Offenburg 180 Ah LFP stationary-storage ageing](https://zenodo.org/records/22939281) (12 cells). Their publisher landing pages were inspected; original files and cohort independence have not been independently validated. **The Phase 2 audit register and readiness passports still cover the original 106 records and require regeneration for these three additions.**
 
 **Newly source-reviewed (14 November 2026):** [Bayreuth three-electrode NMC/graphite ageing with degradation-mode and impedance labels](https://doi.org/10.57880/rdspace-ubt-54) (9 months, 11 checkups, CC BY-SA 4.0) and [RWTH Aachen NMC622 EIS/SOH under variable ageing conditions](https://doi.org/10.18154/RWTH-2026-10225) (published raw EIS and cycling data, CC BY 4.0). Neither is represented as a validated knee-onset benchmark; original files and cell-level IDs still need auditing.
 
