@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-11-28",
   "note": "When each dataset was first made public, from the hosting repository. 'Project created' and 'Repository created' are used where the host records no release date.",
   "datasets": {
     "a-cross-scale-framework-for-evaluating-flexibility-values-of-battery-and-fuel-cell-evs": {
@@ -325,6 +325,18 @@
       "checked_by_person": true,
       "url": "https://data.nasa.gov/dataset/li-ion-battery-aging-datasets"
     },
+    "nasa-rw9-rw11-processed-soh-2026": {
+      "date": "2026-10-06",
+      "source": "DataCite record for doi:10.5281/zenodo.23180065",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.23180065"
+    },
+    "offenburg-large-format-lfp-aging-2026": {
+      "date": "2026-08-19",
+      "source": "DataCite record for doi:10.5281/zenodo.22010995",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.22010995"
+    },
     "online-fault-zenodo": {
       "date": "2024-02-14",
       "source": "DataCite record for doi:10.5281/zenodo.10656499",
@@ -453,6 +465,12 @@
       "date": "2024-11-11",
       "source": "OSF project ju325",
       "kind": "Project created"
+    },
+    "symmetric-bipolar-pulse-capacity-2026": {
+      "date": "2026-03-22",
+      "source": "DataCite record for doi:10.5281/zenodo.19163862",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.19163862"
     },
     "synthetic-duty-cycles-from-real-world-autonomous-ev-driving": {
       "date": "2023-03-30",
