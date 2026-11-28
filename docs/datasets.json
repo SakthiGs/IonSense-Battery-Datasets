@@ -3915,5 +3915,106 @@
     "application_domains": [],
     "license": "CC BY 4.0",
     "dataset_kind": "Experimental"
+  },
+  {
+    "id": "symmetric-bipolar-pulse-capacity-2026",
+    "name": "Symmetric Bipolar Pulse Perturbations for Battery Capacity Loss (2026)",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "Multiple / mixed",
+    "tasks": [
+      "SOH estimation",
+      "Capacity estimation",
+      "Degradation analysis"
+    ],
+    "source": "Chalmers University of Technology / Tsinghua University / Xiamen Lijing New Energy",
+    "scale": "709 candidate cells across 9 groups; 673-cell manuscript cohort",
+    "description": "Retired lithium-ion cell bipolar-pulse measurements, raw test workbooks, processed electrochemical-reversibility and resistance features, and reference model outputs. The published v2 package includes an additional raw workbook completing the 709-cell source inventory.",
+    "url": "https://zenodo.org/records/23634967",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Voltage",
+      "Current",
+      "Capacity"
+    ],
+    "notes": "Publisher metadata reviewed 2026-11-28. Raw files total roughly 27 GB; the 673-cell manuscript cohort is a selected subset, not an independent sample. File contents and independent SOH labels have not been audited.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "needs_source_verification",
+    "application_domains": [],
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.23634967"
+  },
+  {
+    "id": "nasa-rw9-rw11-processed-soh-2026",
+    "name": "NASA RW9–RW11 Processed Event-Level SOH Dataset (2026)",
+    "category": "Synthetic & Derived Battery Datasets",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "SOH estimation",
+      "Capacity estimation"
+    ],
+    "source": "Nimri, Renteria and Kohtz / NASA PCoE (original data)",
+    "scale": "141,455 processed events across 3 source cells (RW9–RW11)",
+    "description": "Event-level derived features and diagnostic SOH/capacity targets extracted from NASA randomized battery usage data; includes 34 columns and associated extraction and quality-control documentation.",
+    "url": "https://zenodo.org/records/23180066",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Voltage",
+      "Current",
+      "Capacity",
+      "Energy"
+    ],
+    "notes": "Derivative of existing NASA Randomized Battery Usage source already in the catalogue; not an independent three-cell cohort. Reference-discharge capacity and SOH targets must never be used as input features. Source landing page reviewed 2026-11-28; archive not independently inspected.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "needs_source_verification",
+    "application_domains": [],
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.23180066"
+  },
+  {
+    "id": "offenburg-large-format-lfp-aging-2026",
+    "name": "Offenburg Large-Format LFP Stationary Storage Calendar and Cycle Ageing (2026)",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "LFP",
+    "tasks": [
+      "Degradation analysis",
+      "Capacity estimation"
+    ],
+    "source": "Offenburg University of Applied Sciences",
+    "scale": "12 commercial 180 Ah LFP cells; up to 1,500 cycles and ~850 calendar days",
+    "description": "Large-format lithium iron phosphate stationary-storage cell data from calendar and cycle ageing at 35 and 50 °C, with checkups, cycling records and differential-voltage-based degradation-mode analyses.",
+    "url": "https://zenodo.org/records/22939281",
+    "paper": "https://doi.org/10.1016/j.est.2025.116774",
+    "access": "Open landing page",
+    "signals": [
+      "Voltage",
+      "Current",
+      "Capacity",
+      "Cycling data"
+    ],
+    "notes": "2026 Zenodo v1.1 release; cites 2025 journal study. Published raw checkups and cycling MATLAB data; source landing page reviewed 2026-11-28, original archive not independently inspected. Cite both paper and Zenodo record.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "LFP"
+    ],
+    "chemistry_review_status": "source_verified",
+    "application_domains": [
+      "Stationary energy storage"
+    ],
+    "license": "CC BY 4.0",
+    "doi": "10.5281/zenodo.22939281",
+    "chemistry_evidence_url": "https://zenodo.org/records/22939281",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://zenodo.org/records/22939281",
+      "note": "Publisher states commercial 180 Ah stationary-storage lithium iron phosphate cells."
+    }
   }
 ]
