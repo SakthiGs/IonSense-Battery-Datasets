@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22",
+  "updated": "2026-11-28",
   "note": "Datasets and studies added to IonSense, by the day they first appeared in the catalogue.",
   "new_datasets": {
     "bath-tempest-lfp-280ah-700cycle": "2026-10-31",
@@ -7,13 +7,34 @@
     "birmingham-lfp-crate-cycle-ageing-2026": "2026-10-31",
     "chalmers-pybamm-nmc811-cracking-knees": "2026-10-30",
     "icformer-two-real-lfp-knee-cells": "2026-10-30",
+    "nasa-rw9-rw11-processed-soh-2026": "2026-11-28",
+    "offenburg-large-format-lfp-aging-2026": "2026-11-28",
     "rwth-nmc622-eis-soh-aging-2026": "2026-11-14",
     "samsung-inr18650-30q-knee-point-aging": "2026-10-30",
     "snu-dynamic-charging-rul-130cells": "2026-10-30",
     "snu-lg-mj1-spatial-degradation-81cells": "2026-10-30",
-    "stanford-aging-matrix-nca-363": "2026-10-31"
+    "stanford-aging-matrix-nca-363": "2026-10-31",
+    "symmetric-bipolar-pulse-capacity-2026": "2026-11-28"
   },
   "events": [
+    {
+      "date": "2026-11-28",
+      "type": "datasets",
+      "items": [
+        {
+          "id": "nasa-rw9-rw11-processed-soh-2026",
+          "name": "NASA RW9–RW11 Processed Event-Level SOH Dataset (2026)"
+        },
+        {
+          "id": "offenburg-large-format-lfp-aging-2026",
+          "name": "Offenburg Large-Format LFP Stationary Storage Calendar and Cycle Ageing (2026)"
+        },
+        {
+          "id": "symmetric-bipolar-pulse-capacity-2026",
+          "name": "Symmetric Bipolar Pulse Perturbations for Battery Capacity Loss (2026)"
+        }
+      ]
+    },
     {
       "date": "2026-11-14",
       "type": "datasets",
@@ -99,12 +120,12 @@
         {
           "datasets": [
             {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
-            },
-            {
               "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
               "name": "HUST Battery Dataset (77 LFP cells)"
+            },
+            {
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             }
           ],
           "title": "Accurate battery lifetime prediction across diverse aging conditions with deep learning",
@@ -441,16 +462,16 @@
         {
           "datasets": [
             {
-              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
-              "name": "XJTU Battery Degradation Dataset"
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
+              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
+              "name": "XJTU Battery Degradation Dataset"
             },
             {
               "id": "data-driven-capacity-estimation-from-voltage-relaxation",
@@ -469,12 +490,12 @@
               "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
-            },
-            {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
+            },
+            {
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
               "id": "early-cycle-life",
@@ -489,12 +510,12 @@
         {
           "datasets": [
             {
-              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
-              "name": "XJTU Battery Degradation Dataset"
-            },
-            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
+              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
+              "name": "XJTU Battery Degradation Dataset"
             },
             {
               "id": "data-driven-capacity-estimation-from-voltage-relaxation",
@@ -513,16 +534,16 @@
         {
           "datasets": [
             {
+              "id": "nasa-battery-data-set",
+              "name": "NASA Battery Data Set"
+            },
+            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
               "id": "calce-battery-data",
               "name": "CALCE Battery Data (University of Maryland)"
-            },
-            {
-              "id": "nasa-battery-data-set",
-              "name": "NASA Battery Data Set"
             }
           ],
           "title": "Multi-dataset battery health prediction model for sustainable electric vehicle systems using quantum machine learning",
@@ -617,12 +638,12 @@
         {
           "datasets": [
             {
-              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
-              "name": "XJTU Battery Degradation Dataset"
-            },
-            {
               "id": "nasa-battery-data-set",
               "name": "NASA Battery Data Set"
+            },
+            {
+              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
+              "name": "XJTU Battery Degradation Dataset"
             }
           ],
           "title": "State of health estimation for lithium-ion batteries based on transferable long short-term memory optimized using Harris hawk algorithm",
