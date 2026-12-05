@@ -860,7 +860,7 @@ let data = [], results = [], categoryOrder = [];
 let RELATIONS = [];  /* Curated provenance relationships. Unlisted pairs have not been assessed. */
 let PASSPORTS = {}, PASSPORT_META = {};  /* Conservative metadata-only readiness evidence for all records. */
 let PHASE2 = {}; /* Initial 15 original-source documentation reviews. */
-let ALL_PHASE2 = {}; /* Full 106-record evidence ledger. No complete provider-authenticated audits yet. */
+let ALL_PHASE2 = {}; /* Full catalogue evidence ledger. No complete provider-authenticated audits yet. */
 const phase2AuditOf = d => ALL_PHASE2[d.id] || null;
 let FILE_EVIDENCE = {}; /* Local copy byte inspections; not original-provider checksum matches. */
 const localEvidenceOf = d => FILE_EVIDENCE[d.id] || null;

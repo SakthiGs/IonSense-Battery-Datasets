@@ -43,7 +43,7 @@ jobs:
         run: python scripts/validate_phase2_source_audit.py
       - name: Validate local file evidence record and publisher-checksum caveats
         run: python scripts/validate_phase2_file_evidence.py
-      - name: Validate all 106 source/file evidence statuses
+      - name: Validate all indexed source/file evidence statuses
         run: python scripts/validate_phase2_all_resources.py
       - name: Test offline archive inventory without claiming actual dataset verification
         run: |

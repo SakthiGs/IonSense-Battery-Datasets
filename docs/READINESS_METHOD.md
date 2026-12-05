@@ -1,6 +1,6 @@
 # IonSense Data Readiness Passports — methodology (v1)
 
-**Scope:** 106 indexed *resources* in the IonSense catalogue, including datasets, data portals, code, publications and models. A passport exists for each record but does **not** certify that each resource contains an independently downloadable dataset. The v1 passport snapshot was produced on 15 November 2026.
+**Scope:** 109 indexed *resources* in the IonSense catalogue, including datasets, data portals, code, publications and models. A passport exists for each record but does **not** certify that each resource contains an independently downloadable dataset. The v1 passport snapshot was produced on 15 November 2026 and extended to all 109 entries on 5 December 2026.
 
 ## Purpose
 
@@ -28,7 +28,7 @@ The eight independent dimensions are:
 | `not_assessed` | The property is not sufficiently checked. | Evidence that the property is absent or unsuitable |
 | `not_applicable` | The question does not apply to this resource type. | Failure |
 
-**Important:** No passport field is marked `file_verified` in v1. All 106 records carry `access_status: not_checked` in the source catalogue. A reachable URL or published paper is **not** evidence that data files were downloaded, reusable, or independently tested.
+**Important:** No passport field is marked `file_verified` in v1. All 109 records carry `access_status: not_checked` in the source catalogue. A reachable URL or published paper is **not** evidence that data files were downloaded, reusable, or independently tested.
 
 The initial passports are a **conservative metadata snapshot derived from existing records**, not 106 new primary-source audits. The 58 source-reviewed chemistry entries and 13 desk-reviewed knee entries reuse prior source work, and the three provenance links in `relationships.json` currently affect six record passports. Other unlisted relationships remain unassessed.
 
