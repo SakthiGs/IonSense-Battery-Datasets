@@ -7,6 +7,10 @@ on:
       - docs/datasets.json
       - docs/relationships.json
       - docs/index.html
+      - docs/datasets/**
+      - docs/sitemap.xml
+      - docs/catalogue.css
+      - scripts/build_seo_pages.mjs
       - scripts/validate_relationships.py
       - .github/workflows/validate-relationships.yml
   pull_request:
@@ -14,6 +18,10 @@ on:
       - docs/datasets.json
       - docs/relationships.json
       - docs/index.html
+      - docs/datasets/**
+      - docs/sitemap.xml
+      - docs/catalogue.css
+      - scripts/build_seo_pages.mjs
       - scripts/validate_relationships.py
   workflow_dispatch:
 
@@ -33,14 +41,19 @@ jobs:
       - name: Check inline dashboard JavaScript syntax
         run: |
           python - <<'PY'
-          import re
+          import re, json
           from pathlib import Path
           html = Path("docs/index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\s[^>]*)?>([\s\S]*?)</script>", html)
-          for i, source in enumerate(scripts):
+          scripts = re.findall(r"<script(\s[^>]*)?>([\s\S]*?)</script>", html)
+          for i, (attrs, source) in enumerate(scripts):
+              if re.search(r"""\btype\s*=\s*[\x27"]application/ld\+json[\x27"]""", attrs):
+                  json.loads(source)
+                  continue
               if not source.strip():
                   continue
               Path(f"/tmp/ionsense-inline-{i}.js").write_text(source, encoding="utf-8")
           print(f"Found {len(scripts)} inline scripts")
           PY
           for f in /tmp/ionsense-inline-*.js; do node --check "$f"; done
+      - name: Check generated SEO pages and sitemap
+        run: node scripts/build_seo_pages.mjs --check
