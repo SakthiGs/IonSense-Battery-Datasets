@@ -2,13 +2,169 @@
   "updated": "2026-12-06",
   "note": "Datasets and studies added to IonSense, by the day they first appeared in the catalogue.",
   "new_datasets": {
+    "alkali-metal-electrolyte-response": "2026-12-06",
+    "aspilsan-eight-cell-eis-ici": "2026-12-06",
+    "aurora-robotic-battery-data": "2026-12-06",
     "bayreuth-three-electrode-degradation-modes-2026": "2026-11-14",
+    "dielectrophoretic-electrode-sorting": "2026-12-06",
+    "digibat-discovery-benchmark": "2026-12-06",
+    "dry-coating-nmc-extrusion": "2026-12-06",
+    "electroacoustic-impedance-deformation": "2026-12-06",
+    "ev-weld-quality-images": "2026-12-06",
+    "futuram-battery-compositions": "2026-12-06",
+    "kit-electrolyte-5035": "2026-12-06",
+    "lco-available-power-measurements": "2026-12-06",
+    "mit-polymer-electrolyte-discovery": "2026-12-06",
+    "na-electrolyte-active-learning": "2026-12-06",
+    "na-electrolyte-additives": "2026-12-06",
+    "na-ion-cold-start": "2026-12-06",
+    "na-ion-hierarchical-soc": "2026-12-06",
+    "na-ion-high-throughput-formation": "2026-12-06",
+    "na-ion-reference-pouch": "2026-12-06",
+    "na-metal-chloride-cycling": "2026-12-06",
+    "na-storage-solvent-cointercalation": "2026-12-06",
     "nasa-rw9-rw11-processed-soh-2026": "2026-11-28",
     "offenburg-large-format-lfp-aging-2026": "2026-11-28",
+    "printed-electrode-quality-images": "2026-12-06",
+    "ptma-organic-cells": "2026-12-06",
+    "rapid-impedance-relaxation": "2026-12-06",
+    "reused-battery-deep-sorting": "2026-12-06",
     "rwth-nmc622-eis-soh-aging-2026": "2026-11-14",
-    "symmetric-bipolar-pulse-capacity-2026": "2026-11-28"
+    "semisolid-module-normal-operation": "2026-12-06",
+    "separator-quality-control-data": "2026-12-06",
+    "silicon-burnout-60cells": "2026-12-06",
+    "sodium-solid-state-interlayers": "2026-12-06",
+    "sulfide-solid-state-regulators": "2026-12-06",
+    "symmetric-bipolar-pulse-capacity-2026": "2026-11-28",
+    "thermal-electrochemical-parameterisation": "2026-12-06"
   },
   "events": [
+    {
+      "date": "2026-12-06",
+      "type": "datasets",
+      "items": [
+        {
+          "id": "alkali-metal-electrolyte-response",
+          "name": "Alkali Metal Electrochemical Response in Liquid Electrolytes"
+        },
+        {
+          "id": "sodium-solid-state-interlayers",
+          "name": "Anode-Free Sodium Solid-State Interlayer Measurements"
+        },
+        {
+          "id": "aspilsan-eight-cell-eis-ici",
+          "name": "Aspilsan NMC622 Ageing — EIS and ICI"
+        },
+        {
+          "id": "aurora-robotic-battery-data",
+          "name": "Aurora Autonomous Robotic Battery Materials Platform"
+        },
+        {
+          "id": "separator-quality-control-data",
+          "name": "Battery Separator Quality Control — Example Data"
+        },
+        {
+          "id": "digibat-discovery-benchmark",
+          "name": "DIGIBAT Discovery Benchmark"
+        },
+        {
+          "id": "reused-battery-deep-sorting",
+          "name": "Deep Sorting of Reused Batteries — 86 Cells"
+        },
+        {
+          "id": "ev-weld-quality-images",
+          "name": "EV Battery Weld Surface Defect Images"
+        },
+        {
+          "id": "electroacoustic-impedance-deformation",
+          "name": "Electrical and Acoustic Impedance with Cell Deformation"
+        },
+        {
+          "id": "dielectrophoretic-electrode-sorting",
+          "name": "Electrode Material Sorting by Dielectrophoresis"
+        },
+        {
+          "id": "futuram-battery-compositions",
+          "name": "FutuRaM Battery Material Composition Data"
+        },
+        {
+          "id": "na-ion-high-throughput-formation",
+          "name": "High-Throughput Sodium-Ion Formation and Cycling"
+        },
+        {
+          "id": "dry-coating-nmc-extrusion",
+          "name": "Industrial Dry Coating of NMC Electrodes"
+        },
+        {
+          "id": "kit-electrolyte-5035",
+          "name": "KIT/Jülich Electrolyte Conductivity — 5,035 Experiments"
+        },
+        {
+          "id": "lco-available-power-measurements",
+          "name": "LCO Pouch Cell Available Power Measurements"
+        },
+        {
+          "id": "mit-polymer-electrolyte-discovery",
+          "name": "MIT Autonomous Polymer Electrolyte Discovery"
+        },
+        {
+          "id": "ptma-organic-cells",
+          "name": "PTMA Organic Battery Cell Design Dataset"
+        },
+        {
+          "id": "printed-electrode-quality-images",
+          "name": "Printed Electrode Surface Quality Images"
+        },
+        {
+          "id": "rapid-impedance-relaxation",
+          "name": "Rapid Impedance Extraction from Relaxation Signals"
+        },
+        {
+          "id": "semisolid-module-normal-operation",
+          "name": "Semi-Solid-State Module Thermal and Electrical Measurements"
+        },
+        {
+          "id": "silicon-burnout-60cells",
+          "name": "Silicon Burn-Out Diagnostics — 60 Pouch Cells"
+        },
+        {
+          "id": "na-electrolyte-additives",
+          "name": "Sodium Battery Electrolyte Additive Dataset"
+        },
+        {
+          "id": "na-electrolyte-active-learning",
+          "name": "Sodium Electrolyte Active Learning"
+        },
+        {
+          "id": "na-storage-solvent-cointercalation",
+          "name": "Sodium Storage and Solvent Co-Intercalation"
+        },
+        {
+          "id": "na-ion-hierarchical-soc",
+          "name": "Sodium-Ion Hierarchical SOC Estimation"
+        },
+        {
+          "id": "na-ion-reference-pouch",
+          "name": "Sodium-Ion Reference System — Powder to Pouch Cell"
+        },
+        {
+          "id": "na-ion-cold-start",
+          "name": "Sodium-Ion and Lead-Acid Cold-Start Comparison"
+        },
+        {
+          "id": "na-metal-chloride-cycling",
+          "name": "Sodium-Metal Chloride Cell and Module Cycling"
+        },
+        {
+          "id": "sulfide-solid-state-regulators",
+          "name": "Sulfide Solid-State Electrolyte Interfacial Regulators"
+        },
+        {
+          "id": "thermal-electrochemical-parameterisation",
+          "name": "Thermal–Electrochemical Battery Parameterisation"
+        }
+      ]
+    },
     {
       "date": "2026-11-28",
       "type": "datasets",
@@ -144,12 +300,12 @@
         {
           "datasets": [
             {
-              "id": "unibo-powertools-dataset",
-              "name": "UNIBO Powertools Dataset"
-            },
-            {
               "id": "randomized-battery-usage-data-set-nasa",
               "name": "Randomized Battery Usage Data Set (NASA)"
+            },
+            {
+              "id": "unibo-powertools-dataset",
+              "name": "UNIBO Powertools Dataset"
             }
           ],
           "title": "To Charge or to Sell? EV Pack Useful Life Estimation via LSTMs, CNNs, and Autoencoders",
@@ -458,16 +614,16 @@
               "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
-            },
-            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
+            },
+            {
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             }
           ],
           "title": "Battery health prognosis using Physics-informed neural network with Quantum Feature mapping",
@@ -482,16 +638,16 @@
               "name": "XJTU Battery Degradation Dataset"
             },
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             }
           ],
           "title": "Coupled Quantum Reservoir Features for Multi-Chemistry Battery State-of-Health Estimation",
@@ -526,16 +682,16 @@
         {
           "datasets": [
             {
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
               "id": "calce-battery-data",
               "name": "CALCE Battery Data (University of Maryland)"
             },
             {
               "id": "nasa-battery-data-set",
               "name": "NASA Battery Data Set"
-            },
-            {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             }
           ],
           "title": "Multi-dataset battery health prediction model for sustainable electric vehicle systems using quantum machine learning",
@@ -546,16 +702,16 @@
         {
           "datasets": [
             {
-              "id": "calce-battery-data",
-              "name": "CALCE Battery Data (University of Maryland)"
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
               "id": "data-driven-capacity-estimation-from-voltage-relaxation",
               "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+              "id": "calce-battery-data",
+              "name": "CALCE Battery Data (University of Maryland)"
             }
           ],
           "title": "Quantum-Enhanced Recurrent Neural Networks via Variational Quantum Gating for Battery State of Health Prediction",
@@ -566,12 +722,12 @@
         {
           "datasets": [
             {
-              "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
-              "name": "Discovery Learning Predicts Battery Cycle Life from Minimal Experiments"
-            },
-            {
               "id": "tum-commercial-aging",
               "name": "Experimental Degradation Study of Commercial Li-Ion Cells"
+            },
+            {
+              "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
+              "name": "Discovery Learning Predicts Battery Cycle Life from Minimal Experiments"
             }
           ],
           "title": "Discovery Learning predicts battery cycle life from minimal experiments",
@@ -614,12 +770,12 @@
         {
           "datasets": [
             {
-              "id": "lithium-ion-battery-aging-dataset-based-on-ev-real-driving-profiles",
-              "name": "Lithium-Ion Battery Aging Dataset Based on EV Real-Driving Profiles"
-            },
-            {
               "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
               "name": "Second-Life Lithium-Ion Battery Aging Dataset Based on Grid Storage Cycling"
+            },
+            {
+              "id": "lithium-ion-battery-aging-dataset-based-on-ev-real-driving-profiles",
+              "name": "Lithium-Ion Battery Aging Dataset Based on EV Real-Driving Profiles"
             }
           ],
           "title": "Second-life lithium-ion battery aging dataset based on grid storage cycling",
@@ -630,12 +786,12 @@
         {
           "datasets": [
             {
-              "id": "nasa-battery-data-set",
-              "name": "NASA Battery Data Set"
-            },
-            {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
+            },
+            {
+              "id": "nasa-battery-data-set",
+              "name": "NASA Battery Data Set"
             }
           ],
           "title": "State of health estimation for lithium-ion batteries based on transferable long short-term memory optimized using Harris hawk algorithm",
