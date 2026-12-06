@@ -3,6 +3,8 @@ message: "If IonSense helped you discover or compare battery research resources,
 title: "IonSense: Battery Research Dataset Finder"
 type: software
 version: 1.0.0
+doi: 10.5281/zenodo.24902450
+date-released: 2026-12-06
 license: GPL-3.0-only
 abstract: >-
   IonSense is an openly accessible software platform and curated metadata catalogue
