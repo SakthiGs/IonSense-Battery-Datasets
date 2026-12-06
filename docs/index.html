@@ -5255,6 +5255,55 @@ function relatedRecordsSection(d) {
     })));
 }
 
+/* DATASET_COMPATIBILITY_START */
+function compatibilityScreen(a,b,relations){
+  const clean=xs=>[...new Set((xs||[]).map(x=>String(x).trim()).filter(x=>x&&!/^(not specified|unspecified|multiple \/ mixed|other research|not listed)$/i.test(x)))];
+  const overlap=(x,y)=>{const u=clean(x),v=clean(y),common=u.filter(i=>v.some(j=>j.toLowerCase()===i.toLowerCase()));return {state:!u.length||!v.length?'unknown':common.length?'shared metadata':'no recorded overlap',common,left:u,right:v};};
+  const tasks=overlap(a.tasks,b.tasks),signals=overlap(a.signals,b.signals),chemistry=overlap(chemOf(a),chemOf(b));
+  const links=relations.filter(r=>(r.a===a.id&&r.b===b.id)||(r.a===b.id&&r.b===a.id));
+  const sameUrl=!!a.url&&!!b.url&&a.url.trim().replace(/\/$/,'')===b.url.trim().replace(/\/$/,'');
+  const blocked=links.some(r=>['hosted_by','reported_sequential_cell_reuse'].includes(r.type));
+  const caution=blocked||sameUrl||links.length>0;
+  const nonCohort=x=>['data_portal','code_repository','code_only','publication_only','publication_source'].includes(x.source_type)||['data portal','model weights'].includes(String(x.resource_type||'').toLowerCase());
+  const resourceCaution=nonCohort(a)||nonCohort(b);
+  const classification=blocked?'Known cohort relationship — do not assume independence':caution?'Provenance overlap check required':resourceCaution?'Resource type requires cohort verification':tasks.common.length&&signals.common.length?'Metadata candidate — verify files':tasks.common.length?'Task match — measurement checks needed':'Exploratory / insufficient matching metadata';
+  return {a:a.id,b:b.id,classification,tasks,signals,chemistry,links,sameUrl,blocked,caution,resourceCaution,independence:blocked?'documented relationship':caution?'possible relationship':'not established',labels:'not verified',units:'not verified',sampling:'not verified',protocol:'not verified',licenses:[a.license||'Not recorded',b.license||'Not recorded'],access:[a.access_status||'not_checked',b.access_status||'not_checked']};
+}
+function compatibilitySection(a){
+  const root=h('section',{class:'gap-heatmap',id:'detail-compatibility','aria-label':'Dataset compatibility screening'});
+  const taskOptions=[...new Set((a.tasks||[]).filter(t=>t!=='Other research'))];
+  const task=h('select',{'aria-label':'Target research task'},h('option',{value:''},'All shared tasks'),taskOptions.map(t=>h('option',{value:t},t)));
+  const mode=h('select',{'aria-label':'Chemistry comparison'},h('option',{value:'all'},'All chemistry relationships'),h('option',{value:'same'},'Shared recorded chemistry'),h('option',{value:'different'},'Different recorded chemistry labels'),h('option',{value:'unknown'},'Chemistry not specified'));
+  const only=h('input',{type:'checkbox',checked:true});
+  const search=h('input',{type:'search',placeholder:'Search candidate datasets', 'aria-label':'Search candidate datasets'});
+  const list=h('div',{}),status=h('p',{class:'gap-scope','aria-live':'polite'});
+  const candidates=data.filter(b=>b.id!==a.id).map(b=>({b,r:compatibilityScreen(a,b,RELATIONS)}));
+  let shown=10;
+  function selected(){
+    const q=search.value.toLowerCase().trim();
+    return candidates.filter(({b,r})=>(!only.checked||r.tasks.common.length)&&(!task.value||r.tasks.common.includes(task.value))&&(!q||[b.name,b.description,b.category].join(' ').toLowerCase().includes(q))&&(mode.value==='all'||(mode.value==='same'&&r.chemistry.common.length)||(mode.value==='different'&&r.chemistry.state==='no recorded overlap')||(mode.value==='unknown'&&r.chemistry.state==='unknown')))
+      .sort((x,y)=>Number(x.r.caution||x.r.resourceCaution)-Number(y.r.caution||y.r.resourceCaution)||y.r.signals.common.length-x.r.signals.common.length||y.r.tasks.common.length-x.r.tasks.common.length||x.b.name.localeCompare(y.b.name));
+  }
+  function draw(){
+    const xs=selected();status.textContent=xs.length+' candidates of '+candidates.length+' other catalogue records. Ordering is metadata triage, not a compatibility probability.';
+    list.replaceChildren(...xs.slice(0,shown).map(({b,r})=>h('details',{class:'gap-rank'},
+      h('summary',{},b.name+' — '+r.classification),
+      h('p',{},'Shared tasks: '+(r.tasks.common.join(', ')||'None recorded')+' · Shared measurements: '+(r.signals.common.join(', ')||'None recorded')),
+      h('p',{},'Chemistry: '+r.chemistry.state+' ('+r.chemistry.left.join(', ')+' / '+r.chemistry.right.join(', ')+')'),
+      h('p',{},'Cohort independence: '+r.independence+'. '+(r.sameUrl?'Same source URL; trace study and cell IDs. ':'')),
+      r.links.map(l=>h('p',{},l.label+': '+l.description,' ',extLink(http(l.evidence_url),'Evidence','link-btn'))),
+      h('p',{},'Licences (recorded only): '+r.licenses.join(' / ')+' · Access status: '+r.access.join(' / ')),
+      h('p',{class:'gap-disclaimer'},'Before pooling or external testing: verify units, sampling frequency, sensor calibration, label definitions, cycle protocols, cell IDs, data rights and actual files. Shared measurement names do not establish numerical equivalence.'),
+      h('button',{type:'button',class:'btn',onclick:()=>openDetail(b)},'Open dataset')
+    )),xs.length>shown?h('button',{type:'button',class:'btn',onclick:()=>{shown+=10;draw();}},'Show more candidates'):null);
+  }
+  for(const el of [task,mode,only,search])el.addEventListener(el===search?'input':'change',()=>{shown=10;draw();});
+  const exp=h('button',{type:'button',class:'btn',onclick:()=>{const payload={schema_version:1,method:'Catalogue metadata compatibility screening',primary:a.id,filters:{task:task.value,chemistry:mode.value,shared_tasks:only.checked,query:search.value},pairs:selected().map(x=>x.r),warning:'Not file-level compatibility, verified independence or licence clearance.'};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=h('a',{href:url,download:'ionsense-compatibility-'+a.id+'.json'});document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}},'Export compatibility screening');
+  root.append(h('h3',{},'Dataset Compatibility Engine'),h('p',{class:'gap-disclaimer'},'Screen potential datasets for external validation, transfer learning or joint analysis. No pair is certified compatible; unlisted provenance is unknown.'),h('div',{class:'gap-explorer-controls'},task,mode,search,h('label',{},only,' Shared research tasks only'),exp),status,list);
+  draw();return root;
+}
+/* DATASET_COMPATIBILITY_END */
+
 function openDetail(d, jump) {
   hideTip();
   const focusKey = dlg.open && dlg.contains(document.activeElement) ? document.activeElement.dataset.fk : null;
@@ -5328,6 +5377,7 @@ function openDetail(d, jump) {
     phase2AuditSection(d),
     notes.length ? h('div', {}, h('h3', {}, 'Notes'), h('p', { class: 'note' }, ICON_INFO(), h('span', {}, notes.join(' ')))) : null,
     relatedRecordsSection(d),
+    compatibilitySection(d),
     kneeAudit ? h('section', { class: 'knee-audit', 'aria-label': 'Knee research quality audit' },
       h('h3', {}, 'Knee-onset research quality'),
       h('p', {}, h('strong', {}, 'Evidence: '), kneeAudit.evidence, ' · ', kneeAudit.origin),
