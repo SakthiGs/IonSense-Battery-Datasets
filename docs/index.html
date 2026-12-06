@@ -4691,6 +4691,63 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
       }
     ]
+  },
+  "10.1016/j.est.2023.106798": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The catalogue identifies the original study as a methodological paper defining mechanical test records and a retrospective severity scoring scheme.",
+    "rationale": "The scoring methodology is already the contribution. A narrowly scoped data-quality audit should distinguish reproducibility of reported annotations from any claim about physical safety.",
+    "category": "Retrospective annotation reliability",
+    "question": "How consistently can the published categorical annotations be traced to recorded evidence and documented scoring definitions?",
+    "experiment": "Use only existing published records. Inventory annotation definitions, missing observations, reviewer identifiers if available, and traceability between records and published aggregates. If independently assigned annotations already exist, measure agreement with an appropriate categorical agreement statistic; otherwise report that inter-rater reliability cannot be estimated. Do not design new physical tests, derive severity predictors, rank hazardous outcomes, or propose operational thresholds.",
+    "prerequisites": "Existing annotation records, scoring documentation and record identifiers. Independent annotations are required for an agreement estimate; do not infer missing labels.",
+    "success_criterion": "Report provenance completeness, reproducibility of aggregate counts, agreement where supported and unresolved documentation gaps. No physical safety or certification claims.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.est.2023.106798",
+        "locator": "Existing catalogue-linked method paper; original source not reopened",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2020.228806": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The catalogue identifies mechanistically generated synthetic voltage curves and their use for training battery diagnosis models.",
+    "rationale": "Synthetic-data training is already studied. A conditional research direction is checking whether predictive conclusions depend on simulator-specific assumptions rather than transferable information.",
+    "category": "Simulator-to-measurement validity",
+    "question": "How sensitive are synthetic-trained diagnostic models to differences between simulated and independently measured voltage curves?",
+    "experiment": "After inspecting the original generator and existing validation, reproduce a simple diagnostic baseline using published synthetic curves. Compare random synthetic splits with grouped splits by parameter family, and evaluate on compatible independently measured curves only where defensible reference labels exist. Use training-only normalization and report synthetic and measured results separately. Audit whether the labels reflect simulation inputs rather than independent measurements.",
+    "prerequisites": "Original generator, parameter provenance, synthetic grouping identifiers, compatible measured curves and independently justified diagnostic labels. A simulation-derived label is not measured ground truth.",
+    "success_criterion": "Report curve residuals, grouped diagnostic error, measured-data error where labels permit and uncertainty across independent cells. Reject claims of real-world diagnostic validity if evidence is limited to simulator agreement.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.jpowsour.2020.228806",
+        "locator": "Existing catalogue-linked publication",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1149/1945-7111/ab9050": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The catalogue describes experimental parameterization of an LG M50 physics-based cell model and comparison with measured discharge and relaxation data.",
+    "rationale": "Comprehensive parameterization and validation are already the original contribution. A conditional extension is assessing which uncertainty in independently measured parameters matters for predictions, rather than proposing parameterization again.",
+    "category": "Parameter uncertainty propagation",
+    "question": "How much of the model prediction uncertainty can be attributed to uncertainty in the published independently measured parameters?",
+    "experiment": "Inspect original parameter definitions and validation procedures. Reproduce the published model on existing recorded validation data. Where measurement uncertainties are documented, propagate them through the model using uncertainty sampling and compare prediction intervals against existing observations. Keep correlated parameters jointly represented where supported; otherwise clearly label assumed distributions as sensitivity scenarios. No new experiments or operational recommendations.",
+    "prerequisites": "Original model equations and parameter tables, measured uncertainty or defensible published bounds, existing voltage validation records and parameter correlations where available. Do not infer uncertainty from arbitrary ranges as if empirically measured.",
+    "success_criterion": "Report voltage prediction errors, interval widths, empirical coverage where supported and sensitivity to assumed parameter distributions. Distinguish model discrepancy from parameter uncertainty and reject calibration claims if validation is insufficient.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1149/1945-7111/ab9050",
+        "locator": "Existing catalogue-linked publication and parameterization summary",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
