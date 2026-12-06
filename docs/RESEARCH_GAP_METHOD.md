@@ -45,3 +45,7 @@ Five source-reviewed directions: BatteryLife censor-aware benchmark comparabilit
 ### Batch 9 — 6 December 2026
 
 Five source-reviewed directions: seasonal home-storage capacity-estimation availability, retirement SOC distribution information budgets for generative learning, adequacy of compact aging-history representations, energy-service ranking sensitivity to incomplete observations, and eVTOL mission versus capacity endpoint concordance. Three E2 and two E1. Original full text where accessible, indexed article excerpts otherwise; blocked full text explicitly recorded. Subsequent coupled-aging and eVTOL multi-constraint work acknowledged. Forty-four distinct paper records now have source-reviewed directions. No raw-data audits, experiments or exhaustive novelty search.
+
+### Batch 10 — 6 December 2026
+
+Five source-supported directions: accelerated calendar-aging forecast reliability, missing reference diagnostic visits, continual-update resource budgets, equivalent-circuit feature reliability, and multivariate diagnostic availability. Three E2 and two E1. Publisher indexed method excerpts and directly accessible abstracts were checked; original full text/PDF access was blocked for these papers, and no visual PDF review or raw-data audit was possible. E1 directions are based on documented premises rather than verified omissions. No comprehensive novelty search or experimental validation. Forty-nine unique paper records now have source-reviewed directions.

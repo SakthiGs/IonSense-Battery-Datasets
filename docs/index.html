@@ -2926,6 +2926,156 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Multi-constraint eVTOL EOL prediction is already studied, so the proposed work is an endpoint-comparability audit, not a novelty claim."
       }
     ]
+  },
+  "10.1016/j.joule.2024.11.013": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published article indexed introduction, early prediction and discussion excerpts; follow-up study indexed results and recent article abstract. Publisher and repository full-text access blocked; original raw files not inspected.",
+    "already_done": "Lam et al. analyze long-duration storage tests on 232 commercial cells covering eight cell types and compare conventional temperature and time dependence with observed degradation. They identify limitations of Arrhenius extrapolation and early power-law lifetime prediction. Their 2025 follow-up already compares semi-empirical, symbolic regression and data-driven models for transfer across cell types and conditions. Recent silicon-cell work includes uncertainty quantification for early calendar-life prediction.",
+    "rationale": "Developing another early calendar-aging model or adding predictive uncertainty alone is not a defensible novelty claim. A more narrowly specified audit would assess whether predictions remain sufficiently reliable when accelerated-temperature data are available but the target storage temperature has only a limited observation history.",
+    "category": "Accelerated-aging forecast reliability",
+    "question": "At a fixed low-temperature observation budget, does validation-based model selection or averaging reduce long-horizon capacity prediction error compared with a single Arrhenius-based fit?",
+    "experiment": "Reproduce the original fitting procedure after obtaining the full methods and OSF files. Use predeclared calendar-time cutoffs in the target-temperature training cohort and withhold all later observations. Compare the original Arrhenius/power-law model, a temperature-local fit and a validation-weighted combination; include the 2025 follow-up model where reproducible at the same information budget. Use separate complete held-out cells and condition groups for evaluation. Match high-temperature observations available at the prediction date, or state that the exercise is retrospective. Evaluate fixed-horizon capacity predictions before attempting threshold-crossing estimates; record right-censoring.",
+    "prerequisites": "Original timestamped capacity checks, storage temperature and SOC, cell identity and manufacturer metadata, and the long-term source files. Independent lower-temperature cells with sufficiently long observation are essential. Do not treat different cell types as replicates of a single chemistry or silently extrapolate unobserved lifetime outcomes.",
+    "success_criterion": "Report long-horizon MAE, signed bias, empirical interval coverage if estimated, and error versus target observation duration. Compare errors on the same evaluable cells and horizons. Reject a benefit if model averaging does not reduce held-out error relative to matched simpler fits. No guarantee that the result applies to other chemistries.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.joule.2024.11.013",
+        "locator": "Indexed introduction, discussion of Arrhenius extrapolation and power-law early prediction",
+        "finding": "The original already documents failures of temperature and temporal extrapolation."
+      },
+      {
+        "url": "https://osf.io/ju325/",
+        "locator": "Repository link identified in original article data availability statement",
+        "finding": "Original paper identifies raw and processed data, fitting results and code; files have not been independently checked."
+      },
+      {
+        "url": "https://doi.org/10.1149/1945-7111/adde16",
+        "locator": "Indexed follow-up results on transfer and EOL prediction",
+        "finding": "Subsequent work already compares multiple model families and cross-cell-type transfer."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2666386426001566",
+        "locator": "Abstract",
+        "finding": "Recent silicon-anode calendar-life research already evaluates uncertainty and generalization to new conditions."
+      }
+    ]
+  },
+  "10.1016/j.xcrp.2024.101891": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher indexed early-feature and hierarchical-model discussion, original abstract, institutional abstract and related paper abstract. Full text and supplementary protocol unavailable during this review.",
+    "already_done": "Li et al. use early capacity-voltage information from a 225-cell NMC/graphite campaign with varied charge and discharge conditions, grouping cell-level and condition-level features in a hierarchical Bayesian model. They already assess extrapolation to out-of-distribution conditions and discuss the possibility of using additional weeks of observations to reduce uncertainty for a subset of cells.",
+    "rationale": "Hierarchical modelling, out-of-distribution testing and a longer early observation window are existing ideas. A concrete comparison is the accuracy and calibration achieved when reference diagnostics are missing at fixed elapsed-time cutoffs, rather than assuming a regularly available complete early diagnostic series.",
+    "category": "Reference diagnostic missingness",
+    "question": "How robust is hierarchical early lifetime prediction to missing reference performance tests when predictions must be made at a fixed elapsed-time deadline?",
+    "experiment": "Reproduce the regularized regression and hierarchical Bayesian baselines from the published methods and code. Use fixed observation cutoffs defined in elapsed weeks, not a fraction of true eventual life. On a common independently held-out evaluation cohort, mask selected observed reference visits to simulate unavailable diagnostics, comparing complete-visit oracle, last-available-feature and missingness-aware hierarchical approaches. Do not use future visits to fill missing early information. Fit all preprocessing, feature selection and model tuning using source training/validation cells. Preserve the published high/low-depth-of-discharge tests as separate comparisons.",
+    "prerequisites": "Reference-test visit dates, cell and condition identifiers, actual capacity curves, feature definitions and observed end-of-life outcomes. Simulated masking is not evidence of real-world missingness; assess actual missingness separately if documented. Preserve the distinction between calendar weeks and cycling exposure.",
+    "success_criterion": "Report RMSE in weeks, lifetime relative error, empirical interval coverage and estimate availability versus diagnostic budget on common held-out cells. Reject a robustness claim if improvement depends on future observations or on excluding difficult cases. Report uncertainty at the condition level when feasible.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.xcrp.2024.101891",
+        "locator": "Indexed discussion of early-life features, condition-level features and hierarchical Bayesian models",
+        "finding": "Existing study models condition-level structure and discusses using additional early observations."
+      },
+      {
+        "url": "https://arxiv.org/abs/2307.08382",
+        "locator": "Original abstract",
+        "finding": "Documents the cohort size and in-distribution/extrapolation lifetime prediction scope."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2405896323010832",
+        "locator": "Abstract",
+        "finding": "Hierarchical cell-level and population-level lifetime modelling is also studied in related research."
+      }
+    ]
+  },
+  "10.1016/j.xcrp.2023.101743": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original institutional full abstract and related publisher indexed articles; original full text inaccessible; exact task order, replay policy and implementation not verified.",
+    "already_done": "Che et al. report incremental SOH adaptation from initially limited battery data using sparse labels and unlabelled observations from new scenarios. They evaluate 55 batteries and report mitigation of catastrophic forgetting. Subsequent battery SOC continual learning already studies different training orders, and newer SOH incremental-learning research discusses replay and memory overhead.",
+    "rationale": "Continual learning and mitigation of forgetting are established. The proposed evaluation concerns the practical trade-off between label acquisition, memory and update costs under a controlled sequence of battery domains, not a claim that the original model lacks such tests.",
+    "category": "Continual update resource budget",
+    "question": "At a matched reference-label and retained-data budget, how sensitive are continual SOH models to the order in which new battery domains arrive?",
+    "experiment": "Obtain the original full methods and reproduce its update strategy. Define domains from documented independent cells and operating scenarios; predeclare several permissible orderings and hold out test cells permanently within each domain. Compare frozen source, sequential fine-tuning, the published update method and a simple budget-matched replay strategy. Enforce the same maximum retained bytes, reference-label count and tuning budget, and report update runtime. Measure earlier-domain errors after each update without using those test errors to select hyperparameters.",
+    "prerequisites": "Original partial-charge inputs, SOH reference labels, cell/domain identities, exact model and update definitions, and rights to retain source records. Artificially permuted domain order is a retrospective sensitivity experiment, not actual chronological fleet validation. Avoid claiming independence from repeated cycles.",
+    "success_criterion": "Report final and worst-domain SOH error, backward transfer/forgetting, peak retained memory and update cost across domain orders. Reject a practical advantage if it requires a larger hidden data or compute budget or loses performance on earlier domains. Label any unreplicated original baseline clearly.",
+    "sources": [
+      {
+        "url": "https://vbn.aau.dk/en/publications/increasing-generalization-capability-of-battery-health-estimation/",
+        "locator": "Published abstract",
+        "finding": "The original incrementally uses sparse labelled and unlabelled data and reports reduced forgetting across varied battery conditions."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X25007996",
+        "locator": "Indexed training-order results",
+        "finding": "Later battery SOC continual learning already evaluates different task orders; it is a related task rather than a direct SOH replication."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0378775326009596",
+        "locator": "Indexed discussion of replay-based methods",
+        "finding": "Recent battery SOH incremental learning identifies replay memory and training costs as important considerations."
+      }
+    ]
+  },
+  "comprehensive performance comparison among different types of features in data-driven battery state of health estimation": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Catalogue preprint abstract, peer-reviewed publisher indexed feature-extraction section and published abstract; related partial-SOC relaxation article. Full PDF inaccessible; original feature code and exact fit failures not audited.",
+    "already_done": "Feng et al. systematically compare equivalent-circuit, statistical and directly sampled voltage features for relaxation-based SOH estimation using multiple ML methods. Their published description extracts six second-order RC model features and reports competitive GPR results on short relaxation data. Related work already investigates 10-minute relaxation across multiple charge SOCs.",
+    "rationale": "Neither comparing feature families nor shortening the relaxation duration is new. A useful extension is to test how often equivalent-circuit parameter fitting is numerically stable enough for prediction, and whether a conservative fallback offers more reliable estimates than always using the more complex features.",
+    "category": "Equivalent-circuit feature reliability",
+    "question": "Can a training-calibrated fit-quality gate select between equivalent-circuit and simple voltage-statistic features without sacrificing SOH accuracy on unseen cells?",
+    "experiment": "Retrieve the original feature definitions and optimization constraints, then reproduce all three feature families on the same relaxation windows at native sampling cadence. Measure fit residuals, convergence, sensitivity to initialization and parameter uncertainty for the RC fit; compare always-ECM, always-statistical and a validation-calibrated fallback policy using matched regression models. Hold out entire cells; if compatible data exist, test multiple charge endpoints separately. Noise and missing-sample perturbations should be labelled controlled sensitivity tests. Do not equate low curve-fit residual with physically identifiable parameters.",
+    "prerequisites": "Timestamped voltage relaxation traces, documented charge endpoint, reference capacity and cell IDs; sufficient measured points for the model fit. Exact original parameter definitions and preprocessing are required. No fabricated samples from interpolation at a finer cadence.",
+    "success_criterion": "Report per-cell SOH error, fit failure rate, feature computation time and estimate coverage. Reject a gate benefit if it fails to improve reliability or costs more than a simpler always-statistical model at matched performance. Evaluate partial-charge generalization only on compatible observed records.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2308.13993",
+        "locator": "Original preprint abstract",
+        "finding": "Establishes systematic feature-family and ML comparison."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0306261924009383",
+        "locator": "Indexed feature-extraction section",
+        "finding": "Documents six second-order RC features from voltage relaxation."
+      },
+      {
+        "url": "https://www.sciopen.com/article/10.23919/IEN.2023.0034",
+        "locator": "Article title and abstract",
+        "finding": "Related work already evaluates relaxation-based SOH at various charge SOCs."
+      }
+    ]
+  },
+  "prognosis of multivariate battery state of performance and health via transformers": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv abstract inspected directly, associated processed-data repository description and related trajectory forecasting article abstract. Full preprint methods and descriptor definitions unavailable; this is a source-supported candidate extension, not a verified omission.",
+    "already_done": "Paulson et al. motivate health as a collection of related descriptors rather than a single capacity fraction. Their transformer predicts 28 descriptors across two cycling datasets and multiple chemistries, reporting lifetime prediction results on the LFP fast-charging cohort. Later trajectory forecasting research already uses sparse transformer designs and uncertainty evaluation.",
+    "rationale": "Multivariate forecasting is the original contribution. Its documented use of many health descriptors motivates an information-availability study: can a model retain useful predictions when some diagnostic measurements needed to construct historical descriptors are unavailable? The abstract does not establish whether the authors already perform this experiment; the full methods must be checked before claiming novelty.",
+    "category": "Multivariate diagnostic availability",
+    "question": "How sensitive is multivariate battery-health forecasting to the number and types of historical diagnostic descriptors available before the prediction cutoff?",
+    "experiment": "Obtain the full paper and processed-data schema and identify which descriptors are model inputs, targets or both. Reproduce the original protocol, then mask prespecified diagnostic input groups only where the architecture and measurement provenance permit it, leaving independent target labels intact. Compare the full-input oracle, a capacity-only baseline, an observed-feature-only baseline and a mask-aware multivariate model at matched observation horizons. Train on independent cells and evaluate on fixed held-out cells or conditions. Keep targets and future derived features out of the input. If the original model has no such diagnostic inputs, reformulate the study as a controlled auxiliary-input extension rather than a direct ablation.",
+    "prerequisites": "Descriptor definitions, timestamps and input/target mapping, original cell IDs, processed data provenance and independent target measurements. Verify which descriptors are derived from overlapping raw signals. Synthetic missingness is an availability sensitivity experiment, not an actual deployment dataset.",
+    "success_criterion": "Report per-descriptor error in meaningful units, capacity/lifetime error, diagnostic availability and sensitivity to missing groups. Reject the multivariate benefit if gains vanish against matched simple inputs or rely on unavailable future-derived descriptors. Do not aggregate unrelated physical units into an unqualified accuracy score.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2309.10014",
+        "locator": "Original abstract, multivariate descriptor motivation and benchmark scope",
+        "finding": "Describes 28 health descriptors and evaluation on two cycling datasets representing multiple chemistries."
+      },
+      {
+        "url": "https://acdc.alcf.anl.gov/mdf/detail/spacetimeformer_battery_v1.2/",
+        "locator": "Processed-data repository description",
+        "finding": "Processed reproducibility files are listed; contents and availability have not been audited."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X26041198",
+        "locator": "Indexed article summary",
+        "finding": "Related sparse-transformer trajectory forecasting and interval evaluation already exist; exact publication chronology and relevance require checking before a novelty claim."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
