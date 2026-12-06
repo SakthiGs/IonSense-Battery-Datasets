@@ -4011,6 +4011,116 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "The master's thesis investigates deep-learning SOC and SOH estimation; the catalogue describes voltage/current/temperature windows and held-out ageing conditions for SOH."
       }
     ]
+  },
+  "10.1016/j.est.2025.115357": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "TUM author abstract and catalogue; full methods not audited.",
+    "already_done": "The authors already compare realistic highway and commuter profiles with accelerated cycling and field observations, documenting mismatched degradation mechanisms and better agreement for commuter testing.",
+    "rationale": "Accelerated-to-field mismatch is an existing finding. Test whether a model can recognize when its lab-derived prediction is unsupported, rather than proposing generic field transfer as novel.",
+    "category": "Accelerated-to-field applicability",
+    "question": "Can a source-calibrated applicability rule identify unreliable lab-to-field capacity forecasts at fixed observed diagnostic budgets?",
+    "experiment": "Use existing records only. Reproduce compatible capacity trajectories, compare throughput-only and elapsed-time models with a training-only applicability rule, and hold out complete driving profiles or cells where feasible. Evaluate field pack data separately from cell data and align capacity definitions. Do not prescribe new cycling protocols.",
+    "prerequisites": "Raw chronological records, reference tests, cell/profile identifiers and compatible field observations. A single field pack cannot establish population generalization.",
+    "success_criterion": "Report capacity MAE, retained coverage, error versus coverage and independent group count. Reject applicability benefit if rejection does not improve error at comparable coverage.",
+    "sources": [
+      {
+        "url": "https://portal.fis.tum.de/en/publications/understanding-lithium-ion-battery-degradation-in-vehicle-applicat/",
+        "locator": "Author abstract",
+        "finding": "Already documents accelerated-test mismatch and commuter-to-field agreement."
+      }
+    ]
+  },
+  "taking second-life batteries from exhausted to empowered using experiments, data analysis, and health estimation": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publication metadata and existing catalogue Table 2 extraction; arXiv HTML access failed. Full methods not independently verified.",
+    "already_done": "The catalogue reports four regression baselines for second-life SOH estimation, with six training cells and two test cells. The published DOI is 10.1016/j.xcrp.2024.101941.",
+    "rationale": "The small cohort motivates sensitivity to which cells are selected for calibration and evaluation, not another unsupported claim of generalization.",
+    "category": "Small-cohort benchmark stability",
+    "question": "Does the reported ranking of second-life SOH regressors remain stable across valid alternative cell-disjoint splits?",
+    "experiment": "After checking the original paper and cell provenance, reproduce its split and compare the four reported regressors using nested leave-group-out or leave-cell-out evaluation as provenance permits. Keep preprocessing and feature selection training-only. If cells share retirement history, group them accordingly. Report the original split separately.",
+    "prerequisites": "Raw data, original feature definitions, independent reference capacity and retirement/source-pack identifiers. If provenance is unavailable, state that pack-level independence cannot be verified.",
+    "success_criterion": "Report per-cell SOH MAE, rank stability, uncertainty and effective group count. Reject robust ranking if conclusions depend on a particular pair of test cells.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2402.18859",
+        "locator": "Publication identity; catalogue Table 2 extraction",
+        "finding": "Existing catalogue documents regressors and split; full text requires verification."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.xcrp.2024.101941",
+        "locator": "Published article identifier",
+        "finding": "Published version of the same study, not a separate publication."
+      }
+    ]
+  },
+  "10.1149/1945-7111/adde16": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Indexed author manuscript page summaries and related published abstract; complete methods and figures not audited.",
+    "already_done": "The study compares three long-term calendar ageing models. Indexed results note that a held-out cell type can have a related type from the same manufacturer and chemistry in training, and that the data-driven model struggles with end-of-life prediction.",
+    "rationale": "Holding out a cell type does not necessarily isolate manufacturer or chemistry shift. Explicit group separation and endpoint uncertainty are a narrower replication question; early uncertainty prediction is also studied in later work.",
+    "category": "Manufacturer-disjoint calendar forecast",
+    "question": "How much does long-horizon forecast reliability change when all types from a manufacturer are withheld instead of one cell type?",
+    "experiment": "Reproduce original models and observation cutoffs after methods review. Compare cell-type-disjoint and manufacturer-disjoint folds, with a chemistry-disjoint analysis only where adequate independent groups exist. Match training data availability and report censored endpoints separately. Fit uncertainty calibration on source groups only.",
+    "prerequisites": "Cell manufacturer/type IDs, chronological capacity records, exact model definitions, endpoint and censoring rules. Manufacturer and chemistry may be confounded; do not claim independent effects without support.",
+    "success_criterion": "Report horizon-specific capacity error, interval coverage, observed endpoint error and group count. Reject transfer robustness if errors or calibration deteriorate materially under manufacturer holdout.",
+    "sources": [
+      {
+        "url": "https://pangea.stanford.edu/ERE/pdf/OnoriPDF/Journals/112.pdf#page=13",
+        "locator": "Indexed manuscript page 13",
+        "finding": "Notes related cell types remain in training and limitations in EOL prediction."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2666386426001566",
+        "locator": "Abstract",
+        "finding": "Early calendar prediction with uncertainty is already studied in silicon batteries."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2025.236290": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher indexed abstract and TUM publication abstract; publisher full text inaccessible.",
+    "already_done": "The comparison examines two commercial sodium-ion designs and one LFP design over 10–45 °C, measuring electrical performance across operating conditions.",
+    "rationale": "Cross-chemistry comparison is already done. Assess whether electrical-response models fitted to sparse observed measurements can interpolate reliably for each specific design, without inferring chemistry-wide behavior from three products.",
+    "category": "Electrical-response interpolation audit",
+    "question": "At identical measurement budgets, how reliably can design-specific models reconstruct withheld measured electrical-response points?",
+    "experiment": "Use existing measurements only. Hold out entire measured temperature or SOC groups, compare simple interpolation and regularized regression fitted to remaining observations, and report interior interpolation separately from boundary extrapolation. Match measured outputs and units per design; do not recommend untested operating settings.",
+    "prerequisites": "Native measurement grid, repeated observations if available, design IDs and measurement uncertainty. Verify whether raw data are available. Three designs are not representative samples of entire chemistries.",
+    "success_criterion": "Report held-out error in original electrical units, worst-group error, coverage and uncertainty if repetitions permit. Reject reliable interpolation if errors exceed a predeclared tolerance.",
+    "sources": [
+      {
+        "url": "https://portal.fis.tum.de/en/publications/comparing-the-electrical-performance-of-commercial-sodium-ion-and/",
+        "locator": "Published abstract",
+        "finding": "Establishes design-specific comparison and temperature range."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2025.238764": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher indexed abstract and Oxford dataset record; full model methods not independently inspected.",
+    "already_done": "The authors implement a reduced-dimensional physics-based electrochemical-thermal model for high-power LFP pouch cells, representing electrical response and spatial temperature gradients; Oxford hosts accompanying data.",
+    "rationale": "Spatial thermal modelling is already the contribution. A retrospective measurement-budget audit can test whether reduced observation coverage weakens model validation rather than proposing a new thermal model.",
+    "category": "Spatial observation coverage",
+    "question": "How sensitive are retrospective model-validation errors to the number and spatial coverage of temperature observations used for calibration?",
+    "experiment": "Using released existing measurements only, reproduce the model after methods verification. Compare full observed calibration with prespecified reduced observation subsets and evaluate against withheld measured locations and independent recorded runs when available. Keep model parameters and calibration budgets controlled; no new tests or operational recommendations.",
+    "prerequisites": "Original model equations, thermal measurement coordinates, timestamps, calibration settings, independent run identifiers and measurement uncertainty. Verify whether spatial observations and raw data support the proposed split.",
+    "success_criterion": "Report spatial temperature MAE, electrical residuals and uncertainty versus observation coverage. Reject reduced-coverage adequacy if withheld measurements exceed a predeclared tolerance.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S037877532502600X",
+        "locator": "Indexed publisher abstract",
+        "finding": "Describes reduced-dimensional electrochemical-thermal model and spatial gradients."
+      },
+      {
+        "url": "https://doi.org/10.5287/ora-eonzaxjpm",
+        "locator": "Oxford dataset record",
+        "finding": "Confirms accompanying data release."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
