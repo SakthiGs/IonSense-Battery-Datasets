@@ -591,6 +591,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
 .gap-panel{background:var(--gap-soft)}
 .gap-nav:focus-visible,.gap-entry .btn:focus-visible,.views button[data-view="gaps"]:focus-visible,.gap-panel summary:focus-visible{outline-color:var(--gap-ink)}
 
+.gap-review{border-left:3px solid var(--gap-line);padding:6px 12px;margin:10px 0;background:var(--panel);border-radius:var(--r-s);font-size:13px}.gap-review summary{cursor:pointer;color:var(--gap-ink);font-weight:600}.gap-review ul{padding-left:18px}.gap-review li{margin:8px 0}
 </style>
 </head>
 <body>
@@ -663,7 +664,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
     </section>
 
     <section class="news" id="news" aria-labelledby="news-h" hidden></section>
-    <div class="gap-entry"><a class="btn primary" href="?view=gaps#results">Explore Research Gaps</a><span>Discover candidate research questions across indexed papers · E0 hypotheses</span></div>
+    <div class="gap-entry"><a class="btn primary" href="?view=gaps#results">Explore Research Gaps</a><span>Discover source-reviewed research directions and clearly labelled unreviewed ideas</span></div>
 
     <section class="results" id="results" aria-labelledby="results-title">
       <div class="toolbar">
@@ -885,7 +886,7 @@ const COLLAPSE_OVER = 10, COLLAPSED_ROWS = 8;
 /* ---------- State ---------- */
 const state = {
   q: '', sort: 'documented', view: 'cards', open: null, lastAdded: null, compare: [],
-  gapQuery: '', gapCategory: '', gapLevel: '', gapPage: 1,
+  gapQuery: '', gapCategory: '', gapLevel: 'reviewed', gapPage: 1,
   sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])),
   mode: { task: 'any', signal: 'any' },
   expanded: {}
@@ -1286,12 +1287,12 @@ function renderActive() {
 function gapRows(records, uses, generate){
   return records.flatMap(d => (uses[d.id]?.papers || []).filter(p=>p&&p.title).flatMap(p=>{
     const g=generate(p,d);
-    return g.suggestions.map(s=>({paper_key:g.paper_key,paper_title:g.paper_title,authors:p.authors||'',year:p.year||null,venue:p.venue||'',dataset_id:d.id,dataset_name:d.name,chemistries:(d.chemistries||[d.chemistry]).filter(Boolean),evidence_level:g.evidence_level,category:s.category,question:s.question,experiment:s.experiment,basis:g.basis,verification:g.verification}));
+    return g.suggestions.map(s=>({paper_key:g.paper_key,paper_title:g.paper_title,authors:p.authors||'',year:p.year||null,venue:p.venue||'',dataset_id:d.id,dataset_name:d.name,chemistries:(d.chemistries||[d.chemistry]).filter(Boolean),evidence_level:g.evidence_level,category:s.category,question:s.question,experiment:s.experiment,basis:g.basis,review:g.review,verification:g.verification}));
   }));
 }
 function filterGapRows(rows, query, category, level){
   const tokens=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return rows.filter(r=>(!category||r.category===category)&&(!level||r.evidence_level===level)&&tokens.every(t=>[r.paper_title,r.authors,r.year,r.venue,r.dataset_name,r.category,r.question,r.experiment,...r.chemistries,...r.basis.tasks,...r.basis.methods,r.basis.reported_use,r.basis.source_evidence].join(' ').toLowerCase().includes(t)));
+  return rows.filter(r=>(!category||r.category===category)&&(!level||(level==='reviewed'?r.evidence_level!=='E0':r.evidence_level===level))&&tokens.every(t=>[r.paper_title,r.authors,r.year,r.venue,r.dataset_name,r.category,r.question,r.experiment,...r.chemistries,...r.basis.tasks,...r.basis.methods,r.basis.reported_use,r.basis.source_evidence,r.review?.already_done,r.review?.rationale,r.review?.prerequisites].join(' ').toLowerCase().includes(t)));
 }
 function groupGapRows(rows){
   const papers=new Map();
@@ -1299,7 +1300,7 @@ function groupGapRows(rows){
     if(!papers.has(r.paper_key))papers.set(r.paper_key,{key:r.paper_key,title:r.paper_title,authors:r.authors,year:r.year,venue:r.venue,source_url:r.basis.source_url,opportunities:new Map()});
     const p=papers.get(r.paper_key);
     const k=JSON.stringify([r.category,r.question,r.experiment,r.evidence_level]);
-    if(!p.opportunities.has(k))p.opportunities.set(k,{category:r.category,question:r.question,experiment:r.experiment,evidence_level:r.evidence_level,contexts:[]});
+    if(!p.opportunities.has(k))p.opportunities.set(k,{category:r.category,question:r.question,experiment:r.experiment,evidence_level:r.evidence_level,review:r.review,contexts:[]});
     const o=p.opportunities.get(k);
     if(!o.contexts.some(c=>c.dataset_id===r.dataset_id))o.contexts.push(r);
   }
@@ -1312,18 +1313,18 @@ function researchGapsView(){
   const categories=[...new Set(rows.map(r=>r.category))].sort();
   if(state.gapCategory&&!categories.includes(state.gapCategory))state.gapCategory='';
   const levels=[...new Set(rows.map(r=>r.evidence_level))].sort();
-  if(state.gapLevel&&!levels.includes(state.gapLevel))state.gapLevel='';
+  if(!['reviewed','','E0','E1','E2'].includes(state.gapLevel))state.gapLevel='reviewed';
   const wrap=h('section',{class:'gap-explorer','aria-label':'Research Gaps explorer'});
   const list=h('div',{class:'gap-explorer-list'});
   const status=h('p',{class:'gap-explorer-status','aria-live':'polite'});
   const count=h('span',{});
   const search=h('input',{type:'search',placeholder:'Search papers, tasks, methods, opportunities…','aria-label':'Search research opportunities',value:state.gapQuery||'',oninput:e=>{state.gapQuery=e.target.value;state.gapPage=1;draw();writeUrl();}});
   const cat=h('select',{'aria-label':'Filter opportunity category',onchange:e=>{state.gapCategory=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All opportunity categories'),categories.map(c=>h('option',{value:c,selected:c===state.gapCategory},c)));
-  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All evidence levels'),levels.map(l=>h('option',{value:l,selected:l===state.gapLevel},l==='E0'?'E0 — Suggested (unverified)':l)));
+  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Source-reviewed directions (E1/E2)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
   const exportBtn=h('button',{type:'button',class:'btn',onclick:()=>{
     const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'');
     if(!selected.length)return;
-    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'Candidate hypotheses only; not verified literature gaps or novel findings. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected};
+    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'E0 brainstorming and source-supported E1/E2 directions. No claim of novelty or experimental validation. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
     const a=h('a',{href:url,download:'ionsense-research-gap-hypotheses.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }},'Export filtered opportunities');
@@ -1337,16 +1338,17 @@ function researchGapsView(){
     exportBtn.disabled=!selected.length;
     const cards=groups.slice(first,first+size).map(p=>h('article',{class:'gap-paper'},
       h('div',{class:'gap-paper-head'},http(p.source_url)?extLink(http(p.source_url),p.title,'use-title'):h('h3',{},p.title),h('div',{class:'use-by'},[p.authors,p.year,p.venue].filter(Boolean).join(' · '))),
-      p.opportunities.map(o=>h('div',{class:'gap-opportunity'},h('div',{class:'gap-opportunity-head'},h('strong',{},o.category),h('span',{class:'gap-label'},o.evidence_level+' · suggested')),
+      p.opportunities.map(o=>h('div',{class:'gap-opportunity'},h('div',{class:'gap-opportunity-head'},h('strong',{},o.category),h('span',{class:'gap-label'},gapEvidenceLabel(o.evidence_level))),
         h('p',{class:'gap-question'},o.question),h('p',{},h('strong',{},'Possible experiment: '),o.experiment),
+        gapReviewDetails(o.review),
         h('details',{class:'gap-contexts'},h('summary',{},`Dataset context and evidence (${o.contexts.length})`),o.contexts.map(c=>h('div',{class:'gap-context'},h('button',{type:'button',class:'link-btn',onclick:()=>{const d=data.find(x=>x.id===c.dataset_id);if(d)openDetail(d,'detail-uses');}},c.dataset_name),h('p',{},h('strong',{},'Catalogue evidence: '),c.basis.source_evidence||'Not recorded'),c.basis.recorded_split?h('p',{},h('strong',{},'Recorded split: '),c.basis.recorded_split):null,c.basis.reported_use?h('p',{},c.basis.reported_use):null))),
         h('div',{class:'gap-dataset-links'},h('span',{},'Datasets: '),o.contexts.map(c=>h('button',{type:'button',class:'btn',onclick:()=>{const d=data.find(x=>x.id===c.dataset_id);if(d)openDetail(d,'detail-uses');}},c.dataset_name)))))));
     const pagination=h('div',{class:'gap-pagination'},h('button',{class:'btn',type:'button',disabled:state.gapPage<=1,onclick:()=>{state.gapPage--;draw();status.scrollIntoView({block:'nearest'});}},'Previous'),h('span',{},`Page ${state.gapPage} of ${maxPage}`),h('button',{class:'btn',type:'button',disabled:state.gapPage>=maxPage,onclick:()=>{state.gapPage++;draw();status.scrollIntoView({block:'nearest'});}},'Next'));
-    list.replaceChildren(...(cards.length?[...cards,pagination]:[h('div',{class:'empty'},h('h3',{},'No matching research opportunities'),h('p',{},'Try another research search or category, or clear the dataset filters.'))]));
+    list.replaceChildren(...(cards.length?[...cards,pagination]:[h('div',{class:'empty'},h('h3',{},'No matching research opportunities'),h('p',{},'Try another research search or category, clear dataset filters, or select All ideas and directions to include unreviewed E0 hypotheses.'))]));
   }
-  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Verified gaps',0]];
-  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'E0 = suggested hypothesis, not a confirmed gap, novelty claim or author-documented limitation. Check full papers, later literature, data rights, labels and feasibility before starting an experiment.')),
-    h('div',{class:'gap-explorer-controls'},search,cat,level,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='';state.gapPage=1;search.value='';cat.value='';level.value='';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
+  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size]];
+  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
+    h('div',{class:'gap-explorer-controls'},search,cat,level,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='reviewed';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
     h('p',{class:'gap-scope'},'Dataset search and filters above also constrain this view. The opportunity search matches paper titles, authors, methods, questions and experiments. Counts are for the selected datasets.'),
     status,list);
   draw();
@@ -1672,6 +1674,110 @@ function resultsSection(d) {
 }
 
 /* RESEARCH_GAP_ENGINE_START */
+// Reviewed research directions; source-linked, not guaranteed novel.
+const REVIEWED_RESEARCH_GAPS = {
+  "10.1038/s41560-019-0356-8": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original article and targeted follow-up literature; not an exhaustive novelty search.",
+    "already_done": "Severson et al. evaluated early-cycle LFP/graphite lifetime prediction and early short/long-life classification, including cycle-index sensitivity. A 2022 follow-up already tested extrapolation to new chemistries and reported substantial errors. More recent work studies uncertainty and charging-protocol shift.",
+    "rationale": "Do not propose early-cycle prediction, cross-chemistry testing, or conformal intervals alone as new. A narrower useful replication/extension is to quantify whether refusing unreliable predictions can reduce decision error under a fixed test budget.",
+    "category": "Selective lifetime prediction",
+    "question": "Can a training-only feature-support rejection rule improve the error–coverage trade-off of early-cycle lifetime models on genuinely independent charging protocols?",
+    "experiment": "Reproduce the original variance and discharge models. At fixed 20/50/100-cycle observation cutoffs (only where records exist), compare no rejection, feature-distance rejection and a calibrated uncertainty baseline. Fix rejection thresholds using source validation only; test whole unseen protocols and then an independent compatible external cohort. Align end-of-life definitions before pooling.",
+    "prerequisites": "Original cell identifiers, protocol metadata, voltage-capacity curves and compatible lifetime endpoints; enough independent groups for evaluation. Exclude overlapping MATR/CLO cells. Treat censored lifetimes explicitly. Do not equate protocol shift with chemistry shift.",
+    "success_criterion": "At predeclared retained coverage (for example 80%), report MAE in cycles, worst-group error and rejection rates, with cell-level bootstrap intervals. The proposal fails if rejection does not improve the error–coverage curve over matched baselines or systematically removes a target group. No distribution-free guarantee under shift.",
+    "sources": [
+      {
+        "url": "https://web.mit.edu/braatzgroup/Severson_NatureEnergy_2019.pdf",
+        "locator": "Abstract, Fig. 5 and Discussion (Nature Energy 4, 383–391)",
+        "finding": "Original early-cycle prediction, classification and sensitivity to cycle indices."
+      },
+      {
+        "url": "https://doi.org/10.3389/fenrg.2022.1058999",
+        "locator": "Section 3.2 and Fig. 4",
+        "finding": "Follow-up already tests unseen chemistries and cycling conditions; extrapolation failures are documented."
+      },
+      {
+        "url": "https://www.mdpi.com/1999-4893/19/7/535",
+        "locator": "Article summary and uncertainty methodology",
+        "finding": "Early-life uncertainty and conformal calibration already studied; do not claim these methods alone are novel."
+      },
+      {
+        "url": "https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2026.2039044/abstract",
+        "locator": "Abstract",
+        "finding": "Charging-protocol shift and conformal prediction are already being investigated."
+      }
+    ]
+  },
+  "10.1038/s41467-024-48779-z": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text sections and targeted subsequent work; proposed experiment is an IonSense inference, not the authors' own proposal.",
+    "already_done": "The study evaluates 387 cells across four datasets, one- and two-target-cell learning, source-only transfer, and pairwise fine-tuning with the dynamics network frozen. The authors identify stronger transfer between chemically related datasets as a direction for further study. Later studies already investigate partial-charge and cross-chemistry transfer.",
+    "rationale": "A generic cross-chemistry or partial-charge PINN is not a defensible novelty claim. Test whether freezing the learned dynamics is beneficial or harmful under a controlled shift, and whether a transfer decision can be made without accessing held-out target outcomes.",
+    "category": "Transfer dynamics and negative transfer",
+    "question": "Under a fixed one-target-cell adaptation budget, when is freezing the learned degradation dynamics preferable to adapting them, and can a source-only similarity measure identify negative transfer?",
+    "experiment": "Reproduce the four-dataset pairwise experiments. Compare frozen dynamics, trainable dynamics, a small adapter, and target-only training with identical feature windows, target labels and parameter budgets where possible. Select adaptation settings on training/validation cells only. Hold out entire target cells and compare within-chemistry and between-chemistry pairs; optionally test an external dataset with compatible charging windows.",
+    "prerequisites": "Common voltage-window features, raw target-cell reference capacity, known chemistry and cell provenance, sufficient disjoint cells. Never select the best adaptation strategy using the test labels. Distinguish shared chemistry from manufacturer/protocol confounding.",
+    "success_criterion": "Report paired per-cell RMSE, negative-transfer frequency relative to target-only learning, and groupwise error with uncertainty. The hypothesis fails if similarity does not predict transfer benefit or a frozen/adapter strategy cannot outperform matched baselines under the same label budget.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11109204/",
+        "locator": "Fine-tuning between different datasets; Table 4; Fig. 6; Discussion",
+        "finding": "Existing source-only and pairwise transfer experiments; authors discuss chemistry-related differences and future investigation."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.jechem.2025.08.093",
+        "locator": "Publisher abstract and article summary",
+        "finding": "Generalizable PINN using partial charging segments already investigated."
+      },
+      {
+        "url": "https://doi.org/10.1038/s41598-026-48906-4",
+        "locator": "Abstract and introduction",
+        "finding": "Partial charging transfer with polarization-aware modelling is also published."
+      }
+    ]
+  },
+  "two points are enough": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v1 main text; later-literature search incomplete.",
+    "already_done": "The preprint evaluates two-point features selected by Pearson correlation on six datasets spanning five chemistries, with distinct features for different data types and tasks. It includes independent training/test sets and comparisons against more elaborate features.",
+    "rationale": "The opportunity is not to rediscover a two-point feature or merely test multiple chemistries. Quantify whether feature-pair selection remains stable under new acquisition conditions and whether a fixed affordable pair is competitive with a dataset-specific pair.",
+    "category": "Feature stability and diagnostic cost",
+    "question": "How stable are selected two-point features when the available voltage, frequency or relaxation-time grid changes, and what accuracy is lost by fixing a sensor-feasible pair before deployment?",
+    "experiment": "Reproduce the paper's training-only Pearson search separately for each modality and target task. In nested cell/group splits, perturb sampling resolution and measurement noise within documented instrument tolerances; compare a source-selected fixed pair, a pair reselected using a fixed target-label budget, and the published richer-feature baseline. Evaluate across compatible cohorts within each modality; do not transfer a voltage pair to impedance data.",
+    "prerequisites": "Original curves, measurement grids and tolerances, independent cells, reference capacities or lifetime labels as appropriate. For features requiring two cycles, include both measurement occasions in the acquisition cost; interpolated points are not new observations.",
+    "success_criterion": "Report pair-selection stability, MAE/RMSE (appropriate target units), actual measurement time/data cost and groupwise errors. A fixed pair is not supported if its performance falls outside a predeclared acceptable degradation margin relative to matched rich features.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2408.11872v1",
+        "locator": "Sections 2–4, Tables 1–6, Fig. 8 and Conclusions",
+        "finding": "The method already tests multiple chemistries and measurement types; features are selected using training-cell correlations. Tables use modality-specific measurement pairs."
+      }
+    ]
+  },
+  "batteryml: an open-source platform for machine learning on battery degradation": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "ICLR 2024 paper, arXiv v5 full text; no systematic follow-up search.",
+    "already_done": "BatteryML implements common data representation, standard/custom cell splits and conventional and neural baselines for RUL, SOH and SOC. The paper explicitly substitutes observed discharge capacity for RPT capacity where reference performance tests are unavailable.",
+    "rationale": "The author-documented label substitution motivates a measurement-validity study rather than another generic model comparison. Determine whether differing health-label definitions change model ranking and apparent transfer performance.",
+    "category": "Reference-label validity",
+    "question": "On cells with both reference performance tests and operational discharge measurements, how much does label definition alter SOH error and the relative ranking of benchmark models?",
+    "experiment": "Select datasets with both kinds of capacity observation and match each operational window to a justified reference test. Train identical BatteryML baselines with reference-capacity and observed-capacity targets on identical cell-disjoint splits. Evaluate both against reference-capacity labels; stratify by temperature, rate and partial-discharge availability. Use only past information for online inputs.",
+    "prerequisites": "Paired reference and operational capacity records for the same cells; explicit nominal-capacity normalization, units, timing and protocol definitions. If a linked dataset lacks RPT, it is not eligible for paired-label evaluation. Do not interpolate reference labels across the test period without documenting uncertainty.",
+    "success_criterion": "Report label discrepancy, per-cell SOH MAE and model-rank changes with paired uncertainty intervals. If operational labels are indistinguishable from reference labels within the intended use case, report that null result rather than claiming label bias.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2310.14714v5",
+        "locator": "Section 3 pipeline; Section 4 SOH estimation; Appendix A benchmark synthesis",
+        "finding": "The authors explicitly describe the RPT-label substitution and provide standardized and customizable splits."
+      }
+    ]
+  }
+};
 function researchGapCandidates(p,d){
   // E0: deterministic, catalogue-grounded questions, never verified scientific gaps.
   const tasks=(p.tasks||[]).map(String), methods=(p.methods||[]).map(String);
@@ -1718,25 +1824,35 @@ function researchGapCandidates(p,d){
   const suggestions=[question];
   if(m)suggestions.push({category:m[1],question:m[2],experiment:m[3]});
   else if(split)suggestions.push({category:'Evaluation protocol',question:'How sensitive are the findings to alternative valid independent evaluation splits?',experiment:'First reproduce the recorded protocol; then compare a defensible held-out grouping if the data permit. Keep preprocessing and model selection within training data; report differences and uncertainty.'});
+  const key=String(p.doi||'').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'')||title.trim().toLowerCase();
+  const review=REVIEWED_RESEARCH_GAPS[key]||null;
+  if(review) suggestions.splice(0,suggestions.length,{category:review.category,question:review.question,experiment:review.experiment});
   return {
-    paper_key:String(p.doi||'').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'')||title.trim().toLowerCase(),
-    paper_title:title,dataset_id:d.id,dataset_name:d.name,evidence_level:'E0',
-    status:'Candidate hypothesis — not a verified literature gap',
+    paper_key:key,
+    paper_title:title,dataset_id:d.id,dataset_name:d.name,evidence_level:review?.evidence_level||'E0',
+    review,
+    status:review?'Source-supported research direction — novelty not established':'Candidate hypothesis — not a verified literature gap',
     basis:{tasks,methods,reported_use:String(p.use||''),recorded_split:split,source_evidence:String(p.evidence||''),catalogue_signals:signalText,source_url:String(p.doi||'').trim()?'https://doi.org/'+String(p.doi).trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,''):String(p.url||p.open_access_url||''),catalogue_reviewed:p.reviewed===true},
     suggestions,
     verification:'Check the full paper and relevant later literature for experiments already performed. Confirm original data access, labels, cohort independence and feasibility. Absence from catalogue metadata is not evidence that the paper omitted an experiment.'
   };
 }
 /* RESEARCH_GAP_ENGINE_END */
+const gapEvidenceLabel=l=>({E0:'E0 · unreviewed idea',E1:'E1 · documented premise',E2:'E2 · paper analysis'}[l]||l);
+function gapReviewDetails(review){
+ if(!review)return null;
+ return h('div',{class:'gap-review'},h('p',{},h('strong',{},'Already investigated: '),review.already_done),h('p',{},h('strong',{},'Why this extension matters: '),review.rationale),h('p',{},h('strong',{},'Required data and checks: '),review.prerequisites),h('p',{},h('strong',{},'Success / failure criteria: '),review.success_criterion),h('details',{},h('summary',{},'Reviewed sources and scope'),h('p',{},'Review date: '+review.reviewed_on+' · '+review.review_scope),h('ul',{},review.sources.map(s=>h('li',{},extLink(http(s.url),s.locator,'link-btn'),h('p',{},s.finding))))),h('p',{class:'gap-disclaimer'},'Source support does not establish novelty, data availability, or experimental success. Check later work before proposing a new publication.'));
+}
 function researchGapPanel(p,d){
  const g=researchGapCandidates(p,d);
  return h('details',{class:'gap-panel'},
-   h('summary',{},'Research Gap Intelligence ',h('span',{class:'gap-label'},'E0 · suggested')),
-   h('p',{class:'gap-disclaimer'},'Candidate research questions generated from catalogue metadata. Not verified gaps, novelty claims or author-stated limitations.'),
+   h('summary',{},'Research Gap Intelligence ',h('span',{class:'gap-label'},gapEvidenceLabel(g.evidence_level))),
+   h('p',{class:'gap-disclaimer'},g.review?'Source-reviewed direction with explicit scope and validation criteria; novelty is not established.':'Unreviewed research ideas generated from catalogue metadata. Not verified gaps or author-stated limitations.'),
    h('p',{class:'gap-basis'},h('strong',{},'Paper context: '),g.basis.tasks.join(' · '),g.basis.methods.length?' | '+g.basis.methods.join(' · '):''),
    g.basis.reported_use?h('p',{class:'gap-basis'},h('strong',{},'Recorded use: '),g.basis.reported_use):null,
    g.basis.recorded_split?h('p',{class:'gap-basis'},h('strong',{},'Recorded evaluation: '),g.basis.recorded_split):null,
    h('ol',{class:'gap-list'},g.suggestions.map(x=>h('li',{},h('strong',{},x.category),h('p',{},x.question),h('p',{},h('strong',{},'Possible experiment: '),x.experiment)))),
+   gapReviewDetails(g.review),
    h('p',{class:'gap-basis'},h('strong',{},'Catalogue evidence: '),g.basis.source_evidence||'Not recorded',http(g.basis.source_url)?[' · ',extLink(http(g.basis.source_url),'Original study','link-btn')]:null),
    h('p',{class:'gap-disclaimer'},g.verification));
 }
@@ -2313,7 +2429,7 @@ function writeUrl() {
     for (const [k, m] of Object.entries(state.mode)) if (m === 'all' && state.sel[k].size) p.set(k + 'Match', 'all');
     if (state.sort !== 'documented') p.set('sort', state.sort);
     if (state.view !== 'cards') p.set('view', state.view);
-    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); if(state.gapLevel) p.set('gapevidence',state.gapLevel); }
+    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); p.set('gapevidence',state.gapLevel); }
     if (state.open) p.set('dataset', state.open);
     if (state.compare.length) p.set('compare', state.compare.join(','));
     if (cmpDlg.open) p.set('panel', 'compare');
@@ -2333,7 +2449,7 @@ function readUrl() {
   for (const k of Object.keys(state.mode)) if (p.get(k + 'Match') === 'all') state.mode[k] = 'all';
   if (['name', 'category', 'documented', 'newest'].includes(p.get('sort'))) state.sort = p.get('sort');
   if (['cards', 'table', 'coverage', 'gaps'].includes(p.get('view'))) state.view = p.get('view');
-  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.get('gapevidence')||''; state.gapPage=1;
+  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.has('gapevidence')?p.get('gapevidence'):'reviewed'; state.gapPage=1;
   $('#sort').value = state.sort;
   const ids = (p.get('compare') || '').split(',').map(s => s.trim()).filter(Boolean);
   state.compare = [...new Set(ids)].filter(id => data.some(d => d.id === id)).slice(0, COMPARE_MAX);
