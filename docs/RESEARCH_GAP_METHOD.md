@@ -25,3 +25,7 @@ Five source-reviewed directions: closed-loop protocol ranking, interpretable fea
 ### Batch 4 — 6 December 2026
 
 Five source-reviewed directions: KAN-PINN model misspecification, HHO-LSTM tuning-budget fairness, causal degradation-stage assignment, quantum anomaly attribution, and operational indicator availability. Two E2 and three E1 entries, with original-source excerpts and targeted related literature. Complete methods/code and anomaly label provenance remain to be verified where specified; no E3 novelty claim or experimental validation. Nineteen unique papers are now source-reviewed.
+
+### Batch 5 — 6 December 2026
+
+Five source-reviewed directions: diagnostic exposure confounding in the NMC/C-SiO dataset, early current-sharing prognosis in parallel packs, PV degradation-mode identifiability, internal-sensor representativeness, and discharge-profile descriptor transfer. Three E1 and two E2 entries. Reviewed full-text sections where accessible and explicitly labelled indexed-text limitations; no experimental validation or systematic novelty search. Included the 2026 correction to Dynamic cycling enhances battery lifetime. Twenty-four distinct records now have source-reviewed directions.

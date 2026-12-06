@@ -2211,6 +2211,156 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Later knowledge-guided few-shot research already uses opportunistic full-charge events and limited reference labels."
       }
     ]
+  },
+  "10.1038/s41597-024-03831-x": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text Usage Notes and Technical Validation excerpts, repository metadata and a related newer dataset description. Raw logs and subsequent modelling literature not systematically audited.",
+    "already_done": "The dataset documents raw logs, diagnostic results and plausibility checks. The authors warn that periodic check-ups contribute cycling exposure to nominal calendar-aging cells, that actual current histories differ from nominal rates, and that published SOC/OCV estimates are inaccurate for aged cells under load and unsuitable as direct SOC validation references.",
+    "rationale": "Treating calendar-only labels or nominal C-rates as true stress histories can bias aging models. Quantifying the predictive importance of actual check-up exposure is a concrete extension, not a claim that the original dataset is defective.",
+    "category": "Diagnostic exposure confounding",
+    "question": "Does separating recorded diagnostic check-up exposure from nominal storage exposure improve held-out calendar-aging capacity-fade prediction?",
+    "experiment": "Use the published LOG_AGE or time-stamped logs and EOC check-up capacity measurements. Accumulate elapsed time, charge throughput and measured temperature through a fixed observation date, separating diagnostic and storage periods by recorded operating-state identifiers. Compare a nominal storage-condition model, a model with total throughput, and a model with explicitly separated diagnostic throughput. Hold out entire condition groups and cells. Use only past exposure, not future check-up counts. Treat this as predictive sensitivity analysis, not a causal estimate unless exposure varies independently of other conditions.",
+    "prerequisites": "Correct dataset version, operating-state definitions, cell IDs, actual time/temperature/current logs and reference capacity measurements at comparable check-ups. Verify missingness and plausibility flags. Published estimated SOC is not independent SOC ground truth.",
+    "success_criterion": "Report held-out capacity MAE in Ah or normalized percentage points, residuals by storage condition and uncertainty at cell-group level. Reject if separating check-up exposure yields no reproducible improvement over simpler total-exposure models. If check-up exposure is confounded with condition, report non-identifiability.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405776/",
+        "locator": "Usage Notes, Fig. 12–13, Technical Validation",
+        "finding": "Authors explicitly distinguish actual operating histories from nominal settings, identify check-up cycling in calendar aging, and warn against direct SOC validation."
+      },
+      {
+        "url": "https://publikationen.bibliothek.kit.edu/en/1000169196",
+        "locator": "Version 2 result data record",
+        "finding": "Versioned diagnostic result data are separately identified."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41597-026-08948-9",
+        "locator": "Dataset description",
+        "finding": "A newer cycle-by-cycle impedance dataset offers a possible complementary source, not a proven compatible calendar-aging replication."
+      }
+    ]
+  },
+  "10.1038/s44172-023-00153-5": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original article indexed results and explicit future-work discussion; related article abstracts. Full original methods and raw data not independently audited.",
+    "already_done": "The authors compare parallel strings with thermal gradients and identify convergent and divergent current/aging behaviour linked to cathode impedance growth. They explicitly suggest realistic loading, alternative cooling strategies and other cathode chemistries for future investigation. A later fast-charging study already investigates thermal gradients in parallel cells and reports convergence and cathode degradation.",
+    "rationale": "Another simple thermal-gradient comparison would repeat existing work. Investigate whether early changes in current-sharing asymmetry add prognostic value beyond measured temperature and initial impedance, and whether the relationship holds under a different loading protocol.",
+    "category": "Early current-sharing prognostics",
+    "question": "Can early current-sharing asymmetry distinguish later divergent impedance growth from reversible temperature-dependent current imbalance?",
+    "experiment": "Use published synchronized branch-current and temperature histories, initial impedance and later diagnostic results. Define an early cutoff and a later divergence endpoint before fitting. Compare temperature-only, initial-impedance and combined early-current-history models, adjusting for operating conditions. Evaluate held-out complete packs, not individual samples from the same pack. Replicate on independent compatible loading studies only when branch-level data and endpoints exist.",
+    "prerequisites": "Time-aligned individual branch currents, temperatures, pack IDs and comparable cell-level impedance diagnostics. The number of independent packs may be too small for a learned classifier; in that case report descriptive effects and uncertainty. Cathode-specific attribution requires independent electrode evidence.",
+    "success_criterion": "At matched early observation time, quantify later impedance-difference error or divergence classification relative to simpler baselines; report pack-level uncertainty. Reject if current asymmetry adds no value beyond temperature and initial impedance. Do not equate predictive association with a degradation mechanism.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955900/",
+        "locator": "Results on current sharing, Fig. 6, future research directions (indexed text)",
+        "finding": "Original paper identifies temperature-driven convergence/divergence and names future loading and chemistry comparisons."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2590116825001262",
+        "locator": "Abstract and cycle-life results",
+        "finding": "Later parallel-cell fast-charging work already addresses gradient-dependent current loads and cathode degradation."
+      },
+      {
+        "url": "https://www.nature.com/articles/s44172-025-00543-x",
+        "locator": "Abstract and Fig. 3",
+        "finding": "Current-distribution-based detection in larger parallel packs is already studied; avoid claiming current-based diagnosis itself is new."
+      }
+    ]
+  },
+  "10.1038/s41467-023-38895-7": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text Discussion, Table 2 and Fig. 7 plus subsequent related article summary. Digital-twin files and physical degradation-mode labels not verified.",
+    "already_done": "The original work compares voltage-versus-capacity and voltage-versus-time diagnosis using synthetic degradation responses driven by clear-sky and measured cloudy irradiance. The Discussion reports greater errors for time-based features under duty-cycle shifts and difficulty estimating a small degradation mode when another mode is large. Later work already examines two years of observed irradiance using synthetic battery responses.",
+    "rationale": "Cloud variability and seasonal testing are already studied. A narrower opportunity is to quantify whether particular mode combinations are distinguishable given the observable voltage response and to allow the estimator to decline to separate ambiguous modes.",
+    "category": "Degradation-mode identifiability",
+    "question": "Can a model flag ambiguous degradation-mode combinations rather than returning falsely precise individual loss estimates under variable photovoltaic duty cycles?",
+    "experiment": "Reproduce the original Q- and t-based models on the synthetic grid. Compare independent mode regression, a joint probabilistic estimator and an ambiguity-aware no-estimate rule. Partition degradation-mode combinations and irradiance dates/sites before training. Perturb measurements only within documented or explicitly hypothetical noise levels. Measure whether similar observable curves correspond to widely different true synthetic modes. If independently characterized experimental degradation-mode labels become available, evaluate separately without retuning on test data.",
+    "prerequisites": "Original digital-twin inputs and labels, traceable irradiance dates and curve generation settings. Observed irradiance is not measured physical degradation ground truth. Capacity fade alone cannot identify individual electrode material or lithium inventory loss. Experimental validation requires independently characterized modes.",
+    "success_criterion": "Report per-mode MAE, joint interval coverage, ambiguity rejection/error trade-off and errors for mixed-mode groups. Reject if ambiguity flags are unrelated to held-out error or joint estimation gives no practical improvement. Synthetic success cannot establish real-system accuracy.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10229535/",
+        "locator": "Table 2; Discussion; Fig. 7",
+        "finding": "The paper already tests irradiance changes and discusses difficulty separating small degradation contributions when other modes are large."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/9/8/395",
+        "locator": "Methods: synthetic data and irradiance analysis",
+        "finding": "Follow-up already expands to multi-year irradiance conditions with a mechanistic battery simulation."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41560-024-01620-9",
+        "locator": "Abstract and field measurement scope",
+        "finding": "Field capacity estimation is studied, but does not by itself provide independent labels for electrode-specific degradation modes."
+      }
+    ]
+  },
+  "10.1038/s41467-024-54656-6": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original indexed experimental setup and discussion excerpt, related Nature Energy commentary and subsequent virtual-sensor article summary. Publisher full-text access blocked; complete source maps not inspected.",
+    "already_done": "The authors use operando diffraction to examine a commercial cell equipped with an internal optical temperature sensor and reference electrode, comparing local graphite lithiation behaviour. They identify local sensor-induced perturbations and propose modelling the effect of geometry to reduce those perturbations. A later virtual reference-electrode study offers a different measurement approach.",
+    "rationale": "Detecting sensor-induced perturbation is already the original contribution. A focused retrospective project can quantify the spatial extent and uncertainty of the perturbation from measured maps, while avoiding unsupported claims that a sensor always represents whole-cell behaviour.",
+    "category": "Internal-sensor representativeness",
+    "question": "How sensitive is the estimated spatial extent of sensor-induced lithiation delay to the reference region, measurement resolution and operating rate?",
+    "experiment": "If source diffraction maps are accessible, reproduce phase-fraction or timing extraction using the authors' calibration. Compare near-sensor regions against multiple distant reference regions at matched rates and SOC. Vary spatial aggregation and analysis thresholds within the documented resolution. Fit a descriptive distance-dependent model and compare against a no-spatial-effect baseline, holding out independent scans or cells where available. Do not treat pixels from one scan as independent cells or infer the long-term aging effect from short-duration observations.",
+    "prerequisites": "Original spatially registered diffraction measurements, sensor position/geometry, cell design, operating-rate and SOC metadata, phase calibration and resolution. A parent single-layer cell is not an identical multi-layer control. Additional independent sensor-equipped and control cells would be needed for general claims; no new invasive experiments are proposed.",
+    "success_criterion": "Report estimated spatial delay profile, uncertainty under alternative reference regions, resolution sensitivity and agreement across available independent conditions. If perturbation extent is unstable or only one cell is available, limit conclusions to descriptive case-study evidence.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11599724/",
+        "locator": "Experimental setup and Discussion (indexed text)",
+        "finding": "Authors identify local effects of sensor geometry and explicitly suggest modelling surrounding lithiation kinetics."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41560-025-01709-9",
+        "locator": "Research highlight",
+        "finding": "Independent commentary emphasizes the observed impact on local lithiation, especially at higher rates."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41467-026-76535-y",
+        "locator": "Article summary",
+        "finding": "Virtual reference electrodes are a related alternative; direct comparison is not established by this dataset."
+      }
+    ]
+  },
+  "10.1038/s41560-024-01675-8": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher indexed methods/results and later correction; targeted related aging study abstracts. Complete supplement and raw cycling records not independently audited.",
+    "already_done": "The authors compare 47 dynamic discharge profiles on 92 commercial cells over two years, showing that matched average-current and voltage-window cycling can yield different lifetimes. They already study feature importance and low-frequency current pulses. Later work on realistic versus constant-power aging and temporal path dependence addresses related questions. A 2026 correction changes a mileage statement from miles to kilometers.",
+    "rationale": "Dynamic-versus-constant cycling or a generic SHAP feature ranking is not new. Test the robustness of a compact profile descriptor across held-out profile families, rather than relying on random cell splits where similar profiles may appear in training and testing.",
+    "category": "Discharge-profile descriptor transfer",
+    "question": "Do frequency and rest-time descriptors improve prediction of degradation trajectories on held-out discharge-profile families beyond average current and cumulative throughput?",
+    "experiment": "Reconstruct the original profile descriptors using only documented input current histories at a fixed early cutoff. Compare average-current/elapsed-time/throughput baselines, a model adding pulse and rest descriptors, and a matched regularized nonlinear baseline. Group by complete waveform family and cell; use leave-one-profile-family-out validation where sufficient groups exist. Test a compatible independent cohort only after aligning reference capacity procedures and endpoints. Report time and EFC endpoints separately. Do not claim causal frequency effects from observational feature importance.",
+    "prerequisites": "Actual current and time traces, waveform family labels, cell IDs, temperature and reference capacity tests. Verify sampling resolution for frequency estimates; use no later-life features at early prediction time. External datasets may differ in charging and chemistry, so transfer is conditional.",
+    "success_criterion": "Report group-held-out trajectory error and threshold-crossing error, handling censored cells explicitly, with uncertainty across profile families. Reject if extra descriptors improve only random splits or fail against simple cumulative exposure baselines. Do not generalize lifetime gain to all chemistries or field driving.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41560-024-01675-8",
+        "locator": "Abstract; degradation in realistic conditions; profile feature analysis (indexed text)",
+        "finding": "Original study already tests realistic waveform diversity, frequency features and lifetime differences."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41560-026-02182-8",
+        "locator": "Author Correction",
+        "finding": "The corrected lifetime-distance statement uses kilometers, not miles."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.est.2025.116924",
+        "locator": "Abstract",
+        "finding": "Later work compares dynamic load with matched constant power and investigates apparent versus true aging."
+      },
+      {
+        "url": "https://doi.org/10.1002/batt.202300313",
+        "locator": "Discussion of path-dependence definitions",
+        "finding": "Ordering of stress history is already recognized as a possible aging influence."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
