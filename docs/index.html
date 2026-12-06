@@ -4121,6 +4121,196 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Confirms accompanying data release."
       }
     ]
+  },
+  "magbridge-battery: a synthetic bridge dataset for li-ion magnetometry and state-of-health diagnostics": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The preprint releases 6,760 synthetic signatures combining measured magnetic morphology with independently sourced PulseBat health labels; the catalogue documents parent-cell-disjoint evaluation.",
+    "rationale": "Synthetic pairing is not a measured physical relationship. A priority is testing whether label-dependent synthesis artifacts explain benchmark success; this is the catalogue author's own work.",
+    "category": "Synthetic-label shortcut audit",
+    "question": "How much predictive information survives when synthetic construction cues are controlled?",
+    "experiment": "Reproduce the published split and ridge baseline; compare morphology-only, synthesis-metadata-only and full inputs, with grouped label-permutation controls and independently held-out morphology sources if identifiers allow. Audit both parent sources for overlap. Real paired magnetic/capacity observations are necessary for physical validation.",
+    "prerequisites": "Generator code, provenance of both parents, label construction and split manifests. Do not equate synthetic benchmark accuracy with measured magnetometry validity.",
+    "success_criterion": "Report grouped MAE, R², permutation-null scores and source-held-out performance. If construction cues alone explain accuracy, reject a physical diagnostic interpretation.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2605.20240",
+        "locator": "Abstract",
+        "finding": "The preprint releases 6,760 synthetic signatures combining measured magnetic morphology with independently sourced PulseBat health labels; the catalogue documents parent-cell-disjoint evaluation."
+      }
+    ]
+  },
+  "10.1016/j.apenergy.2024.125221": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The article develops a universal differential equation parameterization methodology for degradation; catalogue describes 39 storage conditions and capacity and active-material-loss errors.",
+    "rationale": "A fitted hybrid model does not necessarily extrapolate to independent storage conditions. A conditional comparison should isolate benefit of the learned residual under a fixed calibration budget.",
+    "category": "Learned residual transfer",
+    "question": "Does the learned UDE component improve independent-condition forecasts over the mechanistic model alone?",
+    "experiment": "After auditing original methods, reproduce the model and compare physics-only, UDE and regularized empirical residuals with identical calibration observations. Hold out entire storage-condition groups and cells where possible; distinguish interpolation and extrapolation.",
+    "prerequisites": "Original equations, parameter bounds, condition metadata and independent reference measurements. Verify original held-out design before claiming any missing evaluation.",
+    "success_criterion": "Report horizon-specific capacity error, independently measured degradation-mode error where available, parameter sensitivity and calibration cost; reject residual benefit if matched models perform comparably.",
+    "sources": [
+      {
+        "url": "https://wrap.warwick.ac.uk/id/eprint/196282/",
+        "locator": "Institutional publication record and catalogue",
+        "finding": "The article develops a universal differential equation parameterization methodology for degradation; catalogue describes 39 storage conditions and capacity and active-material-loss errors."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2024.234185": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The original paper and released Zenodo archive concern cycle ageing of commercial 21700 cells; catalogue reports capacity, resistance and degradation-mode observations across conditions.",
+    "rationale": "A useful conditional extension is quantifying the incremental value of resistance measurements for capacity forecasts, rather than proposing degradation-mode analysis again.",
+    "category": "Incremental resistance information",
+    "question": "Does measured resistance improve future capacity forecasts over capacity history alone at matched diagnostic times?",
+    "experiment": "Audit measurement schedules and label definitions. Compare capacity-history, resistance-only and combined regressors using identical observed prefixes and held-out cells and conditions. Fit preprocessing on training data only; compare simple extrapolation baselines.",
+    "prerequisites": "Chronological capacity and resistance measurements, matched diagnostic timing, cell identifiers and condition metadata. Do not use future reference tests as predictors.",
+    "success_criterion": "Report horizon-specific MAE, paired cell uncertainty and added measurement burden. Reject added value if combined model does not beat matched capacity-history baseline.",
+    "sources": [
+      {
+        "url": "https://zenodo.org/records/10637534",
+        "locator": "Original dataset record linked to article",
+        "finding": "The original paper and released Zenodo archive concern cycle ageing of commercial 21700 cells; catalogue reports capacity, resistance and degradation-mode observations across conditions."
+      }
+    ]
+  },
+  "10.1016/j.joule.2025.102272": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The paper already introduces a normalized surface-strain failure-proximity index for retrospective tracking of cycling to failure.",
+    "rationale": "The original index is not itself a new gap. An independent measurement-quality and reporting audit is appropriate; no new failure experiments or optimization of hazardous outcomes.",
+    "category": "Measurement validity audit",
+    "question": "How reproducible is the reported index when accounting for documented measurement uncertainty and missing observations?",
+    "experiment": "Use only existing published records. Audit the normalization reference and observation availability; reproduce reported summaries where permitted and assess uncertainty using documented measurement precision and missingness. Distinguish retrospective summaries from prospective claims; do not generate operational failure thresholds.",
+    "prerequisites": "Published index definition, measurement precision, timestamp and record provenance. No new experiments or operational recommendations.",
+    "success_criterion": "Report reproducibility, missingness coverage and uncertainty in published aggregate summaries. If metadata are absent, limit conclusions to a documentation audit.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.joule.2025.102272",
+        "locator": "Figure 5 discussion and failure-proximity index",
+        "finding": "The paper already introduces a normalized surface-strain failure-proximity index for retrospective tracking of cycling to failure."
+      }
+    ]
+  },
+  "experimental data of lithium-ion batteries under galvanostatic discharge tests at different rates and temperatures of operation": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The data article indexes measured discharge traces by chemistry, cell sample, rate and ambient temperature; the chemistry-specific discharge cutoffs differ.",
+    "rationale": "Direct pooling of whole-discharge capacity across chemistries and conditions can conflate measurement definitions. A conditional harmonization audit is useful.",
+    "category": "Comparable discharge endpoints",
+    "question": "How sensitive are cross-condition discharge-capacity comparisons to the endpoint definition?",
+    "experiment": "Use existing recorded curves only. Compare full observed discharge capacity with capacity integrated over a common observed voltage interval where scientifically meaningful; report within-chemistry results separately and stratify by cell identity. Do not extrapolate beyond recorded endpoints or equate window capacity to reference SOH.",
+    "prerequisites": "Current, voltage, timestamps, sample IDs, cutoff metadata and consistent units. Confirm voltage-window comparability before cross-chemistry pooling.",
+    "success_criterion": "Report capacity differences, eligible record coverage and group uncertainty. Reject pooled comparisons where endpoint definitions are incompatible.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7941039/",
+        "locator": "Data description and experimental indexing",
+        "finding": "The data article indexes measured discharge traces by chemistry, cell sample, rate and ambient temperature; the chemistry-specific discharge cutoffs differ."
+      }
+    ]
+  },
+  "10.1016/j.dib.2023.109157": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The data article accompanies rapid EIS-based health grading; the catalogue describes impedance and reference measurements at five health levels.",
+    "rationale": "A useful evaluation is whether discretized health levels obscure continuous capacity error and independent-cell generalization.",
+    "category": "Health-grade boundary sensitivity",
+    "question": "How stable are EIS health-grading conclusions near grade boundaries when evaluated against continuous reference capacity?",
+    "experiment": "Inspect data definitions and reproduce documented training and validation cohorts. Compare ordinal and continuous regressors with the same impedance inputs and cell-disjoint splits; evaluate grade assignments from continuous predictions only using training-defined boundaries. If continuous labels are unavailable, restrict analysis to ordinal evaluation.",
+    "prerequisites": "Cell identifiers, impedance spectra, independent reference capacity, grade definitions and repeated observations. Verify whether each grade contains independent cells.",
+    "success_criterion": "Report ordinal error, continuous MAE where supported, boundary uncertainty and group counts. Reject boundary robustness if adjacent grades cannot be distinguished reliably.",
+    "sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37383794/",
+        "locator": "Original data article record; catalogue describes health levels",
+        "finding": "The data article accompanies rapid EIS-based health grading; the catalogue describes impedance and reference measurements at five health levels."
+      }
+    ]
+  },
+  "10.1016/j.egyai.2025.100662": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The publication addresses ultrasonic SOC estimation and transfer learning for heterogeneity in large-format batteries; catalogue reports sensor-pair transfer.",
+    "rationale": "Spatial transfer is already the contribution. A narrower test concerns calibration-label budget and source-to-target negative transfer.",
+    "category": "Ultrasonic calibration efficiency",
+    "question": "At matched target-label budgets, when does sensor-path transfer improve SOC accuracy relative to training without transfer?",
+    "experiment": "After checking the original transfer architecture, compare source-only, frozen encoder, fine-tuned encoder and target-only baselines on held-out sensor paths and recorded cycles. Group simultaneous observations to prevent overlap across splits. Hold out complete cells only if independent cells exist.",
+    "prerequisites": "Raw ultrasonic waveforms, sensor-path geometry, cycle IDs, reference SOC and calibration labels. Within-cell path transfer is not independent-cell generalization.",
+    "success_criterion": "Report SOC MAE, target-label learning curves, negative-transfer frequency and groupwise error. Reject transfer benefit if target-only baselines match it.",
+    "sources": [
+      {
+        "url": "https://wrap.warwick.ac.uk/id/eprint/195368/",
+        "locator": "Institutional publication record and catalogue",
+        "finding": "The publication addresses ultrasonic SOC estimation and transfer learning for heterogeneity in large-format batteries; catalogue reports sensor-pair transfer."
+      }
+    ]
+  },
+  "dataset of lithium-ion battery degradation based on a forklift mission profile for state-of-health estimation and lifetime prediction": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The original data release describes forklift-mission-profile degradation; the catalogue records three cells at different temperatures.",
+    "rationale": "With very few cells, temperature and cell identity may be confounded. A useful benchmark audit is measuring sensitivity to observation cutoff while explicitly avoiding causal temperature conclusions.",
+    "category": "Small-cohort forecasting validity",
+    "question": "How stable are lifetime forecasts across chronological observation cutoffs in the available forklift-profile trajectories?",
+    "experiment": "Audit cell and mission metadata, reproduce observed capacity trajectories, and compare simple trend models with regularized temporal models at fixed early observation cutoffs. Evaluate later reference tests and hold out cells only where the task permits. Report each cell separately.",
+    "prerequisites": "Reference capacity, time/cycle records, cell IDs and endpoint definitions. Three cells cannot establish generalizable temperature effects; no invented lifetime labels for censored records.",
+    "success_criterion": "Report horizon-specific capacity errors, observed endpoint errors and sensitivity to cutoff; disclose cohort size and uncertainty limitations.",
+    "sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38146300/",
+        "locator": "Original data article record; catalogue provides cohort detail",
+        "finding": "The original data release describes forklift-mission-profile degradation; the catalogue records three cells at different temperatures."
+      }
+    ]
+  },
+  "10.3390/batteries10110399": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The paper introduces GRU-BPP for SOH forecasting; catalogue reports random 80/20 sample splits and comparison models.",
+    "rationale": "Random sample splits on correlated cell trajectories may overestimate deployment performance. Confirm exact split construction before asserting leakage.",
+    "category": "Chronological and cell-disjoint benchmark",
+    "question": "Does GRU-BPP retain its reported comparative benefit when evaluation excludes overlapping histories and held-out cell observations?",
+    "experiment": "Reproduce the reported split after verifying methods, then compare chronological and cell-disjoint evaluation with GRU, LSTM and simple regression baselines. Repeat Bayesian tuning inside training folds only; use identical observation windows and label definitions. Audit dataset identity before linking results to forklift data.",
+    "prerequisites": "Original code, cell IDs, preprocessing, split ordering and exact data provenance. The small cohort limits inference; do not claim leakage until verified.",
+    "success_criterion": "Report per-cell SOH MAE/RMSE, performance differences by split, tuning cost and uncertainty. Reject generalization claims if gains disappear under independent evaluation.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2313-0105/10/11/399",
+        "locator": "Article summary; catalogue identifies Sections 4–5 and Tables 4–5",
+        "finding": "The paper introduces GRU-BPP for SOH forecasting; catalogue reports random 80/20 sample splits and comparison models."
+      }
+    ]
+  },
+  "10.36001/phmconf.2023.v15i1.3463": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
+    "already_done": "The conference publication addresses prognosis under large load variations using a hybrid physics-informed network; catalogue describes voltage and ageing prediction.",
+    "rationale": "Load variation is already central to the original study. A conditional extension is separating the contribution of the learned correction from the physical model under fixed observed histories.",
+    "category": "Hybrid correction attribution",
+    "question": "Does the learned correction improve prediction across independent recorded load profiles at matched calibration budgets?",
+    "experiment": "After auditing full methods, reproduce the hybrid model and compare physics-only and matched learned-correction alternatives using existing records. Hold out complete recorded profiles and packs where possible; fit all parameters within training groups. Distinguish voltage prediction from capacity prognosis.",
+    "prerequisites": "Original model equations, load histories, pack identities, timestamps and independent reference targets. If pack count is insufficient, report profile-level rather than pack-level generalization.",
+    "success_criterion": "Report voltage MAE and capacity error separately, worst-profile error, calibration burden and uncertainty. Reject correction benefit if matched physics-only models perform comparably.",
+    "sources": [
+      {
+        "url": "https://papers.phmsociety.org/index.php/phmconf/article/view/3463",
+        "locator": "Original conference publication record and catalogue",
+        "finding": "The conference publication addresses prognosis under large load variations using a hybrid physics-informed network; catalogue describes voltage and ageing prediction."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
