@@ -37,6 +37,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.18126/fdxq-7yul"
     },
+    "aspilsan-eight-cell-eis-ici": {
+      "date": "2025-01-06",
+      "source": "DataCite record for doi:10.5281/zenodo.14606632",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.14606632"
+    },
     "attention-towards-chemistry-agnostic-and-explainable-battery-lifetime-prediction-arcana": {
       "date": "2023-12-08",
       "source": "DataCite record for doi:10.5281/zenodo.10293071",
@@ -173,6 +179,12 @@
       "date": "2025-08-28",
       "source": "GitHub repository TUMFTM/electric-vehicle-uds-dataset",
       "kind": "Repository created"
+    },
+    "electroacoustic-impedance-deformation": {
+      "date": "2025-10-14",
+      "source": "DataCite record for doi:10.5281/zenodo.17349085",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.17349085"
     },
     "evbattery-large-scale-ev-dataset": {
       "date": "2022-01-28",
@@ -318,6 +330,48 @@
       "kind": "Released",
       "url": "https://doi.org/10.6084/m9.figshare.25975315"
     },
+    "na-electrolyte-active-learning": {
+      "date": "2026-03-23",
+      "source": "DataCite record for doi:10.5281/zenodo.18429012",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18429012"
+    },
+    "na-electrolyte-additives": {
+      "date": "2024-12-25",
+      "source": "DataCite record for doi:10.5281/zenodo.14556035",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.14556035"
+    },
+    "na-ion-cold-start": {
+      "date": "2025-10-27",
+      "source": "DataCite record for doi:10.5281/zenodo.17459187",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.17459187"
+    },
+    "na-ion-hierarchical-soc": {
+      "date": "2024-09-25",
+      "source": "DataCite record for doi:10.5281/zenodo.13836818",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.13836818"
+    },
+    "na-ion-high-throughput-formation": {
+      "date": "2023-05-29",
+      "source": "DataCite record for doi:10.5281/zenodo.7981010",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.7981010"
+    },
+    "na-ion-reference-pouch": {
+      "date": "2024-06-19",
+      "source": "DataCite record for doi:10.5281/zenodo.12165685",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.12165685"
+    },
+    "na-metal-chloride-cycling": {
+      "date": "2026-01-15",
+      "source": "DataCite record for doi:10.5281/zenodo.18258592",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18258592"
+    },
     "nasa-battery-data-set": {
       "date": "2010-09-13",
       "source": "data.nasa.gov 'Li-ion Battery Aging Datasets' (Issued 2010-09-13)",
@@ -383,6 +437,18 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.10852929"
     },
+    "ptma-organic-cells": {
+      "date": "2023-09-15",
+      "source": "DataCite record for doi:10.5281/zenodo.8348589",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.8348589"
+    },
+    "rapid-impedance-relaxation": {
+      "date": "2026-02-05",
+      "source": "DataCite record for doi:10.5281/zenodo.18494769",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18494769"
+    },
     "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries": {
       "date": "2025-01-31",
       "source": "DataCite record for doi:10.14459/2024mp1762675",
@@ -400,6 +466,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.14562265",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.14562265"
+    },
+    "reused-battery-deep-sorting": {
+      "date": "2025-02-12",
+      "source": "DataCite record for doi:10.5281/zenodo.14859404",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.14859404"
     },
     "rwth-48-cell-cycle-ageing": {
       "date": "2021-06-10",
@@ -429,6 +501,18 @@
       "date": "2024-07-11",
       "source": "OSF project 8jnr5",
       "kind": "Project created"
+    },
+    "semisolid-module-normal-operation": {
+      "date": "2025-12-03",
+      "source": "DataCite record for doi:10.5281/zenodo.17802636",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.17802636"
+    },
+    "silicon-burnout-60cells": {
+      "date": "2026-06-23",
+      "source": "DataCite record for doi:10.5281/zenodo.20259650",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.20259650"
     },
     "small-satellite-power-simulation-nasa": {
       "date": "2023-11-02",
