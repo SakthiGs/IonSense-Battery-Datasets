@@ -31,6 +31,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5683/sp3/thztjc"
     },
+    "alkali-metal-electrolyte-response": {
+      "date": "2026-01-31",
+      "source": "DataCite record for doi:10.5281/zenodo.17737546",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.17737546"
+    },
     "argonne-camp-2023": {
       "date": "2023-01-25",
       "source": "DataCite record for doi:10.18126/fdxq-7yul",
@@ -48,6 +54,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.10293071",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.10293071"
+    },
+    "aurora-robotic-battery-data": {
+      "date": "2025-06-30",
+      "source": "DataCite record for doi:10.5281/zenodo.15481955",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.15481955"
     },
     "bath-tempest-lfp-280ah-700cycle": {
       "date": "2026-04-17",
@@ -156,11 +168,29 @@
       "kind": "Released",
       "url": "https://doi.org/10.5287/ora-eonzaxjpm"
     },
+    "dielectrophoretic-electrode-sorting": {
+      "date": "2023-02-01",
+      "source": "DataCite record for doi:10.5281/zenodo.7593872",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.7593872"
+    },
+    "digibat-discovery-benchmark": {
+      "date": "2026-06-03",
+      "source": "DataCite record for doi:10.5281/zenodo.20532538",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.20532538"
+    },
     "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments": {
       "date": "2025-11-19",
       "source": "DataCite record for doi:10.5281/zenodo.17654406",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.17654406"
+    },
+    "dry-coating-nmc-extrusion": {
+      "date": "2026-01-05",
+      "source": "DataCite record for doi:10.5281/zenodo.18154014",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18154014"
     },
     "dynamic-cycling-enhances-battery-lifetime": {
       "date": "2024-11-12",
@@ -186,6 +216,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.17349085"
     },
+    "ev-weld-quality-images": {
+      "date": "2024-11-01",
+      "source": "DataCite record for doi:10.5281/zenodo.14025629",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.14025629"
+    },
     "evbattery-large-scale-ev-dataset": {
       "date": "2022-01-28",
       "source": "arXiv 2201.12358, version 1 (28 Jan 2022)",
@@ -210,6 +246,12 @@
       "source": "DataCite record for doi:10.17632/zh58byr53c",
       "kind": "Released",
       "url": "https://doi.org/10.17632/zh58byr53c"
+    },
+    "futuram-battery-compositions": {
+      "date": "2025-09-16",
+      "source": "DataCite record for doi:10.5281/zenodo.17100943",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.17100943"
     },
     "generative-learning-assisted-state-of-health-estimation-for-battery-recycling": {
       "date": "2024-11-23",
@@ -271,6 +313,18 @@
       "kind": "Released",
       "url": "https://doi.org/10.25380/iastate.22582234"
     },
+    "kit-electrolyte-5035": {
+      "date": "2022-10-24",
+      "source": "DataCite record for doi:10.5281/zenodo.7244938",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.7244938"
+    },
+    "lco-available-power-measurements": {
+      "date": "2024-06-26",
+      "source": "DataCite record for doi:10.5281/zenodo.12543439",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.12543439"
+    },
     "lg-18650hg2-mcmaster": {
       "date": "2020-02-25",
       "source": "DataCite record for doi:10.17632/cp3473x7xv",
@@ -324,6 +378,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.15606246"
     },
+    "mit-polymer-electrolyte-discovery": {
+      "date": "2025-08-05",
+      "source": "DataCite record for doi:10.5281/zenodo.16741234",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.16741234"
+    },
     "multi-stage-lithium-ion-battery-aging-study": {
       "date": "2024-08-06",
       "source": "DataCite record for doi:10.6084/m9.figshare.25975315",
@@ -371,6 +431,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.18258592",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.18258592"
+    },
+    "na-storage-solvent-cointercalation": {
+      "date": "2026-06-17",
+      "source": "DataCite record for doi:10.5281/zenodo.20728619",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.20728619"
     },
     "nasa-battery-data-set": {
       "date": "2010-09-13",
@@ -430,6 +496,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.10963338",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.10963338"
+    },
+    "printed-electrode-quality-images": {
+      "date": "2026-02-05",
+      "source": "DataCite record for doi:10.5281/zenodo.18500396",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18500396"
     },
     "probability-distributed-equivalent-circuit-model-dataset": {
       "date": "2024-03-22",
@@ -508,6 +580,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.17802636"
     },
+    "separator-quality-control-data": {
+      "date": "2021-11-10",
+      "source": "DataCite record for doi:10.5281/zenodo.5665583",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.5665583"
+    },
     "silicon-burnout-60cells": {
       "date": "2026-06-23",
       "source": "DataCite record for doi:10.5281/zenodo.20259650",
@@ -533,6 +611,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.17632/p5vbbytz3x"
     },
+    "sodium-solid-state-interlayers": {
+      "date": "2026-02-26",
+      "source": "DataCite record for doi:10.5281/zenodo.18786490",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18786490"
+    },
     "source-data-internal-sensors-in-a-smart-battery-impact-on-local-graphite-lithiation": {
       "date": "2024-11-26",
       "source": "Nature Communications source data (published 26 Nov 2024)",
@@ -550,6 +634,12 @@
       "source": "OSF project ju325",
       "kind": "Project created"
     },
+    "sulfide-solid-state-regulators": {
+      "date": "2026-07-06",
+      "source": "DataCite record for doi:10.5281/zenodo.20680738",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.20680738"
+    },
     "symmetric-bipolar-pulse-capacity-2026": {
       "date": "2026-03-22",
       "source": "DataCite record for doi:10.5281/zenodo.19163862",
@@ -561,6 +651,12 @@
       "source": "DataCite record for doi:10.25740/ky011nj6376",
       "kind": "Released",
       "url": "https://doi.org/10.25740/ky011nj6376"
+    },
+    "thermal-electrochemical-parameterisation": {
+      "date": "2021-08-09",
+      "source": "DataCite record for doi:10.5281/zenodo.5171873",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.5171873"
     },
     "tsinghua-ev": {
       "date": "2024-04-16",
