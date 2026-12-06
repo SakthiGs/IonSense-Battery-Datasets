@@ -2,6 +2,19 @@ cff-version: 1.2.0
 message: "If IonSense helped you discover or compare battery research resources, please cite the IonSense software/catalogue and also cite the original creators of every dataset you use."
 title: "IonSense: Battery Research Dataset Finder"
 type: software
+version: 1.0.0
+license: GPL-3.0-only
+abstract: >-
+  IonSense is an openly accessible software platform and curated metadata catalogue
+  for discovery, comparison and research suitability assessment of battery research
+  resources. This release indexes 109 resources across nine categories and includes
+  searchable resource pages, seven research collections, structured metadata,
+  Data Readiness Passports, source provenance, literature associations and exportable
+  research manifests. Catalogue records include datasets, portals, publications,
+  code and models; they are not necessarily independently validated datasets or
+  distinct experimental cohorts. IonSense does not rehost third-party datasets.
+  The GPL-3.0 license applies to repository code; third-party resources retain
+  their original licenses. Cite original creators when reusing their data.
 authors:
   - family-names: Gunasekar
     given-names: Sakthi Prabhu
