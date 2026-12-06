@@ -396,6 +396,8 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .use .chips{gap:5px}
 .tag{border-radius:6px;padding:1px 7px;font-size:12px;line-height:1.5;background:var(--sunken);color:var(--ink-2)}
 .use-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.gap-panel{border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);padding:10px 12px;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
+.gap-panel summary{cursor:pointer;font-weight:650;color:var(--accent-ink);line-height:1.55}.gap-label{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;white-space:nowrap}.gap-panel p{margin:6px 0;line-height:1.5}.gap-disclaimer{color:var(--muted);font-size:12px}.gap-basis{color:var(--ink-2)}.gap-list{padding-left:21px;margin:9px 0}.gap-list li{padding:6px 0}.gap-list li+li{border-top:1px solid var(--line)}
 .use-links a{color:var(--accent-ink);text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 
 /* Reported results: published numbers, ranked only within the same test set */
@@ -1323,6 +1325,7 @@ function exportResearchManifest() {
       knee_label_status: kneeOf(d)?.label_status || null,
       readiness_passport: passportOf(d),
       phase2_verification: phase2AuditOf(d),
+      research_gap_candidates: (USES[d.id]?.papers || []).map(p => researchGapCandidates(p,d)),
       related_records: relationshipsOf(d).map(r => ({
         other_id: r.a === d.id ? r.b : r.a,
         relationship: r.label,
@@ -1575,6 +1578,76 @@ function resultsSection(d) {
     tables, unranked);
 }
 
+/* RESEARCH_GAP_ENGINE_START */
+function researchGapCandidates(p,d){
+  // E0: deterministic, catalogue-grounded questions, never verified scientific gaps.
+  const tasks=(p.tasks||[]).map(String), methods=(p.methods||[]).map(String);
+  const title=String(p.title||''), taskText=tasks.join(' / '), methodText=methods.join(' / ');
+  const ctx=title+' '+taskText+' '+String(p.use||'')+' '+methodText;
+  const signalText=(d.signals||[]).join(', ');
+  const rules=[
+    [/thermal runaway heat prediction/i,'Thermal safety','Can heat-release estimates remain calibrated for cell types and abuse conditions not represented in training?','Hold out whole cell types or test conditions. Compare a simple heat-release regression and the recorded approach on matched inputs; assess MAE, interval coverage and worst-case errors.'],
+    [/fault diagnosis|anomaly detection/i,'Fault and anomaly detection','How reliably can the recorded fault or anomaly detection approach distinguish abnormal behaviour from normal operating variation on unseen systems?','If event or healthy labels exist, hold out whole systems and fault conditions; tune thresholds only on validation data. Compare a simple threshold or statistical detector; measure false alarms, missed events and detection delay.'],
+    [/safety analysis/i,'Safety and transfer','How stable are the reported safety observations or predictions across different cell types and test conditions?','If compatible records exist, stratify by cell type and abuse protocol; retain independent tests for evaluation. Compare condition-specific estimates and uncertainty; avoid pooling incompatible event definitions.'],
+    [/second-life classification/i,'Second-life generalisation','Can the recorded approach distinguish reuse suitability across unseen cell types or retirement histories?','Define application-specific reuse labels from documented criteria; hold out whole cells or retirement cohorts. Compare simple capacity/resistance screening and the recorded method using macro-F1 and per-class errors.'],
+    [/fast-charging optimisation|charging analysis/i,'Charging protocol transfer','How sensitive are the findings to charging protocols outside the original study conditions?','Where protocol and health labels exist, hold out charging policies and compare matched-condition baselines. Measure lifetime or charging outcomes and uncertainty under explicitly stated safety and operating constraints.'],
+    [/rul prediction|cycle life|short\/long-life classification|capacity forecasting|capacity fade prediction/i,'Lifetime prediction','How does the approach generalise when the prediction horizon and previously unseen cells or operating protocols change?','Define the end-of-life threshold and observation cutoff; use only available past observations, keep cells and batches disjoint, and account for censoring. Compare simple extrapolation or early-cycle regression using MAE in cycles/time and uncertainty coverage; for classification use macro-F1.'],
+    [/soh estimation|capacity estimation|health monitoring/i,'Health estimation','How robust is the reported health-estimation approach to unseen cells, operating conditions or chemistries and to reduced diagnostic measurements?','If reference health labels exist, hold out entire cells and at least one available condition or chemistry. Compare a simple capacity/health-feature regression with the recorded approach; report MAE or RMSE in explicit units and groupwise error.'],
+    [/soc estimation/i,'State estimation','How sensitive is the reported SOC approach to unseen drive profiles, temperatures and initial-state error?','Use independent cells or operating profiles with reference SOC if available; evaluate a coulomb-counting or equivalent-circuit baseline and the recorded method under matched input conditions. Report SOC MAE and maximum error; avoid future-data leakage.'],
+    [/voltage curve prediction|discharge voltage prediction/i,'Voltage trajectory prediction','Can the voltage prediction approach retain accuracy under unseen load profiles or temperatures?','Hold out complete profiles or cells and compare interpolation or an equivalent-circuit baseline on the same horizons. Report voltage MAE and peak error, including transient regions.'],
+    [/internal resistance/i,'Resistance estimation','How well do the resistance estimates transfer across temperature, SOC and cell age when measurement protocols are matched?','If diagnostic resistance labels exist, group by condition and hold out cells; compare a condition-aware regression and the recorded approach. Report resistance MAE and calibration uncertainty.'],
+    [/degradation analysis/i,'Degradation mechanisms','How stable are the reported degradation findings across ageing protocols or different diagnostic resolutions?','Separate calendar and cycle ageing where relevant, preserve cell provenance and compare matched operating conditions. Evaluate trajectory error or reproducibility of measured mechanism indicators; do not infer mechanism labels from capacity fade alone.'],
+    [/energy management/i,'Operational transfer','How robust are the energy-management conclusions under operating profiles or environments outside the original setting?','If compatible telemetry exists, hold out full systems or time periods; compare a simple rule-based reference and the recorded approach on energy, efficiency and constraint violations.'],
+  ];
+  const other=[
+    [/x-ray|computed tomography|radiograph|imaging|diffraction/i,'Imaging and measurement transfer','Can the reported imaging or structural findings be reproduced across acquisition settings or unseen cell samples?','Hold out complete cells or scans; compare a simple image or measurement baseline where applicable. Quantify repeatability, segmentation or measurement error and acquisition sensitivity.'],
+    [/magnetometr|susceptibility/i,'Magnetic measurement validity','How stable are the reported magnetic measurements or inferred relationships across cell geometry and acquisition conditions?','Use independent samples and matched electrical reference measurements if available; distinguish measured data from synthetic or derived inputs and report repeatability and uncertainty.'],
+    [/simulation|electrochemical model|DFN|parameter|equivalent circuit|modelling|modeling/i,'Model validity','How sensitive are the reported model predictions or fitted parameters to unseen operating conditions and parameter uncertainty?','Separate calibration from validation observations; compare a simpler physical model or parameter baseline under the same conditions. Report predictive error, identifiability and uncertainty.'],
+    [/material|text mining|database|literature review/i,'Metadata and literature coverage','How reproducible is the reported resource or analysis when applied to independent sources or a later publication window?','Define inclusion criteria, deduplicate sources, manually verify a sample and measure coverage, agreement and extraction error if applicable.'],
+    [/recycling|reuse|techno-economic|lifecycle/i,'Reuse and lifecycle robustness','How sensitive are the reported reuse or lifecycle conclusions to alternative assumptions and independent inputs?','Specify system boundaries and compare plausible scenarios with matched functional units. Report sensitivity and uncertainty; distinguish observed outcomes from model assumptions.'],
+    [/impedance|EIS|GITT|OCV|pulse|electrochem/i,'Diagnostic repeatability','How stable are the diagnostic observations under changes in measurement protocol and operating condition?','Where repeated diagnostics exist, compare within-cell and between-cell variation under matched conditions. Report repeatability, uncertainty and sensitivity to measurement settings.'],
+    [/strain|deformation|expansion|mechanical/i,'Mechanical measurement transfer','How repeatable are the reported mechanical measurements across cells, fixtures and operating conditions?','Use independent cells and matched sensor calibration; report within-condition repeatability and uncertainty, separating mechanical observations from inferred health labels.'],
+    [/./,'Independent reproducibility','Can the main reported finding be reproduced on an independent sample, operating condition or source record?','Select an outcome actually measured in the paper, establish a documented reference and independent evaluation unit, and report uncertainty and deviations from the original protocol.']
+  ];
+  const rule=rules.find(r=>r[0].test(taskText))||other.find(r=>r[0].test(ctx))||other[other.length-1];
+  const methodRules=[
+    [/quantum|\bqml\b/i,'Quantum contribution','What measurable contribution does the quantum component make under a controlled classical comparison?','Use identical preprocessing, cell-level splits and readouts; compare parameter- or feature-budget-matched classical encoders and a strong conventional baseline. Report predictive error, circuit resources, execution cost and simulator versus hardware results separately.'],
+    [/physics|mechanistic|electrochemical model|equivalent circuit|DFN|SPMe/i,'Physical consistency','How sensitive are conclusions to physical assumptions or constraints used by the recorded method?','Compare the recorded approach with an appropriate unconstrained or simpler physical reference where feasible. Evaluate observable prediction error and constraint residuals on held-out conditions.'],
+    [/transfer learning|continual learning|zero-shot/i,'Transfer evaluation','How much of the reported transfer performance depends on access to target-domain labels or adaptation data?','Compare no-adaptation, target-only and controlled adaptation using the same target-label budget; report errors on a target holdout untouched during adaptation.'],
+    [/bayesian|gaussian process|ensemble|uncertainty|probab/i,'Uncertainty calibration','Are predictive intervals or uncertainty estimates reliable under distribution shift?','On held-out groups, assess interval coverage and width or calibration error as appropriate; compare a simple calibrated reference. If the study does not produce uncertainty, test an explicit uncertainty extension.'],
+    [/transformer|attention|lstm|gru|mamba|neural|cnn|autoencoder|deep learning/i,'Model efficiency','How does the recorded learned model compare with a simpler model under the same input and training budget?','Compare with a small task-appropriate model using identical splits and features; report accuracy or error, parameter count, training/inference cost and seed variability.'],
+    [/random forest|xgboost|boost|regression|elastic net|ridge|PLSR|PCR|svm|support vector|machine learning/i,'Feature and baseline sensitivity','Which recorded input features or modelling choices contribute most under independent evaluation?','Use training-only feature selection, matched splits and ablations; compare a simple task-appropriate reference. Report groupwise performance and uncertainty, not just the best score.'],
+    [/calorimetry|radiography|spectroscopy|measurement|sensing|testing|ageing tests|design of experiments|thermography/i,'Measurement reliability','How much variation in the reported findings is attributable to measurement conditions rather than the underlying battery behaviour?','If repeated measurements exist, separate within-sample repeatability from between-sample variability and compare documented protocols. Report uncertainty and missing-data sensitivity.']
+  ];
+  const m=methodRules.find(r=>r[0].test(methodText));
+  const split=String(p.split||'').trim();
+  const question={category:rule[1],question:rule[2],experiment:rule[3]};
+  const suggestions=[question];
+  if(m)suggestions.push({category:m[1],question:m[2],experiment:m[3]});
+  else if(split)suggestions.push({category:'Evaluation protocol',question:'How sensitive are the findings to alternative valid independent evaluation splits?',experiment:'First reproduce the recorded protocol; then compare a defensible held-out grouping if the data permit. Keep preprocessing and model selection within training data; report differences and uncertainty.'});
+  return {
+    paper_key:String(p.doi||'').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'')||title.trim().toLowerCase(),
+    paper_title:title,dataset_id:d.id,dataset_name:d.name,evidence_level:'E0',
+    status:'Candidate hypothesis — not a verified literature gap',
+    basis:{tasks,methods,reported_use:String(p.use||''),recorded_split:split,source_evidence:String(p.evidence||''),catalogue_signals:signalText,source_url:String(p.doi||'').trim()?'https://doi.org/'+String(p.doi).trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,''):String(p.url||p.open_access_url||''),catalogue_reviewed:p.reviewed===true},
+    suggestions,
+    verification:'Check the full paper and relevant later literature for experiments already performed. Confirm original data access, labels, cohort independence and feasibility. Absence from catalogue metadata is not evidence that the paper omitted an experiment.'
+  };
+}
+/* RESEARCH_GAP_ENGINE_END */
+function researchGapPanel(p,d){
+ const g=researchGapCandidates(p,d);
+ return h('details',{class:'gap-panel'},
+   h('summary',{},'Research Gap Intelligence ',h('span',{class:'gap-label'},'E0 · suggested')),
+   h('p',{class:'gap-disclaimer'},'Candidate research questions generated from catalogue metadata. Not verified gaps, novelty claims or author-stated limitations.'),
+   h('p',{class:'gap-basis'},h('strong',{},'Paper context: '),g.basis.tasks.join(' · '),g.basis.methods.length?' | '+g.basis.methods.join(' · '):''),
+   g.basis.reported_use?h('p',{class:'gap-basis'},h('strong',{},'Recorded use: '),g.basis.reported_use):null,
+   g.basis.recorded_split?h('p',{class:'gap-basis'},h('strong',{},'Recorded evaluation: '),g.basis.recorded_split):null,
+   h('ol',{class:'gap-list'},g.suggestions.map(x=>h('li',{},h('strong',{},x.category),h('p',{},x.question),h('p',{},h('strong',{},'Possible experiment: '),x.experiment)))),
+   h('p',{class:'gap-basis'},h('strong',{},'Catalogue evidence: '),g.basis.source_evidence||'Not recorded',http(g.basis.source_url)?[' · ',extLink(http(g.basis.source_url),'Original study','link-btn')]:null),
+   h('p',{class:'gap-disclaimer'},g.verification));
+}
+
 function usesSection(d) {
   const papers = sortedUses(d);
   if (!papers.length) return null;
@@ -1600,6 +1673,7 @@ function usesSection(d) {
       h('div', { class: 'use-by' }, [p.authors, p.year, p.venue].filter(Boolean).join(' · ')),
       p.use ? h('p', { class: 'use-how' }, p.use) : null,
       facts.childNodes.length ? facts : null,
+      researchGapPanel(p,d),
       oa && oa !== href ? h('div', { class: 'use-links' }, h('a', { href: oa, target: '_blank', rel: 'noopener noreferrer' }, 'Free full text')) : null);
   };
   return h('section', { class: 'uses', id: 'detail-uses', 'aria-labelledby': 'uses-title' },

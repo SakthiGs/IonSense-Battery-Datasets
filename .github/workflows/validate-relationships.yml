@@ -11,6 +11,7 @@ on:
       - docs/research/**
       - docs/knee_quality.json
       - docs/research_uses.json
+      - scripts/validate_research_gaps.mjs
       - docs/sitemap.xml
       - docs/catalogue.css
       - scripts/build_seo_pages.mjs
@@ -25,6 +26,7 @@ on:
       - docs/research/**
       - docs/knee_quality.json
       - docs/research_uses.json
+      - scripts/validate_research_gaps.mjs
       - docs/sitemap.xml
       - docs/catalogue.css
       - scripts/build_seo_pages.mjs
@@ -63,3 +65,5 @@ jobs:
           for f in /tmp/ionsense-inline-*.js; do node --check "$f"; done
       - name: Check generated SEO pages and sitemap
         run: node scripts/build_seo_pages.mjs --check
+      - name: Validate research gap hypothesis coverage
+        run: node scripts/validate_research_gaps.mjs

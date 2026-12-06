@@ -28,6 +28,10 @@ The current index contains **109 entries in 9 research categories**. It covers r
 - **Visit original sources** and linked publications. Source owners retain control of their data and licensing terms.
 - **Suggest corrections or new records** through GitHub Issues.
 
+## Research Gap Intelligence (E0 hypotheses)
+
+Expand **Research Gap Intelligence** below any paper in a dataset's **Used in research** section. IonSense proposes task- and method-aware research questions and possible experiments using existing catalogue metadata. The research manifest also exports these suggestions. They are **not verified literature gaps or claims of novelty**; check full papers and later literature, source access, labels and feasibility before pursuing them. See the [evidence policy](docs/RESEARCH_GAP_METHOD.md).
+
 ## Data Readiness Passports (initial metadata-only snapshot)
 
 Each of the **109 indexed resources** has a passport in its detail view. Each passport covers identity/provenance, data-file accessibility, measurements, chemistry, ground-truth labels/tasks, cohort independence, licensing and reproducibility. Individual passports and filtered research manifests can be downloaded as JSON.
