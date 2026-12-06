@@ -3076,6 +3076,151 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Related sparse-transformer trajectory forecasting and interval evaluation already exist; exact publication chronology and relevance require checking before a novelty claim."
       }
     ]
+  },
+  "pulsebat: a field-accessible dataset for second-life battery diagnostics from realistic histories using multidimensional rapid pulse test": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original preprint abstract, related release repository's indexed data-processing notes, and published independent rapid-pulse diagnostic study. Full preprint HTML unavailable; raw data and overlap between releases not audited.",
+    "already_done": "PulseBat documents repeated pulse characterization across ten pulse widths, ten magnitudes and multiple SOC/SOH conditions on retired cells. Related release documentation warns that voltage-protection clipping can introduce SOC drift across adjacent pulses. Independent rapid-pulse diagnostic research already investigates health and SOC inference.",
+    "rationale": "A large number of pulse records does not equal a large number of independent cells. Rather than claim rapid pulse estimation is new, assess how a deliberately limited subset of existing measured pulse observations performs when evaluated on previously unseen physical cells and when available measurement conditions differ.",
+    "category": "Pulse diagnostic observation budget",
+    "question": "At a fixed number of observed pulse responses per retired cell, which training-selected measurement subset preserves SOH accuracy across held-out cells and SOC conditions?",
+    "experiment": "Verify the release version, physical-cell IDs and measured pulse quality flags. On training cells only, compare a fixed subset, a randomly chosen subset, and a data-selected subset against the full measured-feature baseline using matched regressors. Test on independent cells; report results by SOC and cell type. Use existing records exclusively and do not infer missing responses as measured. Separately audit clipped measurements and SOC drift using documented quality flags. Before any external evaluation, verify whether related releases share physical cells.",
+    "prerequisites": "Measured pulse-response data with cell identifiers, SOC provenance, independent reference capacity labels and actual pulse availability. A retrospective subset comparison is not a validated new measurement procedure. Review full original methods to establish whether similar subset studies were already performed.",
+    "success_criterion": "Report per-cell SOH MAE, worst-group error, estimate availability and observed measurement count. Reject the subset strategy if it loses accuracy beyond a prespecified margin against the full measured-feature baseline or benefits only from repeated-cell contamination.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2502.16848",
+        "locator": "Abstract",
+        "finding": "Repeated measurements across a multidimensional pulse grid and health conditions are explicitly documented."
+      },
+      {
+        "url": "https://github.com/terencetaothucb/Pulse-Voltage-Response-Generation",
+        "locator": "Indexed README data-processing and voltage-protection notes",
+        "finding": "Related release warns about cumulative SOC deviation; verify overlap with expanded PulseBat before transferring conclusions."
+      },
+      {
+        "url": "https://doi.org/10.1149/1945-7111/addd50",
+        "locator": "Indexed abstract and train/test grouping discussion",
+        "finding": "Rapid DC pulse health/SOC diagnostics and grouped evaluation are already investigated."
+      }
+    ]
+  },
+  "10.1038/s41597-025-05360-7": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher and PMC indexed dataset description, methods and capacity-test text; related 2026 article summary. Direct full-text access blocked; source files and number of independent modules per application not audited.",
+    "already_done": "The dataset follows repurposed EV battery modules across six second-life use cases without available first-life histories. Each use case begins with a capacity measurement to establish an initial performance reference. Related transfer-learning research already uses this dataset for health estimation.",
+    "rationale": "Second-life SOH estimation itself is established. Since the dataset provides an initial second-life reference rather than known original first-life degradation, assess how prediction changes when that reference is missing. This is different from the first-life history masking study proposed for a separate, paired-history cohort.",
+    "category": "Second-life enrollment calibration",
+    "question": "How much does access to the initial second-life capacity test improve subsequent usable-capacity forecasting, relative to a model enrolled after operation has already begun?",
+    "experiment": "Verify module identities, cycle recipes, valid capacity-test records and any changes to instrumentation. Compare initial-reference oracle, first-available-later-reference and no-reference prediction using the same fixed recent operational observation windows and simple baselines. Hold out entire modules when possible, and report within-module time-forward tests separately. Treat missing initial tests as simulated information loss. Evaluate on measured second-life capacity only, not inferred original vehicle capacity.",
+    "prerequisites": "Timestamped module current/voltage records, independent capacity measurements, application and module IDs and initial reference definition. Verify adequate independent modules before claiming cross-application performance. First-life usage and original cell-level SOH are not known from this source.",
+    "success_criterion": "Report measured capacity error, error versus enrollment time, estimate coverage and uncertainty at the module level. Reject no-reference equivalence if error exceeds a prespecified margin or requires future diagnostic measurements. Do not equate module usable capacity with intrinsic cell SOH.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41597-025-05360-7",
+        "locator": "Indexed dataset description and capacity-test method",
+        "finding": "No first-life records and an initial reference capacity test for each use case are explicitly documented."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.sciaf.2026.e03244",
+        "locator": "Indexed article section on the long-term second-life dataset",
+        "finding": "Related CNN-BiLSTM-attention transfer learning already uses this dataset."
+      }
+    ]
+  },
+  "10.1038/s41586-025-09951-7": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published Nature abstract and Zenodo data record; direct publisher article inaccessible. Full acquisition policy, protocol details, supplementary material and data files have not been independently reviewed.",
+    "already_done": "Discovery Learning trains on public battery data from different cell designs and reports 7.2% test error using early physical features from 50 cycles of 51% of prototypes. Its purpose is already to reduce experimental burden through learning across designs. A public dataset accompanies the article.",
+    "rationale": "Minimal-experiment design and zero-shot transfer are existing contributions. A narrower evaluation is whether aggregate prediction error adequately captures reliability when the practical goal is ranking candidate designs, particularly when several candidates have similar lifetimes.",
+    "category": "Design ranking reliability at fixed test budget",
+    "question": "At a fixed number of experimentally observed prototypes and early cycles, how reliably do predicted lifetime rankings identify the best measured designs, including cases with nearly tied outcomes?",
+    "experiment": "Obtain the original full acquisition policy, dataset schema and outcome definitions before reproduction. Replay only archived measured prototypes, using the published selection method as baseline if reproducible. Compare random and diversity-based selection at the same prototype and observation budgets, and evaluate lifetime error, rank agreement and top-k selection regret within the measured candidate pool. Group all replicates of a design and reserve independent test designs. Do not invent outcomes for unmeasured prototypes or claim prospective experimental savings from retrospective replay.",
+    "prerequisites": "Design identity, replicate structure, source-training provenance, measured early features and lifetime outcomes, and the original selection/split policy. If acquisition order or measurement costs are unavailable, label the exercise a fixed-budget retrospective sensitivity analysis. Verify full paper for existing ranking analyses before publication.",
+    "success_criterion": "At matched budgets report lifetime MAE, rank correlation, top-k recall and regret relative to best measured candidates, with uncertainty clustered by design. Reject a ranking benefit if results are unstable across selections or no better than random/diversity baselines.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-025-09951-7",
+        "locator": "Published abstract",
+        "finding": "Documents public-data transfer, early observations of a subset of prototypes and reported prediction error."
+      },
+      {
+        "url": "https://zenodo.org/records/17654407",
+        "locator": "Dataset record description",
+        "finding": "An accompanying research dataset is listed; its files and completeness were not audited."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41586-020-1994-5",
+        "locator": "Abstract",
+        "finding": "Earlier closed-loop battery optimization already targets efficient candidate selection; novelty cannot rest on experimental selection alone."
+      }
+    ]
+  },
+  "10.1016/j.joule.2021.09.015": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract and indexed introduction, plus subsequent Joule feature-design article and recent trajectory-prediction summary. Full original methods unavailable; source records not inspected.",
+    "already_done": "Weng et al. identify post-formation low-SOC resistance as an early predictor of lifetime and caution that an optimal formation protocol is not necessarily transferable to other battery designs. A later feature-design study reports dependence of the resistance feature on formation temperature and proposes formation-curve features without additional diagnostic cycles. A recent related study links formation data to resistance and degradation trajectories.",
+    "rationale": "Low-SOC resistance prediction and alternative formation features are already published. A concrete follow-up is a group-held-out comparison of whether resistance adds predictive information beyond formation-curve features when formation temperature is not supplied to the estimator.",
+    "category": "Formation diagnostic incremental information",
+    "question": "Does measured post-formation resistance improve out-of-group lifetime prediction over formation-curve features when formation temperature is withheld from the model?",
+    "experiment": "Reproduce the published resistance and subsequent curve-feature baselines from full methods. Identify common measured variables across cohorts, then compare curve-only, resistance-only and combined regressors with and without known formation-temperature metadata at matched complexity. Split by entire formation-protocol groups, preserving replicate independence; reserve measured temperature groups where data permit. Treat missing metadata as an explicit sensitivity experiment. Do not infer cross-design validity without independent compatible designs.",
+    "prerequisites": "Native formation voltage/capacity traces, measured post-formation resistance, consistent SOC and temperature conditions, protocol IDs and measured lifetime endpoints. Confirm datasets share neither physical cells nor test information. If temperature groups do not overlap in other conditions, do not interpret a predictive difference as causal.",
+    "success_criterion": "Report group-held-out lifetime MAE, incremental gain from resistance, error by temperature group and diagnostic measurement cost. Reject incremental value if a simpler curve-only estimator performs comparably at a smaller observation budget.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2542435121004438",
+        "locator": "Abstract and indexed introduction",
+        "finding": "Low-SOC resistance predictor and design-specific formation limitations are original contributions."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2542435125000650",
+        "locator": "Indexed feature-design discussion and Note S1 reference",
+        "finding": "Later formation-curve features are established, and the resistance feature's temperature limitation is discussed."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352484726008085",
+        "locator": "Indexed article summary",
+        "finding": "Related formation-to-resistance-to-capacity trajectory modelling and temperature-free sensitivity analysis already exist; the proposed comparison must be checked against its full methods."
+      }
+    ]
+  },
+  "data-driven analysis of battery formation reveals the role of electrode utilization in extending cycle life": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract and indexed experimental-design text including three replicates per protocol; institutional publication and dataset records. Full paper and raw records not independently audited.",
+    "already_done": "The study compares 62 formation protocols on 186 cells, identifying formation current and temperature as important variables and relating lifetime improvements to distinct electrode-utilization and interphase effects. The experimental design includes three replicates per condition and periodic reference diagnostics. Later feature-design work already predicts lifetime from formation curves.",
+    "rationale": "The effect of formation settings and electrode utilization is already investigated. With only three replicates per protocol, a useful statistical extension is to examine how uncertainty in within-protocol variability affects ranking of measured candidate protocols. This differs from Discovery Learning's selection budget across novel designs.",
+    "category": "Protocol replicate uncertainty",
+    "question": "How stable are the rankings of measured formation protocols when finite replicate uncertainty and alternative measured service-life metrics are accounted for?",
+    "experiment": "Obtain the full paper and archive and reproduce its protocol-level summaries. For protocols with complete valid replicates, compare empirical mean rankings, a simple partial-pooling model and a resampling sensitivity analysis; assess held-out replicate predictive performance. Evaluate measured lifetime and cumulative delivered energy separately at common supported endpoints. Report ranking uncertainty and whether the same candidate protocols remain competitive under different metrics. Treat unfinished tests as censored and avoid fabricating replication. Analyze existing measurements only.",
+    "prerequisites": "Physical-cell and protocol IDs, complete replicate outcomes, energy and reference-capacity logs, censoring and exclusion reasons. With three replicates per condition, uncertainty estimates require strong assumptions; report prior sensitivity and use independent replication for any manufacturing claim. Check whether the original full article already reports the proposed uncertainty analysis.",
+    "success_criterion": "Report predictive error for held-out replicates, rank stability, uncertainty intervals for protocol-level metrics and sensitivity to pooling assumptions. Reject a robust ranking claim if ordering changes substantially under reasonable uncertainty models or endpoint choices. No causal mechanism or manufacturing recommendation from rank analysis alone.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2542435124003532",
+        "locator": "Abstract",
+        "finding": "Formation campaign size, relevant parameters and electrode-utilization interpretation."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2542435124003532",
+        "locator": "Indexed experimental-design text and Fig. 2D summary",
+        "finding": "Three replicates per formation protocol and diagnostic testing are documented."
+      },
+      {
+        "url": "https://data.matr.io/8/",
+        "locator": "Associated dataset landing page",
+        "finding": "The formation campaign has a public data record; individual file contents not inspected."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2542435125000650",
+        "locator": "Abstract",
+        "finding": "Subsequent formation-curve feature prediction is already investigated."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

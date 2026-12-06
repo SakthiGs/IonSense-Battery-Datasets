@@ -49,3 +49,7 @@ Five source-reviewed directions: seasonal home-storage capacity-estimation avail
 ### Batch 10 — 6 December 2026
 
 Five source-supported directions: accelerated calendar-aging forecast reliability, missing reference diagnostic visits, continual-update resource budgets, equivalent-circuit feature reliability, and multivariate diagnostic availability. Three E2 and two E1. Publisher indexed method excerpts and directly accessible abstracts were checked; original full text/PDF access was blocked for these papers, and no visual PDF review or raw-data audit was possible. E1 directions are based on documented premises rather than verified omissions. No comprehensive novelty search or experimental validation. Forty-nine unique paper records now have source-reviewed directions.
+
+### Batch 11 — 6 December 2026
+
+Five source-supported E1 directions: PulseBat diagnostic observation budgets, second-life enrollment calibration, Discovery Learning design-ranking reliability, incremental formation-diagnostic information, and formation protocol replicate uncertainty. All use documented premises from published abstracts and indexed source text; direct full-text retrieval was blocked, and no claim is made that the proposed experiment is absent from the full papers. Original files, cohort overlap and experimental feasibility have not been audited. Fifty-four distinct paper records now have source-reviewed directions. No E2 promotion for this batch, systematic novelty claim, or experimental validation.
