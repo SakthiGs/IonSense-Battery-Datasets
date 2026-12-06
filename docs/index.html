@@ -1317,6 +1317,107 @@ function groupGapRows(rows){
   return [...papers.values()].map(p=>({...p,opportunities:[...p.opportunities.values()]})).sort((a,b)=>(b.year||0)-(a.year||0)||a.title.localeCompare(b.title));
 }
 /* GAP_EXPLORER_END */
+/* NOVELTY_VERIFICATION_START */
+const NOVELTY_SCREENINGS = {
+  "10.3390/app15179452": {
+    "query": "battery anomaly detection benchmark quantum isolation forest variational quantum battery anomaly detection",
+    "finding": "Related classical anomaly benchmarks and transferable latent representations exist. The exact matched-encoder comparison on independently labelled events was not established by the search snippets.",
+    "sources": [
+      [
+        "https://arxiv.org/abs/2511.01745",
+        "OSBAD open-access benchmark",
+        "Related benchmark"
+      ],
+      [
+        "https://www.sciencedirect.com/science/article/pii/S2352152X25046262",
+        "Transferable variational autoencoder anomaly detection",
+        "Related representation and label-scarcity problem"
+      ]
+    ],
+    "status": "related_found",
+    "screened_on": "2026-12-06",
+    "scope": "Targeted web search; indexed titles and snippets only. No full-text comparison, exhaustive database search or verified novelty finding."
+  },
+  "battery health prognosis using physics-informed neural network with quantum feature mapping": {
+    "query": "battery state of health quantum LSTM matched classical gates quantum kernel physics informed battery transfer learning",
+    "finding": "Quantum-kernel battery prognosis and physics-informed transfer learning are already studied. Matched Nyström rank, source-only landmarks and fixed target-label budgets need methods-level comparison.",
+    "sources": [
+      [
+        "https://www.sciencedirect.com/science/article/pii/S2949822826000614",
+        "Quantum kernel learning achieves battery prognostics on noisy quantum hardware",
+        "Related quantum-kernel method"
+      ],
+      [
+        "https://www.sciencedirect.com/science/article/pii/S0306261925018914",
+        "Physics-informed transfer learning by embedding physics into activation functions",
+        "Related transfer methodology"
+      ]
+    ],
+    "status": "related_found",
+    "screened_on": "2026-12-06",
+    "scope": "Targeted web search; indexed titles and snippets only. No full-text comparison, exhaustive database search or verified novelty finding."
+  },
+  "quantum-enhanced recurrent neural networks via variational quantum gating for battery state of health prediction": {
+    "query": "battery state of health quantum LSTM matched classical gates quantum kernel physics informed battery transfer learning",
+    "finding": "Hybrid quantum recurrent SOH models already exist. Whether bounded classical gates were compared at matched parameter and state budgets requires full-method review.",
+    "sources": [
+      [
+        "https://doi.org/10.1007/s11227-026-08620-4",
+        "Multi-dataset battery health prediction using QML",
+        "Related recurrent model"
+      ]
+    ],
+    "status": "related_found",
+    "screened_on": "2026-12-06",
+    "scope": "Targeted web search; indexed titles and snippets only. No full-text comparison, exhaustive database search or verified novelty finding."
+  },
+  "10.1007/s11227-026-08620-4": {
+    "query": "battery state of health quantum LSTM matched classical gates quantum kernel physics informed battery transfer learning",
+    "finding": "Related quantum-gated LSTM and physics-informed transfer work exists. Whole-dataset holdout and fixed-label-budget matched classical comparisons remain unverified.",
+    "sources": [
+      [
+        "https://arxiv.org/abs/2604.20438",
+        "Quantum-enhanced recurrent neural networks via variational quantum gating",
+        "Related recurrent architecture"
+      ],
+      [
+        "https://www.sciencedirect.com/science/article/pii/S0306261925018914",
+        "Physics-informed transfer learning by embedding physics into activation functions",
+        "Related transfer methodology"
+      ]
+    ],
+    "status": "related_found",
+    "screened_on": "2026-12-06",
+    "scope": "Targeted web search; indexed titles and snippets only. No full-text comparison, exhaustive database search or verified novelty finding."
+  },
+  "10.62411/jimat.v2i2.15055": {
+    "query": "battery lifetime prediction quantum feature encoding gradient boosting unseen charging protocols battery cycle life",
+    "finding": "Generalization across unseen operating conditions is an established research direction. The exact quantum encoder attribution experiment under protocol holdout requires full-text comparison against classical approaches.",
+    "sources": [
+      [
+        "https://www.sciencedirect.com/science/article/pii/S2405829726004289",
+        "Meta-learning framework for battery lifetime prediction across unseen operating conditions",
+        "Related protocol generalization"
+      ],
+      [
+        "https://www.nature.com/articles/s42256-024-00972-x",
+        "Battery lifetime prediction across diverse ageing conditions with inter-cell deep learning",
+        "Related cross-condition prediction"
+      ]
+    ],
+    "status": "related_found",
+    "screened_on": "2026-12-06",
+    "scope": "Targeted web search; indexed titles and snippets only. No full-text comparison, exhaustive database search or verified novelty finding."
+  }
+};
+const noveltyOf=key=>NOVELTY_SCREENINGS[key]||null;
+const noveltyLabel=key=>noveltyOf(key)?'Related work found — exact overlap unverified':'Not screened';
+function noveltyPanel(key){
+ const n=noveltyOf(key);
+ return h('details',{class:'gap-rank'},h('summary',{},'Novelty verification — '+noveltyLabel(key)),n?[h('p',{},n.finding),h('p',{},'Screened: '+n.screened_on+' · '+n.scope),h('p',{},'Search query: '+n.query),h('ul',{},n.sources.map(([url,title,relation])=>h('li',{},extLink(http(url),title,'link-btn'),' — '+relation)))]:h('p',{},'No separate literature screening has been recorded for this proposal.'),h('p',{class:'gap-disclaimer'},'Next: inspect full methods, datasets, splits, baselines and outcomes; compare earlier and later work. Novelty is not established by absence of search results.'));
+}
+/* NOVELTY_VERIFICATION_END */
+
 /* OPPORTUNITY_RANKING_START */
 /* Triage only: score measures documented preparation, never scientific novelty. */
 const OPPORTUNITY_RUBRIC = {version:1, evidence:30, plan:30, readiness:40,
@@ -1447,7 +1548,7 @@ function evidenceIntelligenceMatrix(records,rows){
       h('p',{},'Data availability: '+x.ds.length+' task-labelled resources. Publication coverage: '+x.papers.size+' mapped papers (not literature saturation). Evidence: '+x.e1+' E1 and '+x.e2+' E2 paper keys.'),
       h('p',{},'Readiness documentation: '+x.bestListed+'/40 best listed resource; '+x.bestProposal+'/40 best proposal-linked context. Novelty and actual feasibility: not assessed.'),
       x.ds.length?h('details',{},h('summary',{},'Task-labelled resources ('+x.ds.length+')'),h('ul',{},x.ds.map(d=>h('li',{},h('button',{class:'link-btn',type:'button',onclick:()=>openDetail(d)},d.name))))):null,
-      x.proposals.length?h('div',{},x.proposals.map(o=>h('details',{class:'gap-rank'},h('summary',{},o.question),h('p',{},http(o.source_url)?extLink(http(o.source_url),o.paper_title,'link-btn'):o.paper_title,' · '+gapEvidenceLabel(o.evidence_level)),h('p',{},h('strong',{},'Proposed experiment: '),o.experiment),gapReviewDetails(o.review),opportunityRankingPanel(o.rank),h('p',{},'Check proposed baselines against later literature; no baseline or quantum advantage is inferred.')))):h('p',{},'No E1/E2 proposal mapped to this combination. Search the literature and verify task and chemistry labels before proposing a study.'),
+      x.proposals.length?h('div',{},x.proposals.map(o=>h('details',{class:'gap-rank'},h('summary',{},o.question),h('p',{},http(o.source_url)?extLink(http(o.source_url),o.paper_title,'link-btn'):o.paper_title,' · '+gapEvidenceLabel(o.evidence_level)),h('p',{},h('strong',{},'Proposed experiment: '),o.experiment),gapReviewDetails(o.review),noveltyPanel(o.paper_key),opportunityRankingPanel(o.rank),h('p',{},'Check proposed baselines against later literature; no baseline or quantum advantage is inferred.')))):h('p',{},'No E1/E2 proposal mapped to this combination. Search the literature and verify task and chemistry labels before proposing a study.'),
       h('p',{class:'gap-disclaimer'},'Classification is a conservative catalogue triage rule, not proof of unresolved science. Multi-chemistry paper attribution is provisional.')
     );
   };
@@ -1492,16 +1593,17 @@ function researchGapsView(){
   const search=h('input',{type:'search',placeholder:'Search papers, tasks, methods, opportunities…','aria-label':'Search research opportunities',value:state.gapQuery||'',oninput:e=>{state.gapQuery=e.target.value;state.gapPage=1;draw();writeUrl();}});
   const cat=h('select',{'aria-label':'Filter opportunity category',onchange:e=>{state.gapCategory=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All opportunity categories'),categories.map(c=>h('option',{value:c,selected:c===state.gapCategory},c)));
   const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Source-reviewed directions (E1/E2)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
+  const noveltySelect=h('select',{'aria-label':'Novelty screening status',onchange:e=>{state.noveltyFilter=e.target.value;state.gapPage=1;draw();}},h('option',{value:''},'All novelty screening statuses'),h('option',{value:'related_found',selected:state.noveltyFilter==='related_found'},'Related work found'),h('option',{value:'not_screened',selected:state.noveltyFilter==='not_screened'},'Not screened'));
   const rankSort=h('select',{'aria-label':'Sort research opportunities',onchange:e=>{state.gapSort=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'preparation',selected:state.gapSort==='preparation'},'Preparation score (highest first)'),h('option',{value:'recent',selected:state.gapSort==='recent'},'Publication year (newest first)'));
   const exportBtn=h('button',{type:'button',class:'btn',onclick:()=>{
-    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'');
+    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'').filter(r=>!state.noveltyFilter||(noveltyOf(r.paper_key)?.status||'not_screened')===state.noveltyFilter);
     if(!selected.length)return;
-    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'E0 brainstorming and source-supported E1/E2 directions. No claim of novelty or experimental validation. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected,ranking_rubric:OPPORTUNITY_RUBRIC,ranking:groupGapRows(selected).flatMap(p=>p.opportunities.map(o=>({paper_key:p.key,question:o.question,...opportunityRank(o,PASSPORTS)})))};
+    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'E0 brainstorming and source-supported E1/E2 directions. No claim of novelty or experimental validation. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected,novelty_screenings:Object.fromEntries([...new Set(selected.map(r=>r.paper_key))].map(k=>[k,noveltyOf(k)||{status:'not_screened'}])),ranking_rubric:OPPORTUNITY_RUBRIC,ranking:groupGapRows(selected).flatMap(p=>p.opportunities.map(o=>({paper_key:p.key,question:o.question,...opportunityRank(o,PASSPORTS)})))};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
     const a=h('a',{href:url,download:'ionsense-research-gap-hypotheses.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }},'Export filtered opportunities');
   function draw(){
-    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'');
+    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'').filter(r=>!state.noveltyFilter||(noveltyOf(r.paper_key)?.status||'not_screened')===state.noveltyFilter);
     const groups=groupGapRows(selected).map(p=>({...p,opportunities:p.opportunities.map(o=>({...o,rank:opportunityRank(o,PASSPORTS)}))}));
     if(state.gapSort==='preparation'){for(const p of groups)p.opportunities.sort((a,b)=>b.rank.score-a.rank.score);groups.sort((a,b)=>Math.max(...b.opportunities.map(o=>o.rank.score))-Math.max(...a.opportunities.map(o=>o.rank.score))||(b.year||0)-(a.year||0)||a.title.localeCompare(b.title));}
     const size=12,maxPage=Math.max(1,Math.ceil(groups.length/size));
@@ -1514,17 +1616,17 @@ function researchGapsView(){
       h('div',{class:'gap-paper-head'},http(p.source_url)?extLink(http(p.source_url),p.title,'use-title'):h('h3',{},p.title),h('div',{class:'use-by'},[p.authors,p.year,p.venue].filter(Boolean).join(' · '))),
       p.opportunities.map(o=>h('div',{class:'gap-opportunity'},h('div',{class:'gap-opportunity-head'},h('strong',{},o.category),h('span',{class:'gap-label'},gapEvidenceLabel(o.evidence_level))),
         h('p',{class:'gap-question'},o.question),h('p',{},h('strong',{},'Possible experiment: '),o.experiment),
-        opportunityRankingPanel(o.rank),gapReviewDetails(o.review),
+        opportunityRankingPanel(o.rank),noveltyPanel(p.key),gapReviewDetails(o.review),
         h('details',{class:'gap-contexts'},h('summary',{},`Dataset context and evidence (${o.contexts.length})`),o.contexts.map(c=>h('div',{class:'gap-context'},h('button',{type:'button',class:'link-btn',onclick:()=>{const d=data.find(x=>x.id===c.dataset_id);if(d)openDetail(d,'detail-uses');}},c.dataset_name),h('p',{},h('strong',{},'Catalogue evidence: '),c.basis.source_evidence||'Not recorded'),c.basis.recorded_split?h('p',{},h('strong',{},'Recorded split: '),c.basis.recorded_split):null,c.basis.reported_use?h('p',{},c.basis.reported_use):null))),
         h('div',{class:'gap-dataset-links'},h('span',{},'Datasets: '),o.contexts.map(c=>h('button',{type:'button',class:'btn',onclick:()=>{const d=data.find(x=>x.id===c.dataset_id);if(d)openDetail(d,'detail-uses');}},c.dataset_name)))))));
     const pagination=h('div',{class:'gap-pagination'},h('button',{class:'btn',type:'button',disabled:state.gapPage<=1,onclick:()=>{state.gapPage--;draw();status.scrollIntoView({block:'nearest'});}},'Previous'),h('span',{},`Page ${state.gapPage} of ${maxPage}`),h('button',{class:'btn',type:'button',disabled:state.gapPage>=maxPage,onclick:()=>{state.gapPage++;draw();status.scrollIntoView({block:'nearest'});}},'Next'));
     list.replaceChildren(...(cards.length?[...cards,pagination]:[h('div',{class:'empty'},h('h3',{},'No matching research opportunities'),h('p',{},'Try another research search or category, clear dataset filters, or select All ideas and directions to include unreviewed E0 hypotheses.'))]));
   }
-  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size]];
+  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size],['Novelty-screened papers',new Set(rows.filter(r=>noveltyOf(r.paper_key)).map(r=>r.paper_key)).size]];
   wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
     researchCoverageHeatmap(results,rows),
     evidenceIntelligenceMatrix(results,rows),
-    h('div',{class:'gap-explorer-controls'},search,cat,level,rankSort,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='reviewed';state.gapSort='preparation';rankSort.value='preparation';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
+    h('div',{class:'gap-explorer-controls'},search,cat,level,rankSort,noveltySelect,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='reviewed';state.noveltyFilter='';noveltySelect.value='';state.gapSort='preparation';rankSort.value='preparation';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
     h('p',{class:'gap-scope'},'Dataset search and filters above also constrain this view. The opportunity search matches paper titles, authors, methods, questions and experiments. Counts are for the selected datasets.'),
     h('details',{class:'gap-rank'},h('summary',{},'How the preparation ranking works'),h('p',{},'Review documentation: up to 30 points reserved (10 catalogue-only, 20 scoped review, 0 unreviewed; the final 10 are reserved for future independently audited review evidence). Plan documentation: 5 points per populated question, experiment, prerequisite, success criterion, rationale and prior-work field (30 max). Dataset readiness: up to 40 points from eight passport dimensions; source reviewed = 5, desk reviewed = 2.5, catalogue recorded = 1.25, other or missing = 0. Highest-scoring selected dataset context is used, not a sum across datasets. Scores do not measure scientific novelty or probability of success.')),status,list);
   draw();
@@ -5001,7 +5103,7 @@ function researchGapPanel(p,d){
    g.basis.reported_use?h('p',{class:'gap-basis'},h('strong',{},'Recorded use: '),g.basis.reported_use):null,
    g.basis.recorded_split?h('p',{class:'gap-basis'},h('strong',{},'Recorded evaluation: '),g.basis.recorded_split):null,
    h('ol',{class:'gap-list'},g.suggestions.map(x=>h('li',{},h('strong',{},x.category),h('p',{},x.question),h('p',{},h('strong',{},'Possible experiment: '),x.experiment)))),
-   gapReviewDetails(g.review),
+   noveltyPanel(g.paper_key),gapReviewDetails(g.review),
    h('p',{class:'gap-basis'},h('strong',{},'Catalogue evidence: '),g.basis.source_evidence||'Not recorded',http(g.basis.source_url)?[' · ',extLink(http(g.basis.source_url),'Original study','link-btn')]:null),
    h('p',{class:'gap-disclaimer'},g.verification));
 }
