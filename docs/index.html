@@ -3511,6 +3511,111 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Related operational-data estimation is already investigated in home storage; distinct system types and labels require separate evaluation."
       }
     ]
+  },
+  "10.1109/access.2026.3727788": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Author-maintained repository README; full article not independently inspected. Catalogue author's own study.",
+    "already_done": "CQRF uses a fixed feature map and 125-parameter readout; QRR uses recurrent feedback. Transfer experiments and hardware feasibility are already reported.",
+    "rationale": "The internal recurrent comparison cannot by itself isolate the value of quantum feature geometry.",
+    "category": "Matched feature-map attribution",
+    "question": "At identical input and feature budgets, does CQRF improve independent-cell SOH prediction over classical nonlinear feature maps?",
+    "experiment": "Compare CQRF, QRR, random Fourier and polynomial maps and non-entangling circuit maps at 57 features with identical readouts. Use training-only normalization, paired seeds and cell-disjoint splits; vary reservoir seeds separately.",
+    "prerequisites": "Reconstruct missing feature caches and splits; verify HUST results independently; match temporal inputs and tuning budgets. Disclose author involvement.",
+    "success_criterion": "Paired per-cell MAE, macro MAPE, seed sensitivity and generation cost. Reject benefit if classical maps match performance. Simulation does not establish hardware advantage.",
+    "sources": [
+      {
+        "url": "https://github.com/SakthiGs/CQRF-Quantum-Battery-SOH",
+        "locator": "README architecture and reproducibility",
+        "finding": "Documents reservoir/readout, internal comparison and archive limitations."
+      }
+    ]
+  },
+  "10.1016/j.apenergy.2021.118134": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original indexed abstract and MIT accepted manuscript record; full methodological audit pending.",
+    "already_done": "Hsu et al. predict residual life and voltage using one cycle; reported residual-life MAPE is 6.46% in the specified experiment.",
+    "rationale": "One-cycle prediction is already demonstrated. Check sensitivity to held-out protocol and observation age; confirm original split before claiming an omission.",
+    "category": "Single-cycle protocol sensitivity",
+    "question": "How much does one-cycle lifetime prediction degrade when entire charging protocols are excluded from training at matched observation ages?",
+    "experiment": "Reproduce original task and exclusions; compare published model and simple curve-feature regression using one observed cycle at prespecified ages. Hold out entire protocols and cells, tune on source groups only and compare ordinary cell-disjoint evaluation.",
+    "prerequisites": "Raw curves, lifetime endpoints, cell and protocol IDs, exact original age definition. Do not select ages using future lifetime at deployment.",
+    "success_criterion": "Report MAE in cycles, MAPE, worst-group error and coverage. Reject robustness if gains disappear under protocol-disjoint testing.",
+    "sources": [
+      {
+        "url": "https://par.nsf.gov/servlets/purl/10366159#page=1",
+        "locator": "Indexed abstract",
+        "finding": "Reports one-cycle residual-life prediction and error."
+      },
+      {
+        "url": "https://dspace.mit.edu/entities/publication/16fc49ef-68ab-4f39-8c6c-ca04a0b16970",
+        "locator": "Manuscript record",
+        "finding": "Confirms article identity and DOI."
+      }
+    ]
+  },
+  "battery health prognosis using physics-informed neural network with quantum feature mapping": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v1 Sections II–V; no code execution or exhaustive follow-up search.",
+    "already_done": "QPINN combines a fixed Nyström quantum-kernel embedding with a trainable encoder and physics losses. Table II already evaluates source-only and fine-tuned transfers; discussion acknowledges limited zero-shot accuracy and labelled adaptation.",
+    "rationale": "Cross-dataset transfer is not new; controlled kernel substitution tests specific quantum geometry rather than generic low-rank features.",
+    "category": "Kernel geometry attribution",
+    "question": "Does the quantum kernel reduce source-only and few-cell adaptation error versus classical kernels at matched Nyström rank?",
+    "experiment": "Use identical source-only landmarks and preprocessing for quantum, RBF and polynomial Nyström features, identical encoders and PINN losses. Compare no-kernel and loss ablations. Evaluate whole held-out cells and dataset pairs at zero and fixed target-label budgets. Audit stop-gradient derivative interpretation.",
+    "prerequisites": "Exact feature map, independent cell IDs, compatible labels and landmark selection. Do not select landmarks using test data.",
+    "success_criterion": "Paired cell RMSE, negative transfer rate, rank sensitivity and kernel-generation cost. Reject specific quantum benefit if classical kernels match performance.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2604.10362v1",
+        "locator": "Sections II-B/C, III-B, IV-A/B; Table II",
+        "finding": "Documents Nyström map, transfer experiments and limitations."
+      }
+    ]
+  },
+  "quantum-enhanced recurrent neural networks via variational quantum gating for battery state of health prediction": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv abstract only; full-text baseline audit pending.",
+    "already_done": "The preprint embeds variational circuits in LSTM gates and reports classical sequence comparisons, gate-placement ablations, qubit scaling and noise experiments.",
+    "rationale": "Gate placement and noise robustness already appear in the abstract. Matched classical gate surrogates are a proposed attribution test, subject to checking full methods.",
+    "category": "Recurrent gate attribution",
+    "question": "Does quantum gating retain an error benefit over bounded classical nonlinear gates with matched parameters and state dimensions?",
+    "experiment": "Reproduce original splits and ablations once full methods are available; replace circuit gates with bounded trigonometric and small classical nonlinear maps, keep recurrence, inputs, hidden state and optimization budgets fixed. Compare held-out cells across seeds and history lengths.",
+    "prerequisites": "Full architecture, split IDs, anomalous-cell exclusions, circuit details and settings. Avoid overlapping train/test windows.",
+    "success_criterion": "Report paired cell MAE, parameter counts, wall time and seed stability. Reject gate-specific benefit if matched classical surrogates perform comparably.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2604.20438",
+        "locator": "Abstract v1",
+        "finding": "Reports quantum gating, ablations, scaling and noise robustness."
+      }
+    ]
+  },
+  "10.1007/s11227-026-08620-4": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher abstract and availability statement; subscription full text not inspected. Related cross-dataset article summary.",
+    "already_done": "Hybrid-QLSTM integrates variational circuits and classical LSTM, with battery-wise splits and separate NASA, CALCE and MIT results. Abstract does not establish whether complete datasets were withheld.",
+    "rationale": "Multi-dataset evaluation and battery-wise splits already exist. Independent-dataset transfer is also studied in classical literature; isolate incremental quantum contribution.",
+    "category": "Cross-dataset quantum component transfer",
+    "question": "Does the quantum component improve zero-shot or fixed-label-budget transfer versus matched classical temporal models?",
+    "experiment": "After checking full methods, reproduce battery-wise evaluation, then train on two datasets and hold the third entirely out. Compare hybrid QLSTM with parameter-matched LSTM and nonlinear classical map, source-only scaling and equal adaptation budgets. Rotate held-out datasets.",
+    "prerequisites": "Full training protocol, architecture, cell IDs and compatible capacity labels. Resolve publisher data availability statement before claiming reproducibility.",
+    "success_criterion": "Per-cell normalized SOH MAE/RMSE, adaptation curves and cost. Reject transfer benefit if gains vanish against matched baselines or depend on incompatible target definitions.",
+    "sources": [
+      {
+        "url": "https://link.springer.com/article/10.1007/s11227-026-08620-4",
+        "locator": "Abstract and Data Availability",
+        "finding": "Battery-wise split and benchmark results; full methods behind subscription."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41598-026-78778-7",
+        "locator": "Article summary",
+        "finding": "Independent-dataset SOH transferability is already studied."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
