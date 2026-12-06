@@ -3616,6 +3616,116 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Independent-dataset SOH transferability is already studied."
       }
     ]
+  },
+  "10.62411/jimat.v2i2.15055": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher abstract and catalogue split record; full preprocessing and feature-window audit pending.",
+    "already_done": "The study combines simulated variational quantum encoding of 42 engineered features from 124 MIT cells with gradient boosting, reporting 93-cycle RMSE against 115 for its best classical baseline.",
+    "rationale": "The reported comparison changes both feature mapping and downstream learner. A controlled comparison can test attribution rather than assuming a quantum advantage.",
+    "category": "Encoder attribution under protocol shift",
+    "question": "Does the quantum encoder retain a lifetime-prediction benefit when the same gradient boosting learner and feature budget are used across unseen charging protocols?",
+    "experiment": "Reproduce the original split after auditing feature availability. Compare raw features, training-only PCA, random Fourier features, non-entangling and full circuit encoders with the same gradient boosting model and nested tuning. Hold out complete charging protocols and reproduce original benchmark splits separately. Fix observation cutoff before training.",
+    "prerequisites": "Cell identifiers, protocol groups, original 42 features, circuit settings and lifetime endpoints. Verify that every feature is available at prediction time; fit all preprocessing on training data only.",
+    "success_criterion": "Report per-protocol RMSE in cycles, MAE, paired cell uncertainty and compute cost. Reject encoder benefit if matched classical maps perform comparably.",
+    "sources": [
+      {
+        "url": "https://publikasi.dinus.ac.id/jimat/article/view/15055",
+        "locator": "Abstract",
+        "finding": "Documents simulated VQC, gradient boosting, feature count and baseline results."
+      }
+    ]
+  },
+  "battery data set": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "NASA official dataset documentation and related study abstracts; dataset release, not a peer-reviewed method paper.",
+    "already_done": "NASA documents charge, discharge and impedance operations at varying temperatures and loads, with differing discharge cutoffs and a stated 30% capacity-fade stopping criterion. Protocol dependence is already investigated in subsequent research.",
+    "rationale": "A useful dataset audit is to distinguish capacity-label comparability from model error when discharge cutoffs differ.",
+    "category": "Capacity label protocol comparability",
+    "question": "How sensitive are cross-cell SOH benchmarks to using capacity integrated to a common observed voltage cutoff rather than the supplied discharge-capacity field?",
+    "experiment": "Audit discharge traces and cutoff metadata. For eligible complete traces, integrate discharge current over a shared observed voltage interval and compare with supplied capacity. Train identical simple models using both label definitions, with cell-disjoint splits and held-out protocol groups. Stratify by temperature and current; report coverage lost due to incompatible traces.",
+    "prerequisites": "Raw time/current/voltage traces, sign conventions, cutoff records and initial reference capacity. Do not extrapolate beyond recorded voltage; common-window capacity is not necessarily standardized reference SOH.",
+    "success_criterion": "Report label differences in Ah, model ranking changes, group errors and eligible-cell counts. Reject meaningful label sensitivity if differences fall within a predeclared practical tolerance.",
+    "sources": [
+      {
+        "url": "https://catalog.data.gov/dataset/li-ion-battery-aging-datasets",
+        "locator": "Description and parameter documentation",
+        "finding": "Documents variable discharge thresholds and recorded capacity definition."
+      },
+      {
+        "url": "https://www.mdpi.com/2032-6653/17/11/613",
+        "locator": "Article summary",
+        "finding": "Related protocol-dependence research exists."
+      }
+    ]
+  },
+  "10.1109/access.2022.3151975": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original article abstract and methods page 19624; complete code and experimental split audit pending.",
+    "already_done": "The model jointly learns denoising with an autoencoder and capacity prediction with a transformer encoder; NASA and CALCE evaluations are already reported.",
+    "rationale": "Denoising may suppress real capacity recovery as well as measurement noise. Assess consequences for threshold-crossing forecasts without assuming recovery is erroneous.",
+    "category": "Recovery-aware denoising evaluation",
+    "question": "Does joint denoising alter RUL error near observed capacity rebounds compared with causal alternatives at the same forecast origin?",
+    "experiment": "Reproduce published model and split. Compare no denoiser, original joint denoiser and causal robust filtering using identical forecast windows. Evaluate observed rebound windows defined without using test future inputs, plus separately labeled synthetic noise tests. Use fixed EOL crossing rules and held-out cells; report first and sustained crossings separately if applicable.",
+    "prerequisites": "Chronological capacity traces, exact EOL definitions, original preprocessing and forecast origins. Distinguish observed rebounds from verified physical recovery; do not infer mechanism from curves alone.",
+    "success_criterion": "Report RUL error in cycles, capacity forecast MAE, rebound preservation and error by forecast origin. Reject benefit if denoising worsens threshold prediction without compensating error reductions.",
+    "sources": [
+      {
+        "url": "https://easylearning-nlp.github.io/pub/Transformer.pdf",
+        "locator": "Abstract and p. 19624, Sections III–IV",
+        "finding": "Joint reconstruction/prediction objective and NASA/CALCE evaluation."
+      }
+    ]
+  },
+  "10.1109/greentech56823.2023.10173794": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Author preprint Sections II-C and introduction; full numerical protocol not independently audited.",
+    "already_done": "The work formulates capacity degradation as regression from operational cycle number and compares quantum and classical neural regression models.",
+    "rationale": "Fitting a degradation curve is not equivalent to forecasting its unseen future. A chronological extrapolation test with simple degradation baselines makes this distinction explicit.",
+    "category": "Chronological capacity extrapolation",
+    "question": "At fixed early observation cutoffs, does quantum regression forecast later capacity more accurately than equally tuned classical degradation curves?",
+    "experiment": "First reproduce the published fit. Train on observed prefixes only and forecast multiple prespecified future horizons. Compare QNN, matched ANN, linear and constrained exponential curves. Repeat across cells and separately test held-out cells only if input and calibration definitions permit. Never normalize using future target capacity.",
+    "prerequisites": "Original capacity-cycle traces, model configurations and training split details. Define forecast versus interpolation explicitly; avoid claiming real quantum advantage from simulated runs.",
+    "success_criterion": "Report horizon-specific MAE in Ah, paired cell error and runtime, with EOL errors only when observed. Reject a forecasting advantage if simple curves match or outperform the QNN.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2302.02547",
+        "locator": "Section II-C",
+        "finding": "Defines cycle-number-to-capacity regression."
+      },
+      {
+        "url": "https://asu.elsevierpure.com/en/publications/a-quantum-neural-network-regression-for-modeling-lithium-ion-batt/",
+        "locator": "Publication record",
+        "finding": "Confirms conference paper identity."
+      }
+    ]
+  },
+  "feature extraction from electrochemical impedance spectroscopy for state of health estimation of lithium-ion batteries under different temperatures": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "TU Delft published abstract and catalogue split record; exact feature-selection ordering requires full-text audit.",
+    "already_done": "The method selects an imaginary impedance component at a specific frequency using correlation and validates a feed-forward model on nine cells across three temperatures. Later research already uses nested validation for EIS feature optimization.",
+    "rationale": "A focused replication can quantify whether selected frequency and error are stable under training-only selection; no claim of leakage without verifying original ordering.",
+    "category": "Nested frequency-selection stability",
+    "question": "How stable is a single selected EIS frequency when selection is restricted to training cells, especially with a held-out temperature?",
+    "experiment": "Reproduce reported frequency-selection workflow after checking the full paper. Compare training-only nested Spearman selection, a prespecified frequency and a multi-frequency baseline at matched observation budgets. Hold out whole cells, then temperatures where feasible; repeat selection in each outer fold. Report any difference from original selection ordering.",
+    "prerequisites": "Raw complex spectra, common measured frequency grids, capacity references, temperature/SOC and cell IDs. Nine cells is exploratory; avoid interpolation presented as measurement. Confirm independent test selection before claiming bias.",
+    "success_criterion": "Report frequency-selection stability, per-cell SOH MAE/MAPE and worst-temperature error. Reject single-frequency robustness if performance materially degrades on held-out groups.",
+    "sources": [
+      {
+        "url": "https://research.tudelft.nl/en/publications/feature-extraction-from-electrochemical-impedance-spectroscopy-fo/",
+        "locator": "Published abstract; DOI 10.1109/IPEMC-ECCEAsia60879.2024.10567365",
+        "finding": "Documents imaginary impedance feature and nine-cell evaluation."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2352152X25044275",
+        "locator": "Abstract",
+        "finding": "Nested validation of EIS feature optimization already investigated."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
