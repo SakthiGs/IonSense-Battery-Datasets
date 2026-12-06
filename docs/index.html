@@ -2646,6 +2646,141 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Dynamic-versus-constant-power aging experiments already exist; the proposed audit is about joint coverage rather than repeating that comparison."
       }
     ]
+  },
+  "10.1145/3711896.3737372": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v1 HTML Sections 4.1–4.6 and later censor-aware evaluation article; final conference version and raw archive not independently audited.",
+    "already_done": "BatteryLife benchmarks CyclePatch and other architectures, different observation lengths, unseen conditions and transfer among battery domains. Its preprint excludes cells ending more than 2.5 percentage points above the target SOH and extrapolates near-threshold unfinished tests. CALB uses a different endpoint from other datasets. Later work already addresses censor-aware evaluation for online RUL.",
+    "rationale": "A censored test contains useful survival information without a known lifetime. Assess whether the published point-prediction ranking is robust to a benchmark that explicitly preserves those cases. Censor-aware evaluation itself is not new.",
+    "category": "Censor-aware benchmark comparability",
+    "question": "Does the relative ranking of CyclePatch and simpler models change when unfinished battery tests are retained as censored observations rather than excluded or assigned extrapolated lifetimes?",
+    "experiment": "Freeze the original benchmark version and reproduce its label policy. Reconstruct per-cell observed event times and censoring indicators from raw capacity trajectories, verifying threshold definitions and starting capacity. Compare original point regression on completed events, an equivalent model with a survival objective and a simple survival baseline at a fixed early-cycle cutoff. Preserve cell and protocol grouping; audit parent dataset aliases to avoid duplicated cells. Evaluate a common endpoint where supported and report CALB separately if its 90% endpoint is retained. Do not treat extrapolated lifetimes as ground truth.",
+    "prerequisites": "Raw records including excluded cells, true last-observed cycles, reference capacity and cell lineage; sufficient events and independent groups. If excluded records cannot be recovered, limit the comparison to documented available cases. Censoring may be informative.",
+    "success_criterion": "Report sample retention, completed-event MAE, censor-aware Brier score at prespecified horizons and calibration where estimable. Test ranking sensitivity to endpoint and censor assumptions. Reject claims of improved robustness if gains disappear on independent groups or rely on imputed event labels.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2502.18807v1",
+        "locator": "Sections 4.1, 4.2, 4.5–4.6; Tables 5–6",
+        "finding": "Documents explicit exclusion/extrapolation policy, different CALB endpoint and existing cross-domain experiments."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/12/11/484",
+        "locator": "Evaluation protocol and censoring analysis",
+        "finding": "Later causal online RUL work already uses a censor-aware evaluation, so novelty cannot rest on censoring alone."
+      }
+    ]
+  },
+  "evbattery: a large-scale electric vehicle dataset for battery health and capacity estimation": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv abstract and indexed author manuscript transcription Sections 3–5; later peer-reviewed fault detection article abstract. Original PDF and data files not audited.",
+    "already_done": "EVBattery supplies vehicle-level anomaly labels and sparse snippet-level capacity labels. Section 5 uses DyAD and aggregates high reconstruction errors into a vehicle score; the authors explicitly distinguish vehicle-level classification from timestamp-level fault labels. Later realistic EV fault detection also uses large observational charging datasets.",
+    "rationale": "Do not interpret every charging snippet from a flagged vehicle as a confirmed fault episode. A practical extension is measuring how stable a vehicle-level decision is when only a limited number of charging sessions is available.",
+    "category": "Vehicle-level observation budget",
+    "question": "At equal numbers of observed charging snippets per vehicle, how stable is the vehicle-level anomaly classification of DyAD relative to robust simpler aggregation methods?",
+    "experiment": "Verify original vehicle-disjoint splits and reproduce the DyAD scoring and aggregation. Compare top-percentile, median/trimmed and validation-selected aggregation at fixed snippet-count budgets, using chronological prefixes when ordering is reliable. Train/calibrate only on designated vehicles; stratify results by manufacturer and available snippet count. Test the same eligible vehicles at every budget and disclose exclusions. Treat the outcome as vehicle-level retrospective classification, not prospective event forecasting unless actual event timestamps and independent healthy follow-up become available.",
+    "prerequisites": "Vehicle IDs, snippet order, original label definitions, enough labelled vehicles per manufacturer and documented data permissions. A manufacturer with a single anomalous vehicle cannot support a reliable within-manufacturer recall estimate. Do not infer snippet-level event ground truth.",
+    "success_criterion": "Report vehicle-level PR-AUC and ROC-AUC, recall at predeclared false-positive proportion, and score stability against snippet count, with vehicle-level uncertainty. Reject improved robustness if gains depend on unequal observation budgets or inaccessible future snippets. No fault lead-time claims without event timing.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2201.12358",
+        "locator": "Original abstract",
+        "finding": "Charging data from multiple manufacturers; benchmark scope."
+      },
+      {
+        "url": "https://huggingface.co/buckets/nielsr/arxiv-chandra-ocr-full-markdown-20260406/tree/2201/2201.12358.md?code=true",
+        "locator": "Manuscript transcription: Table 1, Sections 4.1 and 5.1, Algorithm 1",
+        "finding": "Sparse vehicle-level labels and top-percentile aggregation are documented; transcription should be verified against original PDF before implementation."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10517941/",
+        "locator": "Abstract",
+        "finding": "Related large-scale realistic EV anomaly detection already exists."
+      }
+    ]
+  },
+  "10.1038/s41524-024-01286-7": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published article PDF, p. 8 and p. 14 (visually checked); public model-weight record and related sodium transfer paper. Proprietary training data and model checkpoints not audited.",
+    "already_done": "ARCANA uses public and proprietary pretraining streams, evaluates adaptation to unseen coin cells and fine-tunes on sodium-ion cells. The article reports different uncertainty behaviour for the two training streams. Public pretrained weights and code are identified; lithium-to-sodium transfer is also the subject of later research.",
+    "rationale": "Claiming a first chemistry-agnostic or sodium-transfer model would repeat existing work. Establish a transparent, reproducible public-data reference for the adaptation benefit as target label availability changes.",
+    "category": "Public-data transfer reproducibility",
+    "question": "How much of ARCANA's sodium-ion adaptation benefit is reproducible with public-only source training and a fixed target-cell label budget?",
+    "experiment": "Use the released public checkpoint only after verifying its training provenance. Compare frozen public weights, public-weight adaptation and target-only training at fixed target training-cell counts and identical available-cycle budgets. Include a compact target-only baseline and an optional public-source retrained ARCANA; choose adaptation hyperparameters without target-test cells. Hold out entire sodium cells and test protocols. If private-data weights or training records cannot be accessed, do not claim a controlled public-versus-private data comparison.",
+    "prerequisites": "Verifiable checkpoint ancestry, original public training and target data identities, disjoint adaptation/validation/test groups, consistent endpoint and forecast definitions. Ensure target cells are absent from pretrained sources; where impossible, label comparison contaminated/indeterminate.",
+    "success_criterion": "Report trajectory MAE, interval coverage and width, learning curves against target-cell count, and compute cost. Reject a public-pretraining benefit if no improvement over matched target-only models is observed. No general sodium-ion chemistry claim from a single cohort.",
+    "sources": [
+      {
+        "url": "https://publikationen.bibliothek.kit.edu/1000171070/152960534",
+        "locator": "Published PDF p. 8: adaptive chemical modeling; p. 14: Data and Code availability",
+        "finding": "Documents public and proprietary models, coin-cell and sodium-ion adaptation, and public checkpoint access."
+      },
+      {
+        "url": "https://zenodo.org/records/10293072",
+        "locator": "Pretrained model weights description",
+        "finding": "Public and fine-tuned model artifacts are described."
+      },
+      {
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2026/eb/d5eb00215j",
+        "locator": "Article title and abstract",
+        "finding": "Later lithium-to-sodium lifetime transfer research already exists."
+      }
+    ]
+  },
+  "10.1038/s42256-021-00312-3": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract and original preprint PDF supplement, Tables 15–17 (p. 29 visually checked); later trustworthy SOH review. Code and published final supplementary version not audited.",
+    "already_done": "Roman et al. construct a feature-engineering and selection pipeline with calibrated uncertainty for SOH across multiple cohorts. The preprint uses separate training, calibration and test cells: the TRI cohort has ten calibration cells while Oxford has one. The later literature already emphasizes calibration, grouped dependence and domain mismatch.",
+    "rationale": "Calibration on many repeated cycles of one cell does not establish reliability for many independent cells. Quantify how sensitive predictive uncertainty is to the number and diversity of calibration cells, without treating observations as independent.",
+    "category": "Calibration-cell budget",
+    "question": "How many independent calibration cells and what condition coverage are required for stable SOH interval calibration across the original pipeline's battery cohorts?",
+    "experiment": "Reproduce the original feature definitions, model and calibration procedure. Keep the published test cells untouched; within training/calibration groups, subsample whole calibration cells at fixed budgets and compare the original calibration, a pooled residual interval and a cell-aware empirical calibration procedure. Hold point predictions fixed in the main comparison and report separate model-refit sensitivity if needed. Evaluate per-cell and group-level coverage, not just pooled cycle coverage. If an Oxford-like cohort has one calibration cell, report case-study uncertainty instead of estimating population guarantees.",
+    "prerequisites": "Original cell partition and feature code, capacity labels, calibrated predictive distributions and enough independent calibration/test cells. Resampling cycles within a cell does not increase cell sample size. No coverage guarantee under distribution shift.",
+    "success_criterion": "Compare interval coverage, width and interval scores as calibration-cell budget varies, with uncertainty clustered by cell. Reject a calibration improvement if it works only with wider unusable intervals or vanishes under held-out conditions.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s42256-021-00312-3",
+        "locator": "Published abstract",
+        "finding": "Engineered features and calibrated confidence bounds are established contributions."
+      },
+      {
+        "url": "https://ir.cwi.nl/pub/30741/30741.pdf",
+        "locator": "Preprint supplementary Tables 15–17, p. 29",
+        "finding": "Lists actual independent calibration-cell allocations, including the small Oxford calibration group."
+      },
+      {
+        "url": "https://www.mdpi.com/2227-7390/14/11/1879",
+        "locator": "Review discussion of trustworthy evaluation and interval coverage",
+        "finding": "Grouped validation and uncertainty calibration are already recognized priorities."
+      }
+    ]
+  },
+  "10.3390/en11051031": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original HTML Conclusions and degradation discussion; related sample-size article abstract. Original raw records and external validation cohorts not audited.",
+    "already_done": "Devie et al. screen 51 same-batch cells and age 15 under controlled cycling, finding no correlation between initial measured variability and subsequent degradation rate in this sample. Incremental capacity analysis suggests similar degradation modes progressing at different rates. Subsequent research examines the sample sizes needed to characterize cell-to-cell variability.",
+    "rationale": "The original null association does not establish that all early-life signals are useless. Assess whether very early measured changes, rather than only beginning-of-life values, offer reproducible information about later between-cell variability.",
+    "category": "Early within-batch degradation ranking",
+    "question": "At fixed early diagnostic cutoffs, do within-cell changes in capacity and resistance provide incremental information about later degradation rank beyond beginning-of-life measurements?",
+    "experiment": "Using only the aged subset, predefine early and later diagnostic visits common to eligible cells. Compare a mean predictor, beginning-of-life-only ridge regression and a simple model adding early within-cell changes. Use nested leave-one-cell-out evaluation with feature selection inside training folds; avoid flexible high-dimensional models given the small cohort. Evaluate an independent compatible batch before making manufacturing-wide claims. Distinguish diagnostic measurement error from actual cell variability.",
+    "prerequisites": "Traceable cell-level beginning-of-life measurements and repeated diagnostic capacity/resistance records. Verify exact visit timing and access. Only 15 aged cells from one batch support exploratory conclusions; external multi-batch data are needed for generalization.",
+    "success_criterion": "Report held-out later capacity error, rank correlation, paired uncertainty and sensitivity to individual cells. Reject incremental predictive value if performance is unstable or not better than simple initial-only baselines. Do not infer a causal degradation mechanism from predictive association.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/1996-1073/11/5/1031",
+        "locator": "Section 5 Conclusions and Section 4 degradation analysis",
+        "finding": "Documents sample composition, initial-property null correlation and heterogeneous degradation progression."
+      },
+      {
+        "url": "https://doi.org/10.1002/batt.202100148",
+        "locator": "Abstract",
+        "finding": "Related work addresses sample size required for cell-to-cell degradation variability estimates."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

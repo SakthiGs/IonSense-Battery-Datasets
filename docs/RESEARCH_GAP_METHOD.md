@@ -37,3 +37,7 @@ Five source-reviewed directions: incident-aware aging benchmarks, cross-chemistr
 ### Batch 7 — 6 December 2026
 
 Five source-reviewed directions: incomplete-follow-up sensitivity in the Stanford EV cohort, missing first-life history robustness, late enrollment without the original reference curve, warranty-cohort alert calibration, and joint lab-to-field operating-condition coverage. Four E1 and one E2; source access scope recorded explicitly, including blocked full texts and indexed methods. Existing first-life-informed prediction, sparse-cycle transfer and lab-to-field studies are acknowledged. No raw-data validation or exhaustive novelty search. Thirty-four unique paper records now have source-reviewed directions.
+
+### Batch 8 — 6 December 2026
+
+Five source-reviewed directions: BatteryLife censor-aware benchmark comparability, EVBattery vehicle-level observation budgets, ARCANA public-data transfer reproducibility, independent-cell calibration budgets, and within-batch early degradation ranking. Three E2 and two E1; source scope explicitly identifies preprint versions and indexed transcription, with visual PDF checks for ARCANA and Roman et al. No raw-data audit, experimental validation or exhaustive novelty search. Thirty-nine distinct paper records now have source-reviewed directions.
