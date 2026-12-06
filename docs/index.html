@@ -2496,6 +2496,156 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Later retrieval-augmented lifetime prediction uses historical degradation examples, motivating explicit comparison rather than novelty claims."
       }
     ]
+  },
+  "10.1016/j.dib.2022.107995": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text data description, Table 3 and experimental methods; targeted related study and newer dataset summaries. No raw-data audit.",
+    "already_done": "Pozzato et al. describe a controlled UDDS-based aging campaign on ten NMC/graphite-silicon cells at 23 °C, using four charge rates and periodic capacity, HPPC and EIS tests. Table 3 documents unequal follow-up; W3 was removed following unusually high impedance and W7 following inconsistent impedance measurements. Later domain-guided SOH work uses five cells from this cohort.",
+    "rationale": "Removing incomplete records without distinguishing their reasons can change the population being evaluated. A useful methodological extension is an explicit incomplete-follow-up sensitivity analysis, not a claim that the original dataset contains proven fault events.",
+    "category": "Incomplete-follow-up sensitivity",
+    "question": "How sensitive are early health-estimation conclusions to excluding short-follow-up and off-trend cells in this controlled EV-profile dataset?",
+    "experiment": "Build a cell-level ledger from Table 3 and the original diagnostic files, distinguishing later entry, study end, unusual impedance and measurement inconsistency. Compare a predeclared common early horizon across eligible cells with all available valid diagnostic visits, using leave-one-cell-out validation for a simple regression and the published health-indicator baseline. Report exclusion sensitivity separately for W3 and W7, treating inconsistent impedance as unavailable rather than a physical fault label. Do not assign arbitrary lifetimes to incomplete trajectories.",
+    "prerequisites": "Original cell IDs, RPT timestamps, valid capacity measurements and HPPC/EIS quality checks; exact inclusion criteria from the downstream study. The small, single-temperature cohort supports exploratory results only. A compatible randomized-profile dataset may provide an independent replication, but chemistry, endpoints and protocol alignment must be checked.",
+    "success_criterion": "Report retained cells and visits, per-cell capacity error, changes in model rank and sensitivity to documented exclusions. Reject a robustness claim if apparent improvements depend on removing difficult valid cells. Do not infer the population failure rate from this cohort.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8892076/",
+        "locator": "Section 1, Table 3 and text following Fig. 2",
+        "finding": "Documents differing follow-up lengths and distinct reasons for discontinuing W3 and W7."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11557864/",
+        "locator": "Abstract and health-indicator discussion",
+        "finding": "A subsequent SOH study already uses five cells and addresses partial-history indicators."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12175228/",
+        "locator": "Dataset description and limitations",
+        "finding": "A later randomized-current dataset offers a candidate independent cohort; reference-test timing has its own documented limitations."
+      }
+    ]
+  },
+  "second-life lithium-ion battery aging dataset based on grid storage cycling": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original indexed Data in Brief descriptions including first-life variation and diagnostic conditions; PMC full-text open blocked during this review. Targeted later data and research articles.",
+    "already_done": "The dataset follows six previously aged cells through grid-storage cycling with varying temperature and periodic diagnostics. First-life charge rates and retirement capacities differ. A 2026 study already uses a first-life historical degradation vector to guide second-life SOH prediction on this data. A separate 2025 dataset follows 18 cells through controlled first-life and second-life exposure; another long-term dataset has no first-life records.",
+    "rationale": "Using first-life history is already published. A practical question is how much history is actually necessary and whether a model remains useful when the history is incomplete or absent, as often occurs in repurposing.",
+    "category": "Missing first-life history robustness",
+    "question": "Does a history-conditioned second-life SOH estimator maintain a useful error–availability trade-off when only partial or no first-life records accompany a retired cell?",
+    "experiment": "Align first-life and second-life cell IDs and reproduce the published history-informed baseline if its methods/code are accessible. Compare full-history, retirement-diagnostic-only and no-history estimators with identical second-life signal windows; mask first-life information at several prespecified levels without altering reference labels. Hold out complete cells across both life stages. Report history masking as simulated information loss. Use the independent 18-cell dataset for a compatible replication and the no-history dataset only for evaluation of models that do not require first-life history.",
+    "prerequisites": "Verified cross-life cell identity, consistent reference-capacity definition, diagnostic temperature and protocol metadata. Only six independent cells in the original dataset; avoid treating repeated RPTs as independent units. Validate compatibility of different cell and module datasets before combining.",
+    "success_criterion": "Report per-cell SOH error, deterioration relative to full-history prediction, estimate availability and uncertainty across held-out cells. Reject a history-dependent deployment claim if its advantage disappears under realistic missing-history conditions or relies on target test histories outside the permitted information budget.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11639452/",
+        "locator": "Indexed dataset description, first-life discussion and RPT notes",
+        "finding": "First-life conditions differ across cells and the dataset follows subsequent grid-storage aging."
+      },
+      {
+        "url": "https://www.mdpi.com/2227-9717/14/5/768",
+        "locator": "Dataset and prior-informed fusion method",
+        "finding": "First-life history-conditioned SOH prediction on this two-stage dataset already exists."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.dib.2025.112208",
+        "locator": "Abstract",
+        "finding": "An independent controlled 18-cell first-to-second-life dataset is available for potential replication."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41597-025-05360-7",
+        "locator": "Abstract and dataset description",
+        "finding": "Long-term second-life data without prior-use records provides a relevant no-history setting."
+      }
+    ]
+  },
+  "10.1039/d2ee01676a": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original indexed publisher text including Fig. 1 input definition and Fig. 5 sensitivity analysis; direct publisher page inaccessible. Targeted related abstracts; full methods, supplement and implementation not reproduced.",
+    "already_done": "The original transfer framework predicts capacity and RUL for unseen discharge protocols using recent partial-charge observations and differences relative to cycle 10. Fig. 5 already varies input-cycle count and sampling rate, and the paper reports cross-chemistry feasibility. Later partial-charge life prediction and zero-shot adaptation are also studied.",
+    "rationale": "Using fewer cycles or lower sampling rates is not by itself a new gap. The dependence on an early reference curve is a documented input assumption. Investigate how prediction works when a deployed estimator is enrolled late and never observed that reference.",
+    "category": "Late enrollment without initial reference",
+    "question": "Can a personalized transfer model preserve useful capacity and RUL estimates when the cycle-10 reference curve is unavailable and monitoring begins partway through cell life?",
+    "experiment": "Reproduce the original input construction and transfer procedure, verifying exactly which labels are required for adaptation. Create late-enrollment scenarios at predeclared observation cutoffs. Compare the original-reference oracle, first-observed-reference differencing, recent-window-only features and a source-only baseline at equal observable-window and permitted target-label budgets. Hold out complete cells/protocols and keep all observations before enrollment unavailable to non-oracle models. Do not use absolute age or future capacity information unless it would be known operationally.",
+    "prerequisites": "Chronological charge curves, cycle/reference metadata, capacity and EOL outcomes, full original adaptation rules. A usable voltage range and sufficient observed cycles must be present. Distinguish retrospective masking of existing data from real late-enrollment field validation.",
+    "success_criterion": "Report capacity MAE in Ah or percentage points, RUL error in cycles with censoring handled, estimate availability and performance by enrollment time. Reject if a no-initial-reference approach fails to beat matched recent-window baselines or requires inaccessible age information.",
+    "sources": [
+      {
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2022/ee/d2ee01676a",
+        "locator": "Indexed Fig. 1 caption and Fig. 5 sensitivity analysis",
+        "finding": "Defines the cycle-10 reference features and already examines input-cycle count and sampling rate."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0378775323013836",
+        "locator": "Abstract",
+        "finding": "Short partial-charge moving-window life prediction has already been investigated."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X23018911",
+        "locator": "Abstract",
+        "finding": "Zero-shot health prediction is an existing related approach."
+      }
+    ]
+  },
+  "10.1016/j.xcrp.2024.102258": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published article abstract and institutional publication record; targeted related workshop abstract and public implementation description. Original full text and exact fault thresholds not audited.",
+    "already_done": "The published Gaussian-process field study separates operating-point-dependent resistance from time-dependent resistance using data from 28 warranty-returned LFP systems, each comprising eight cells. It already develops online monitoring and fault analysis. The associated workshop study describes recursive spatiotemporal Gaussian-process methods.",
+    "rationale": "The documented warranty-return cohort is not a representative sample of all healthy operating systems. Retrospective discrimination in that cohort cannot establish population false-alert rates. A useful extension is to evaluate transportability of alert calibration to ordinary operation.",
+    "category": "Warranty-cohort selection and alert calibration",
+    "question": "At a fixed healthy-operation false-alert budget, does a resistance-based GP alert calibrated on warranty-return histories retain useful event detection performance in a separately sampled field cohort?",
+    "experiment": "Reproduce the published resistance estimation and alert logic after obtaining the full methods. Fit only on source-system histories and compare frozen calibration with a calibration adapted using independent, documented healthy sessions. Evaluate on separate systems with independently documented event outcomes; report source-cohort performance separately. If a representative healthy cohort cannot be obtained, restrict the study to leave-system-out sensitivity in the warranty cohort and explicitly do not report fleet-wide false-alert rates.",
+    "prerequisites": "Traceable system-level data, compatible operating-point and resistance features, healthy operation time, independently adjudicated event labels and known sampling scheme. The millions of measurements do not substitute for independent systems. Public implementation and raw data accessibility need separate checks.",
+    "success_criterion": "Compare false alerts per unit of healthy system-time, event recall and alert lead time with uncertainty clustered by system. Reject transportability if source calibration materially exceeds the fixed false-alert budget or loses detection performance relative to a simple baseline. Offline analysis is not a safety certification.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2666386424005630",
+        "locator": "Published abstract",
+        "finding": "Published version describes 28 warranty-returned systems, establishing the selected-cohort premise."
+      },
+      {
+        "url": "https://dspace.mit.edu/entities/publication/90d57e69-e463-477e-9631-b1ed015cd55b",
+        "locator": "Institutional publication abstract",
+        "finding": "Confirms published cohort size and resistance-based monitoring scope."
+      },
+      {
+        "url": "https://mlanthology.org/neuripsw/2024/schaeffer2024neuripsw-lithiumion/",
+        "locator": "Workshop abstract",
+        "finding": "Recursive spatiotemporal GP resistance monitoring is already studied; do not claim the method itself as novel."
+      }
+    ]
+  },
+  "10.1016/j.etran.2025.100518": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract through publisher index and TUM institutional record; related dataset documentation and accelerated-aging study summary. Full paper and raw records not audited.",
+    "already_done": "Schreiber et al. contrast common laboratory stress conditions with load spectra from seven production EVs over more than 72,000 km. They report generally shallower cycling and lower average currents and temperatures in the field. Related work already compares synthetic constant-power loads with dynamic driving spectra at different stress levels.",
+    "rationale": "The laboratory-to-field mismatch is itself already documented. Rather than claim its discovery, build a quantitative support audit identifying which observed field operating windows lie outside the joint operating-condition coverage of existing lab datasets. Coverage is not a validated lifetime prediction.",
+    "category": "Joint operating-condition coverage",
+    "question": "How much field operating exposure lies outside the joint support of selected laboratory aging campaigns, and does a joint-condition audit reveal gaps missed by separate stress-variable histograms?",
+    "experiment": "Obtain the documented per-trip/vehicle records and compatible laboratory protocol logs. Define a common set of observable stress descriptors and a time-weighted window definition before analysis; use joint bins or a validation-calibrated nearest-neighbor support measure. Compare marginal coverage, joint coverage and coverage with or without rest periods. Hold out one vehicle at a time to assess sensitivity to the seven-vehicle sample and report driving/charging/rest exposure separately. Do not infer actual degradation from coverage unless independent reference-health outcomes are available.",
+    "prerequisites": "Comparable current, SOC, temperature and time variables with explicit cell-versus-pack units; verified access to joint time-series values. Separate histograms alone cannot reconstruct joint support. Record sampling and missingness; the seven-vehicle German sample does not represent every climate or vehicle type.",
+    "success_criterion": "Report duration- or throughput-weighted uncovered fractions, uncertainty across vehicles and sensitivity to bin/window choices. Reject strong coverage claims if results depend on arbitrary thresholds or missing joint measurements. Do not translate uncovered exposure directly into lifetime error.",
+    "sources": [
+      {
+        "url": "https://portal.fis.tum.de/en/publications/lab-to-field-gap-in-battery-aging-studies-mismatch-of-operating-c/",
+        "locator": "Published abstract",
+        "finding": "Documents the comparison of laboratory conditions with observed fleet load spectra and their mismatch."
+      },
+      {
+        "url": "https://github.com/TUMFTM/electric-vehicle-uds-dataset/blob/main/README.MD",
+        "locator": "Indexed dataset description and directory structure",
+        "finding": "Describes vehicle records and available stress variables/histograms; exact joint data availability requires checking."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X25016378",
+        "locator": "Abstract and indexed study summary",
+        "finding": "Dynamic-versus-constant-power aging experiments already exist; the proposed audit is about joint coverage rather than repeating that comparison."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

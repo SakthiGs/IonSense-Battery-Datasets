@@ -33,3 +33,7 @@ Five source-reviewed directions: diagnostic exposure confounding in the NMC/C-Si
 ### Batch 6 — 6 December 2026
 
 Five source-reviewed directions: incident-aware aging benchmarks, cross-chemistry residual calibration, thermal-alert calibration under normal variation, hysteresis characterization efficiency, and BatLiNet reference-library availability. Two E1 and three E2 entries; original full text where accessible, otherwise indexed methods explicitly identified. BatLiNet's journal version is linked under the existing preprint key to avoid double counting. Twenty-nine distinct records now have source-reviewed directions. No raw data, experiments or exhaustive novelty search were completed.
+
+### Batch 7 — 6 December 2026
+
+Five source-reviewed directions: incomplete-follow-up sensitivity in the Stanford EV cohort, missing first-life history robustness, late enrollment without the original reference curve, warranty-cohort alert calibration, and joint lab-to-field operating-condition coverage. Four E1 and one E2; source access scope recorded explicitly, including blocked full texts and indexed methods. Existing first-life-informed prediction, sparse-cycle transfer and lab-to-field studies are acknowledged. No raw-data validation or exhaustive novelty search. Thirty-four unique paper records now have source-reviewed directions.
