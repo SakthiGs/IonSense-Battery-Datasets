@@ -4311,6 +4311,196 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "The conference publication addresses prognosis under large load variations using a hybrid physics-informed network; catalogue describes voltage and ageing prediction."
       }
     ]
+  },
+  "10.1038/s41560-024-01602-x": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The study analyzes operational data from a large Chinese electric-truck fleet; the catalogue records 61,598 vehicles and a year of operation.",
+    "rationale": "Fleet-level electrification analysis is already published. A useful conditional extension is quantifying how unequal data availability changes estimates of fleet usage, without assuming the released aggregate data contain individual trajectories.",
+    "category": "Fleet observation representativeness",
+    "question": "How sensitive are fleet utilization summaries to incomplete observation histories and unequal vehicle observation durations?",
+    "experiment": "Inspect the released data schema first. If vehicle-level timestamps exist, compare unweighted vehicle summaries with observation-duration-stratified estimates and complete-history sensitivity analysis. Use vehicle-cluster uncertainty; if only aggregate data are released, restrict the audit to published aggregation definitions.",
+    "prerequisites": "Vehicle IDs, timestamps, observation coverage and documented missingness; verify availability before proposing individual-level modeling. Do not equate missing telemetry with inactivity.",
+    "success_criterion": "Report observation coverage, effective fleet counts and uncertainty in utilization estimates. Reject robustness if conclusions depend materially on incomplete histories.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41560-024-01602-x",
+        "locator": "Publication record and catalogue; raw data not inspected.",
+        "finding": "The study analyzes operational data from a large Chinese electric-truck fleet; the catalogue records 61,598 vehicles and a year of operation."
+      }
+    ]
+  },
+  "prognostics of battery capacity based on charging data and data-driven methods for on-road vehicles": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The publisher describes pack-capacity prognostics using charging records from 20 commercial EVs over approximately 29 months.",
+    "rationale": "Field capacity prognostics is already the contribution. A narrower conditional test concerns whether estimates remain reliable when qualifying charging observations are infrequent.",
+    "category": "Charging observation availability",
+    "question": "At a fixed historical forecast origin, how does the number and recency of available charging records affect capacity-estimation reliability?",
+    "experiment": "Reproduce the published pipeline once full methods are inspected. Compare fixed observation budgets, recency-stratified histories and a simple historical-capacity baseline on chronologically held-out records, grouping by vehicle. Report vehicle-disjoint transfer separately if possible. Use only observed prefixes and independent capacity references where available.",
+    "prerequisites": "Raw charge histories, vehicle IDs, reference-capacity provenance and precise eligibility criteria. If capacity targets are inferred rather than independently measured, distinguish proxy agreement from accuracy.",
+    "success_criterion": "Report capacity MAE in Ah where reference labels permit, coverage, error by observation age and vehicle-cluster uncertainty. Reject robustness if estimates degrade substantially with sparse histories.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.apenergy.2023.120954",
+        "locator": "Publisher abstract: 20 vehicles and about 29 months of operation.",
+        "finding": "The publisher describes pack-capacity prognostics using charging records from 20 commercial EVs over approximately 29 months."
+      }
+    ]
+  },
+  "10.1038/s41467-024-52030-0": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The original lifecycle study compares economic and carbon outcomes for reuse and recycling and already varies lithium salt price, electricity generation and SOH ranges in its sensitivity analysis.",
+    "rationale": "Varying deterministic SOH thresholds alone duplicates existing analysis. A conditional decision-quality study can propagate diagnostic measurement uncertainty to pathway rankings without implying operational suitability.",
+    "category": "Health uncertainty in pathway decisions",
+    "question": "How often do economically or environmentally preferred modeled pathways change when uncertainty in the measured retirement SOH is propagated?",
+    "experiment": "Reproduce the published lifecycle calculations and scenarios using released inputs. For existing candidate pathways, propagate externally justified SOH measurement uncertainty through the model and compare deterministic rankings with expected outcome and regret summaries. Separate measurement uncertainty from market-price scenarios. Treat this as retrospective decision-model analysis, not a recommendation to reuse a particular battery.",
+    "prerequisites": "Published model inputs and formulas, independent empirical SOH error distributions or explicitly labeled sensitivity scenarios, and documented pathway eligibility constraints. Do not infer safety eligibility from SOH alone.",
+    "success_criterion": "Report probability of ranking reversals, economic and carbon outcome uncertainty and decision regret under stated assumptions. If empirical SOH error is unavailable, label results scenario-only.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41467-024-52030-0",
+        "locator": "Results and sensitivity analysis; supplementary pathway constraints.",
+        "finding": "The original lifecycle study compares economic and carbon outcomes for reuse and recycling and already varies lithium salt price, electricity generation and SOH ranges in its sensitivity analysis."
+      }
+    ]
+  },
+  "a dataset of over one thousand computed tomography scans of battery cells": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The data article releases 1,015 CT scans and standardized cross-sectional images; it already documents differences between nominal and measured dimensions.",
+    "rationale": "Geometry measurement is already demonstrated. A useful benchmark is testing whether image-based geometric measurements transfer across product families rather than memorizing repeated appearances.",
+    "category": "Product-disjoint CT measurement",
+    "question": "How reliably can automated image measurements reproduce published geometric annotations on unseen commercial cell designs?",
+    "experiment": "Inspect the available images and annotations. Compare simple image-processing and learned segmentation approaches using consistent geometric targets. Group all images from the same physical cell and hold out product models; compare cell-disjoint versus product-disjoint scores. Use independent annotations if provided; do not treat geometry alone as evidence of safety or health.",
+    "prerequisites": "Scan and cell IDs, product labels, voxel scale, independent geometric references and annotation availability. No defect-classification claim without verified defect labels.",
+    "success_criterion": "Report geometric measurement MAE in mm, segmentation agreement if masks exist, coverage and product-level uncertainty. Reject generalization if errors grow substantially on unseen products.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11251086/",
+        "locator": "Data description and measured-dimension discussion.",
+        "finding": "The data article releases 1,015 CT scans and standardized cross-sectional images; it already documents differences between nominal and measured dimensions."
+      }
+    ]
+  },
+  "adaptation of an electrochemistry-based li-ion battery model to account for deterioration observed under randomized use": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The conference paper adapts electrochemical state estimates during randomized battery use using unscented Kalman filtering, as described in the catalogue and indexed original record.",
+    "rationale": "Online adaptation is already the contribution. Evaluate parameter-estimation stability under incomplete recorded observations, rather than treating filter convergence as evidence of parameter identifiability.",
+    "category": "Online estimation observability",
+    "question": "How sensitive are retrospective state and parameter estimates to gaps in recorded voltage observations?",
+    "experiment": "After reproducing the original model and filter, replay existing randomized-use histories with prespecified observation masks and compare original filtering with fixed-parameter and simpler state-estimation references. Evaluate against withheld measured voltage and independent reference capacity where available; separate simulated masking from naturally missing records.",
+    "prerequisites": "Original model equations, filter covariance settings, chronological measurements, reference tests and cell IDs. Do not infer true physical parameters from voltage agreement alone.",
+    "success_criterion": "Report held-out voltage residuals, capacity error where supported, parameter dispersion and filter failure frequency. Reject reliable parameter attribution if estimates vary substantially despite comparable voltage fits.",
+    "sources": [
+      {
+        "url": "https://www.papers.phmsociety.org/index.php/phmconf/article/view/2490",
+        "locator": "Original conference publication record and catalogue.",
+        "finding": "The conference paper adapts electrochemical state estimates during randomized battery use using unscented Kalman filtering, as described in the catalogue and indexed original record."
+      }
+    ]
+  },
+  "10.3390/en16062837": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The paper compares autoencoder plus CNN and autoencoder plus LSTM on NASA randomized-use data, compressing each cycle into a 14-dimensional representation.",
+    "rationale": "Autoencoder-based RUL prediction is already tested. A controlled representation comparison can establish whether compression adds value beyond simple observed-cycle summaries.",
+    "category": "Cycle representation attribution",
+    "question": "At matched representation dimensions and forecast histories, does the autoencoder improve held-out-battery remaining-capacity prediction over simpler representations?",
+    "experiment": "Reproduce the published battery split and compare the learned 14-dimensional representation with training-only PCA and engineered summaries at matched dimension, using identical downstream LSTM or CNN architectures. Train encoders only on training batteries, and compare multiple forecast origins. Verify original RUL target units.",
+    "prerequisites": "Raw cycle traces, battery and group IDs, original normalization and target construction. Do not encode future portions of a cycle unavailable at prediction time.",
+    "success_criterion": "Report remaining-capacity MAE in the original units, paired battery uncertainty, forecast-origin sensitivity and computational cost. Reject compression benefit if simpler representations match the learned encoder.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/1996-1073/16/6/2837",
+        "locator": "Methods and results; 14-dimensional encoder and two downstream architectures.",
+        "finding": "The paper compares autoencoder plus CNN and autoencoder plus LSTM on NASA randomized-use data, compressing each cycle into a 14-dimensional representation."
+      }
+    ]
+  },
+  "verification of a remaining flying time prediction system for small electric aircraft": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "NASA's 2015 publication addresses verification of remaining-flight-time predictions; later NASA publications already extend this evaluation, including fault-related flight tests.",
+    "rationale": "A new generic flight-time validation proposal would overlook existing follow-up work. Restrict this proposal to retrospective documentation and uncertainty-reporting comparability, without flight-control recommendations.",
+    "category": "Prognostic verification reporting",
+    "question": "Can reported prediction uncertainty and reference outcomes be compared consistently across the published verification studies?",
+    "experiment": "Audit existing publications and released records only. Inventory definitions of forecast origin, reference outcome, prediction error, uncertainty and excluded observations. Recompute published aggregate error and coverage summaries only when underlying records support them. Do not generate flight limits, decision thresholds or new test scenarios.",
+    "prerequisites": "Traceable historical prediction/reference pairs, uncertainty definitions and publication provenance. Distinguish recorded outcomes from model simulations. No operational aviation or certification claims.",
+    "success_criterion": "Report comparable metrics, missing definitions, reproducibility of reported aggregate summaries and scope of uncertainty. If records are unavailable, conclude at the documentation level.",
+    "sources": [
+      {
+        "url": "https://ntrs.nasa.gov/citations/20160006424",
+        "locator": "NASA publication abstract; later related record https://ntrs.nasa.gov/citations/20170010145 already extends verification.",
+        "finding": "NASA's 2015 publication addresses verification of remaining-flight-time predictions; later NASA publications already extend this evaluation, including fault-related flight tests."
+      }
+    ]
+  },
+  "a battery certification testbed for small satellite missions": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "NASA describes generalized testbeds for evaluating batteries for small satellite missions, with reference to existing flight heritage and safety requirements.",
+    "rationale": "The testbed itself is already the contribution. A documentation-centered retrospective audit can improve traceability of published evidence without proposing new mission profiles or certification criteria.",
+    "category": "Test evidence traceability",
+    "question": "How completely can published battery test records be linked to their stated measurement conditions and reference outcomes?",
+    "experiment": "Review existing testbed documentation and released records only. Build a provenance matrix linking reported measurements, units, reference definitions and repeated-record identifiers to published summaries. Compare completeness across data releases and report unresolved references. Do not design new tests or derive operational limits.",
+    "prerequisites": "Published records, measurement dictionaries and traceable test identifiers. Actual qualification or certification requires authorized standards and expert assessment.",
+    "success_criterion": "Report metadata completeness, reproducible aggregate summaries and unresolved provenance gaps. No claim of certification readiness or mission suitability.",
+    "sources": [
+      {
+        "url": "https://ntrs.nasa.gov/citations/20150020899",
+        "locator": "NASA original conference abstract.",
+        "finding": "NASA describes generalized testbeds for evaluating batteries for small satellite missions, with reference to existing flight heritage and safety requirements."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2011.08.040": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The original paper combines Dempster–Shafer theory with Bayesian Monte Carlo estimation for SOH and early RUL prediction.",
+    "rationale": "Uncertainty-aware lifetime prediction is already the contribution. A narrower replication compares empirical forecast calibration across observation ages and against simple probabilistic baselines.",
+    "category": "Forecast uncertainty calibration",
+    "question": "How well do the original method's uncertainty outputs correspond to observed remaining-life errors at different forecast origins?",
+    "experiment": "Inspect the original uncertainty semantics first; distinguish belief/plausibility from probabilistic intervals. Reproduce the method on documented CALCE cells and compare with a simple probabilistic degradation model at the same observed prefixes. Evaluate on whole held-out cells, calibrating only on training groups. Compare coverage only for outputs with defensible probability interpretations.",
+    "prerequisites": "Original method, reference-capacity trajectories, cell IDs, endpoint definitions and sufficient uncensored lifetimes. Do not reinterpret belief bounds as conventional confidence intervals without justification.",
+    "success_criterion": "Report RUL error in cycles, proper probabilistic scores where applicable, interval coverage and width, and uncertainty by forecast origin. Reject calibration claims if observed coverage is poor or cannot be evaluated.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0378775311015400",
+        "locator": "Publisher abstract; original DST and Bayesian Monte Carlo approach.",
+        "finding": "The original paper combines Dempster–Shafer theory with Bayesian Monte Carlo estimation for SOH and early RUL prediction."
+      }
+    ]
+  },
+  "diagnosis and prognosis of degradation in lithium-ion batteries": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
+    "already_done": "The Oxford thesis is linked to the Oxford Battery Degradation Dataset 1; related published work investigates degradation diagnostics and the interplay of physical and chemical mechanisms.",
+    "rationale": "The thesis itself requires full-text review before asserting an omitted experiment. A conditional replication can assess whether fitted degradation-mode estimates are robust to limited observed voltage windows.",
+    "category": "Diagnostic fit ambiguity",
+    "question": "How sensitive are inferred degradation-mode contributions to the measured voltage interval used for fitting?",
+    "experiment": "After inspecting the thesis equations and existing sensitivity studies, reproduce the published diagnostic fit using complete measured curves and prespecified observed subwindows. Compare fit residuals, multi-start parameter dispersion and independent diagnostic references where available. Keep evaluation grouped by cell and report ambiguous solutions rather than choosing an unsupported mechanism.",
+    "prerequisites": "Full thesis and associated model, measured curves, electrode reference information, parameter bounds and independent diagnostic labels if available. A good voltage fit alone does not establish mechanism truth.",
+    "success_criterion": "Report curve residuals, fitted-parameter dispersion and independent diagnostic error where possible. Reject unique attribution when distinct admissible fits explain the same measurements.",
+    "sources": [
+      {
+        "url": "https://ora.ox.ac.uk/bookmarks/uuid%3A7d8ccb9c-1469-4209-9995-5871fc908b54",
+        "locator": "Oxford thesis repository record and linked dataset; related paper https://doi.org/10.1016/j.jpowsour.2016.12.011.",
+        "finding": "The Oxford thesis is linked to the Oxford Battery Degradation Dataset 1; related published work investigates degradation diagnostics and the interplay of physical and chemical mechanisms."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
