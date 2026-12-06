@@ -4016,5 +4016,350 @@
       "url": "https://zenodo.org/records/22939281",
       "note": "Publisher states commercial 180 Ah stationary-storage lithium iron phosphate cells."
     }
+  },
+  {
+    "id": "na-ion-hierarchical-soc",
+    "name": "Sodium-Ion Hierarchical SOC Estimation",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "Sodium-ion",
+    "tasks": [
+      "SOC estimation"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "6 cells; 3.2 and 10 Ah",
+    "description": "Pulse and driving-cycle tests on two types of sodium-ion cells.",
+    "url": "https://zenodo.org/records/13836819",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Pulse response",
+      "Driving-cycle measurements"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-ion-cold-start",
+    "name": "Sodium-Ion and Lead-Acid Cold-Start Comparison",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Multiple / mixed",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Pack comparison",
+    "description": "Recorded low-temperature pulse-discharge measurements on sodium-ion and lead-acid packs.",
+    "url": "https://zenodo.org/records/17459188",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Pulse discharge"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-ion-high-throughput-formation",
+    "name": "High-Throughput Sodium-Ion Formation and Cycling",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Sodium-ion",
+    "tasks": [
+      "Degradation analysis"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Scale not yet verified",
+    "description": "Formation and cycling records from automated synthesis, electrode printing and robotic assembly.",
+    "url": "https://zenodo.org/records/7981011",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Cycling",
+      "Formation"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-electrolyte-active-learning",
+    "name": "Sodium Electrolyte Active Learning",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Multiple / mixed",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Scale not yet verified",
+    "description": "Measured electrolyte conductivity, sodium-cell cycling and synthetic active-learning comparison data.",
+    "url": "https://zenodo.org/records/18429013",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Ionic conductivity",
+      "Cycling"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "silicon-burnout-60cells",
+    "name": "Silicon Burn-Out Diagnostics — 60 Pouch Cells",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "NMC",
+    "tasks": [
+      "Degradation analysis"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "60 cells · 24 conditions",
+    "description": "NMC622/SiO-graphite cycling and calendar ageing with electrode OCP references.",
+    "url": "https://zenodo.org/records/20259651",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Cycling",
+      "OCP"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "NMC"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-ion-reference-pouch",
+    "name": "Sodium-Ion Reference System — Powder to Pouch Cell",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Sodium-ion",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Scale not yet verified",
+    "description": "Supporting data for a sodium-ion reference system using Na3V2(PO4)3/C and hard carbon.",
+    "url": "https://zenodo.org/records/12165686",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "semisolid-module-normal-operation",
+    "name": "Semi-Solid-State Module Thermal and Electrical Measurements",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "3s1p module",
+    "description": "Recorded thermal and electrical measurements during normal operation and driving profiles.",
+    "url": "https://zenodo.org/records/17802637",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Temperature",
+      "Electrical measurements"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "aspilsan-eight-cell-eis-ici",
+    "name": "Aspilsan NMC622 Ageing — EIS and ICI",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "NMC",
+    "tasks": [
+      "SOH estimation"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "8 cells",
+    "description": "Charge-discharge curves, intermittent current interruption and impedance measurements during ageing.",
+    "url": "https://zenodo.org/records/14606633",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "EIS",
+      "Charge-discharge curves",
+      "ICI"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "NMC"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "reused-battery-deep-sorting",
+    "name": "Deep Sorting of Reused Batteries — 86 Cells",
+    "category": "Second-Life & Recycling",
+    "chemistry": "NMC",
+    "tasks": [
+      "Second-life classification"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "86 cells · 30 months",
+    "description": "NMC532/graphite ageing campaign with battery and primary-use protocol identifiers.",
+    "url": "https://zenodo.org/records/14859405",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Cycling"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "NMC"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "rapid-impedance-relaxation",
+    "name": "Rapid Impedance Extraction from Relaxation Signals",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "Multiple / mixed",
+    "tasks": [
+      "SOH estimation"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Includes three cathode chemistries",
+    "description": "Data supporting kinetics-informed impedance extraction from relaxation signals; includes NMC, LFP and NCA cells.",
+    "url": "https://zenodo.org/records/18494770",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Relaxation",
+      "Impedance"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "ptma-organic-cells",
+    "name": "PTMA Organic Battery Cell Design Dataset",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Scale not yet verified",
+    "description": "Cycling and impedance records accompanying an experimental and modelling study of PTMA organic batteries.",
+    "url": "https://zenodo.org/records/8348590",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Cycling",
+      "Impedance"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-electrolyte-additives",
+    "name": "Sodium Battery Electrolyte Additive Dataset",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Sodium-ion",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Scale not yet verified",
+    "description": "Conductivity and cycling data for sodium-metal and sodium-ion electrolyte additive research.",
+    "url": "https://zenodo.org/records/14556036",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Conductivity",
+      "Cycling"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-metal-chloride-cycling",
+    "name": "Sodium-Metal Chloride Cell and Module Cycling",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Cells and modules",
+    "description": "Supporting cycling data for iron- and zinc-based sodium-metal chloride batteries.",
+    "url": "https://zenodo.org/records/18258593",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Cycling"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "electroacoustic-impedance-deformation",
+    "name": "Electrical and Acoustic Impedance with Cell Deformation",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo original dataset record",
+    "scale": "Scale not yet verified",
+    "description": "Supporting measurements of electrical/acoustic impedance and volumetric deformation at varying SOC.",
+    "url": "https://zenodo.org/records/19608839",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Impedance",
+      "Deformation"
+    ],
+    "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
   }
 ]
