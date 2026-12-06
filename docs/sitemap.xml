@@ -111,4 +111,12 @@
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/symmetric-bipolar-pulse-capacity-2026/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasa-rw9-rw11-processed-soh-2026/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/offenburg-large-format-lfp-aging-2026/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/soh-estimation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/rul-prediction/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/degradation-analysis/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/knee-onset/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/thermal-fault-detection/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/second-life/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/quantum-machine-learning/</loc></url>
 </urlset>
