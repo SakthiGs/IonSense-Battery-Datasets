@@ -57,3 +57,7 @@ Five source-supported E1 directions: PulseBat diagnostic observation budgets, se
 ### Batch 12 — 6 December 2026
 
 Five source-supported directions: unknown future-use information in impedance forecasting, property-specific extraction verification, DFN parameter provenance compatibility, cross-manufacturer alert calibration, and lithium inventory inference uncertainty. One E2 based on directly accessible original PMC methods and results; four E1 based on documented premises in accessible abstracts and indexed excerpts. Full original text unavailable for four entries; proposed omissions are not certified. Subsequent research is acknowledged. Fifty-nine unique paper records now have source-reviewed directions. No raw-data audit, experiments or systematic novelty verification.
+
+### Batch 13 — 6 December 2026
+
+Five E2 directions based on accessible original HTML methods/results: OCV alignment identifiability, stale degradation-state coupling in DIICAN, target calibration regime coverage in SOC transfer, multi-fidelity blended-electrode diagnosis, and field telemetry eligibility for lead-acid prognosis. Later related studies are acknowledged; preprint versions are explicitly identified and not counted as separate publications. Sixty-four unique catalogue paper records now have source-reviewed directions. No raw-data audit, experimental validation or comprehensive novelty search.

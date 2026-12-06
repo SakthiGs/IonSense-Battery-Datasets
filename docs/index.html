@@ -3371,6 +3371,146 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Related quantitative reservoir tracking combines complementary measurement methods in anode-free lithium-metal cells; compatibility must be established."
       }
     ]
+  },
+  "capacity estimation of lithium-ion batteries using invariance property in open circuit voltage relationship": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v1 full HTML Sections 2–4 and later journal-version abstract; related partial-window and adaptive-filter studies. Published final methods and raw data not independently audited.",
+    "already_done": "Wang et al. align aged OCV curves to an initial reference, estimating capacity and initial SOC jointly. They evaluate one NMC/graphite-silicon cell over 344 aging cycles, including three partial OCV segments and dynamically identified OCV. Section 4 explicitly restricts the empirical invariance result to the studied cell and assumes constant temperature. The journal version is indexed in October 2026. Other studies already estimate capacity and degradation from partial voltage curves.",
+    "rationale": "Partial-window alignment itself is already demonstrated. A useful extension is to determine when the two unknowns in the alignment can be estimated separately with acceptable uncertainty rather than trusting every successful numerical fit. This matters when the observed curve is locally flat or nearly linear.",
+    "category": "OCV alignment identifiability",
+    "question": "Can a training-calibrated identifiability diagnostic distinguish informative partial OCV windows from windows that yield ambiguous capacity and initial-SOC estimates?",
+    "experiment": "Reproduce the original two-variable alignment from Section 2.3. On measured OCV windows, calculate local Jacobian conditioning or profile-objective uncertainty over physically admissible parameter bounds. Compare unrestricted fitting, a validation-selected no-estimate rule and a simpler charge-integration reference where available. Use observed partial segments, fixed observation budgets and measured capacity references; validate on independent cells and temperatures only if compatible records exist. Report original single-cell replication separately. Perturbed voltage measurements are simulated sensitivity tests, not new experiments.",
+    "prerequisites": "Original low-current OCV tests, initial reference curves, charge-throughput measurements, independent capacity checks and cell identity. Separate estimated dynamic OCV from directly measured low-current curves. The nominal curve, operating temperature and hysteresis must be appropriate to the target cell. Full-rank local sensitivity is not proof of global identifiability.",
+    "success_criterion": "Report capacity MAE in Ah, initial-SOC error where an independent reference exists, objective ambiguity, retained fraction and error versus observation window. Reject the diagnostic if it cannot identify high-error windows on held-out data or yields negligible usable coverage. Do not claim general invariance across chemistries without independent measurements.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2511.06989v1",
+        "locator": "Sections 2.3, 3.1–3.2 and 4; Tables 2–4",
+        "finding": "Original alignment, partial segment comparison and explicit cell/temperature assumptions."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0967066126003400",
+        "locator": "Published journal-version abstract",
+        "finding": "Journal version of the same approach is indexed; do not count as a separate paper."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X22025063",
+        "locator": "Abstract",
+        "finding": "Prior partial charging-curve capacity and degradation-mode estimation establishes related window-dependent diagnostics."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.egyai.2025.100493",
+        "locator": "Abstract",
+        "finding": "Physics-constrained OCV reconstruction from partial segments is already investigated."
+      }
+    ]
+  },
+  "dual time-scale state-coupled co-estimation of soc, soh and rul for lithium-ion batteries (diican)": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v1 full HTML architecture and Sections 4.1–4.4; targeted later coupled-estimation articles. Code and raw Oxford measurements not independently audited.",
+    "already_done": "DIICAN uses inter-cycle degradation representations and intra-cycle features to estimate SOC, SOH and RUL. The Oxford eight-cell study uses leave-one-cell-out validation and compares SOC predictions with and without state coupling. The authors report reduced SOC error when the inter-cycle representation is supplied, while noting worse lifetime forecasts for shorter-lived cells. Later work already addresses interference between coupled battery states.",
+    "rationale": "Joint estimation and capacity-aware SOC correction are existing contributions. A narrower test concerns how the benefit changes when inter-cycle observations are stale or unavailable, and whether the model should fall back to a within-cycle estimator rather than use an unreliable historical state.",
+    "category": "Stale degradation-state coupling",
+    "question": "How sensitive is DIICAN's SOC-estimation benefit to the recency and availability of its inter-cycle degradation representation?",
+    "experiment": "Reproduce the original coupled and uncoupled architecture with leave-one-cell-out evaluation and training-only normalization. At fixed intra-cycle observation windows, replay stale inter-cycle embeddings from earlier valid visits or mask selected historical inputs. Compare original coupling, uncoupled SOC estimation and a validation-calibrated fallback based on representation age and prediction uncertainty. Freeze all choices before evaluating held-out cells. Treat masking and stale-state experiments as controlled retrospective sensitivity tests; use actual diagnostic timing for any operational claims.",
+    "prerequisites": "Chronological Oxford data, independently defined SOC/capacity references, exact hidden-state construction and initial reference requirements. Confirm whether measured diagnostic cycles match the proposed deployment cadence. Never compute an embedding using later portions of the test trajectory. Eight cells constitute a small exploratory cohort.",
+    "success_criterion": "Report per-cell SOC MAE and maximum error versus embedding age, SOH/RUL errors separately, and fallback frequency. Reject a robustness benefit if adaptive fallback fails to match the uncoupled model when history is unavailable or undermines the benefit under ordinary conditions.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2210.11941v1",
+        "locator": "Architecture; Section 4.1; Sections 4.2–4.4; Figs. 12–13",
+        "finding": "Documents independent-cell validation, state coupling, SOC improvement and shorter-lived-cell forecast differences."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.ijoes.2026.101300",
+        "locator": "Abstract and framework summary",
+        "finding": "Later SOC/SOH co-estimation explicitly considers bidirectional state interference."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X26039757",
+        "locator": "Abstract and coupled prognostic framework",
+        "finding": "Recent work already incorporates intermediate SOH estimates into RUL prediction."
+      }
+    ]
+  },
+  "estimating state of charge for xev batteries using 1d convolutional neural networks and transfer learning": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v2 full HTML Sections II-D, IV and V; later related transfer and robustness article summaries. No code execution or raw-drive-cycle audit.",
+    "already_done": "Bhattacharjee et al. transfer a Panasonic-trained 1D CNN to LG data, freeze its dense layers and retrain convolutional layers. They vary sampling frequency, history length and additive noise, and evaluate training with randomly retained 40% of target drive cycles. Later SOC transfer research uses staged adaptation and evaluates cross-temperature and noisy operation.",
+    "rationale": "Cross-battery transfer, noise robustness and reduced training-data volume are not new gaps. The original random cycle selection motivates testing whether the composition of a limited target dataset matters more than its size, particularly when driving regimes in deployment are not represented in calibration.",
+    "category": "Target calibration regime coverage",
+    "question": "At equal labelled target-drive-cycle budgets, does selecting diverse operating regimes improve SOC transfer compared with random selection and the original frozen-dense-layer adaptation?",
+    "experiment": "Reproduce the original Panasonic-to-LG setup, training and evaluation protocols. Compare random target-cycle selection and a source-defined diversity selection based on observed drive-cycle summaries, using equal cycle count and report actual elapsed labelled time. Evaluate the original convolution-only adaptation alongside full fine-tuning, head-only adaptation and target-only training at matched budgets. Hold out complete drive profiles and temperatures, and physical cells where independent IDs exist. Do not split overlapping time windows across training and evaluation. Use clean observed reference SOC to score perturbation tests.",
+    "prerequisites": "Native voltage/current/temperature traces, documented reference SOC construction, drive-cycle/temperature identifiers and original split definitions. If a target dataset contains one physical cell, describe generalization as across profiles within that cell, not across a population. Verify sampling intervals and retain only past input samples.",
+    "success_criterion": "Report SOC MAE and maximum or high-quantile error by held-out regime, performance variability across selected calibration subsets and computational budget. Reject diversity selection if it provides no reproducible improvement over random selection or its apparent gain depends on access to held-out labels.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2011.00841v2",
+        "locator": "Sections II-D, IV-C, V-C; Table V",
+        "finding": "Original transfer policy, sampling/noise comparisons and random reduced-data experiment are documented."
+      },
+      {
+        "url": "https://research.itu.edu.tr/en/publications/transfer-learning-for-state-of-charge-estimation-across-batteries/",
+        "locator": "Published abstract",
+        "finding": "Regime-aware staged adaptation with limited labelled target data is already studied."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2352152X2602935X",
+        "locator": "Abstract",
+        "finding": "Cross-temperature SOC transfer is already investigated."
+      }
+    ]
+  },
+  "10.3390/batteries10050159": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original published full HTML Results, Discussion and Conclusions; targeted 2026 blended-anode diagnosis abstract. Synthetic data and model implementations not independently executed.",
+    "already_done": "Beck and Dubarry compare a parallel-current representation with constant-current electrode blending for three illustrative blends. At low rates the full-cell voltage difference is often small, whereas the more detailed representation is much more computationally expensive. The released synthetic datasets use the simpler approach to generate over 260,000 degradation combinations. The authors warn that component-specific loss can resemble other degradation modes. Later work on silicon-graphite anodes improves half-cell reference curves and checks them against three-electrode measurements.",
+    "rationale": "Component-specific diagnosis and blending-model comparisons already exist. An actionable extension is assessing whether a cheap simulator can be used selectively for training when its approximation is adequate, with a more detailed model reserved for cases where the discrepancy affects inferred degradation labels.",
+    "category": "Multi-fidelity degradation diagnosis",
+    "question": "Can a validation-selected simulation-discrepancy rule reduce synthetic dataset generation cost without degrading held-out component-specific diagnosis?",
+    "experiment": "Reproduce the two published blending simulators and generate a limited paired benchmark using identical degradation parameters and documented rate regimes. Train a diagnostic model on constant-current curves, a matched-budget parallel-model subset and a hybrid sample set selected using training-only disagreement estimates. Hold out entire degradation-parameter regions and evaluate against independently generated higher-fidelity simulations. Compare voltage error, component-specific label error and actual runtime. If compatible independently characterized experimental curves are available, report external validation separately. Do not treat agreement with the parallel simulator as proof of physical ground truth.",
+    "prerequisites": "Original simulator definitions, electrode reference curves, blend fractions, parameter grid and reproducible label generation. The original public synthetic dataset is not a measured battery cohort. Experimental component-specific labels require independent characterization; silicon-graphite anode results do not directly validate blended cathode simulations.",
+    "success_criterion": "At equal computation budgets, compare per-component estimation MAE, ambiguity across degradation combinations and simulator cost. Reject a hybrid benefit if it fails to improve higher-fidelity test accuracy relative to simple alternatives. Report simulation-only findings explicitly and avoid physical degradation claims without experimental evidence.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2313-0105/10/5/159",
+        "locator": "Results, Discussion and Conclusions; Data Availability",
+        "finding": "Documents the simulator fidelity/cost comparison and component-loss ambiguity; synthetic datasets are identified."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0378775326001680",
+        "locator": "Abstract",
+        "finding": "Later blended-anode work already improves reference OCP estimation using independent three-electrode measurements; architecture differs from original blends."
+      }
+    ]
+  },
+  "10.1016/j.joule.2021.11.006": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv v1 full HTML Methods and Conclusions, including Table 1 and workshop repair-label description; related field-monitoring study. No data downloads or code execution.",
+    "already_done": "Aitio and Howey infer calibrated resistance and end-of-life probabilities from 1,027 off-grid lead-acid systems, using workshop repair outcomes as labels. Their preprocessing selects eligible charging segments by duration, voltage, starting current and recorded gap size, then interpolates the retained data. They already address model input uncertainty and evaluate failure prediction weeks ahead. Later home-storage work estimates usable capacity from operational signals in a different battery-system domain.",
+    "rationale": "Missing telemetry and field-based prognosis are already recognized in the original work. The segment eligibility criteria motivate a concrete availability audit: determine whether the method remains useful for systems that rarely provide qualifying records, without confusing a missing diagnostic opportunity with a healthy outcome.",
+    "category": "Field telemetry eligibility and coverage",
+    "question": "How does the availability of qualifying charging segments affect end-of-life classifier reliability and the fraction of systems that can receive an estimate at a fixed forecast horizon?",
+    "experiment": "Reproduce the original segment-selection criteria and Gaussian-process classifier. Construct a per-system historical eligibility ledger and evaluate fixed observation deadlines. Compare the original policy, a simple sparse-history model using available stress summaries and an explicit no-estimate baseline; if appropriate, simulate missed observations only on the input side. Freeze thresholds on training/validation systems and keep entire systems disjoint. Use actual workshop-label dates and censoring where documented, distinguishing a repair outcome from a directly measured capacity threshold. Do not treat interpolated readings as new observations or unreported repairs as verified health.",
+    "prerequisites": "Access to raw time-stamped lead-acid operational logs, system identity, repair dates/label definitions, missing telemetry metadata and independent evaluation systems. Verify whether raw unselected segments are available; if not, restrict conclusions to recorded eligible segments. Do not transfer lithium-ion physical assumptions to lead-acid data.",
+    "success_criterion": "Report estimate coverage by forecast horizon, balanced accuracy and PR-AUC on a common eligible cohort, false-positive proportion, and subgroup uncertainty clustered by system. Report separate rejection rates; reject robustness claims if gains arise from omitting low-coverage systems. No fleet-wide false-alarm rate without independently known healthy exposure.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2107.13856v1",
+        "locator": "Introduction/workflow; Section 7.1 Table 1; Section 7.2; Conclusions",
+        "finding": "Original study documents repair-derived labels, strict segment selection, input uncertainty and field prognosis results."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41560-024-01620-9",
+        "locator": "Published abstract and field capacity-estimation scope",
+        "finding": "Related operational-data estimation is already investigated in home storage; distinct system types and labels require separate evaluation."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
