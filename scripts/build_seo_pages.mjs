@@ -1,0 +1,47 @@
+// Generate static IonSense resource pages from the canonical catalogue. No dependencies.
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+function generate(records){
+ const BASE="https://sakthigs.github.io/IonSense-Battery-Datasets/", files={};
+ const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ const safe=v=>typeof v==="string"&&/^https?:\/\/[^\s]+$/i.test(v)?v:"";
+ const list=v=>Array.isArray(v)?v.join(", "):v;
+ const page=d=>BASE+"datasets/"+d.id+"/";
+ const json=v=>JSON.stringify(v).replace(/</g,"\\u003c");
+ const label=d=>d.resource_type==="model_weights"?"Model weights":({data_repository:"Dataset repository",data_portal:"Data portal",source_data:"Source data",direct_download:"Data download",code_repository:"Code repository",code_only:"Code resource",publication_source:"Publication"}[d.source_type]||"Research resource");
+ const link=(url,title)=>safe(url)?`<a href="${esc(url)}">${esc(title)}</a>`:"";
+ const row=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:"";
+ const shell=(title,desc,url,body,structured,prefix)=>`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(url)}"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="IonSense"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="${prefix}catalogue.css"><script type="application/ld+json">${json(structured)}</script></head>
+<body><header><nav aria-label="Main navigation"><a class="brand" href="${prefix}">IonSense</a><a href="${prefix}datasets/">Resource directory</a><a href="${prefix}#cite">Cite IonSense</a></nav></header><main>${body}</main><footer><p>IonSense is an independent battery research resource catalogue, not a data host. Check original access terms and cite original creators.</p><a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues">Report a correction</a></footer></body></html>\n`;
+ const seen=new Set();
+ for(const d of records){
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)||seen.has(d.id)||!d.name||!d.description||!safe(d.url))throw Error("Invalid or duplicate record: "+d.id); seen.add(d.id);
+  const title=d.name+" | IonSense", desc=d.description, url=page(d), type=label(d);
+  const structured={"@context":"https://schema.org","@type":"WebPage",name:d.name,description:desc,url,isPartOf:{"@type":"WebSite",name:"IonSense",url:BASE},about:{"@type":"Thing",name:type},breadcrumb:{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"IonSense",item:BASE},{"@type":"ListItem",position:2,name:"Resource directory",item:BASE+"datasets/"},{"@type":"ListItem",position:3,name:d.name,item:url}]}};
+  if(["data_repository","source_data","direct_download"].includes(d.source_type)&&!d.resource_type){structured.mainEntity={"@type":"Dataset",name:d.name,description:desc,url:d.url,subjectOf:{"@type":"WebPage",url},...(d.doi?{identifier:d.doi}:{}),...(d.tasks?.length?{keywords:d.tasks}:{}),...(safe(d.license)?{license:d.license}:{})};}
+  const related=records.filter(x=>x.id!==d.id&&x.category===d.category).slice(0,5);
+  const paper=link(d.paper_url||d.paper,"Associated publication"), code=link(d.code_url,"Associated code"), doi=d.doi?link("https://doi.org/"+d.doi,"DOI: "+d.doi):"";
+  const body=`<nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Resources</a> / ${esc(type)}</nav><article><p class="eyebrow">${esc(type)} · ${esc(d.category)}</p><h1>${esc(d.name)}</h1><p class="lead">${esc(desc)}</p><p><a class="primary" href="${esc(d.url)}">Visit original source</a></p><section><h2>Research metadata</h2><dl>${row("Source",d.source)}${row("Category",d.category)}${row("Chemistry",list(d.chemistries)||d.chemistry)}${row("Chemistry review status",d.chemistry_review_status?.replace(/_/g," "))}${row("Research tasks",list(d.tasks))}${row("Measured signals",list(d.signals))}${row("Application domains",list(d.application_domains))}${row("Scale",d.scale)}${row("Access description",d.access)}${row("Access verification",d.access_status?.replace(/_/g," ")||"Not recorded")}${row("Licence",d.license||"Check original source")}</dl></section>${d.notes?`<section><h2>Catalogue notes</h2><p>${esc(d.notes)}</p></section>`:""}<section><h2>Original sources and citation</h2><ul><li>${link(d.url,d.source||"Original resource")}</li>${[paper,code,doi].filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul><p>Metadata is curated by IonSense and may be incomplete. Cite the original research and verify suitability, access and licensing before reuse.</p></section>${related.length?`<section><h2>More resources in ${esc(d.category)}</h2><ul>${related.map(x=>`<li><a href="../${x.id}/">${esc(x.name)}</a></li>`).join("")}</ul></section>`:""}</article>`;
+  files[`docs/datasets/${d.id}/index.html`]=shell(title,desc,url,body,structured,"../../");
+ }
+ const groups=[...new Set(records.map(d=>d.category))].sort();
+ const dirBody=`<p class="eyebrow">Open battery research directory</p><h1>Battery research datasets and resources</h1><p class="lead">Browse ${records.length} indexed resources across ${groups.length} research categories. Each listing links to its original source and includes research metadata.</p><p><a class="primary" href="../">Open interactive dashboard</a></p>${groups.map(g=>`<section><h2>${esc(g)}</h2><ul class="directory">${records.filter(d=>d.category===g).sort((a,b)=>a.name.localeCompare(b.name,"en")).map(d=>`<li><a href="${d.id}/">${esc(d.name)}</a><small>${esc(label(d))} · ${esc(d.source)} · ${esc(d.chemistry)}</small></li>`).join("")}</ul></section>`).join("")}`;
+ files["docs/datasets/index.html"]=shell("Battery research datasets and resources | IonSense","Explore battery research datasets, data portals, publications and code by research category, chemistry and application.",BASE+"datasets/",dirBody,{"@context":"https://schema.org","@type":"CollectionPage",name:"Battery research datasets and resources",url:BASE+"datasets/",mainEntity:{"@type":"ItemList",numberOfItems:records.length,itemListElement:records.map((d,i)=>({"@type":"ListItem",position:i+1,name:d.name,url:page(d)}))}},"../");
+ files["docs/sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[BASE,BASE+"datasets/",...records.map(page)].map(u=>`  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;
+ files["docs/catalogue.css"]=`:root{color-scheme:light dark;--bg:#f1f4f3;--panel:#fff;--ink:#0f1d1a;--muted:#43534e;--accent:#0d7a60;--line:#dae1de} @media(prefers-color-scheme:dark){:root{--bg:#091214;--panel:#0f1b1e;--ink:#e5eeec;--muted:#a6b5b2;--accent:#63d6b1;--line:#304346}} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif} header,footer{padding:1rem max(1.2rem,calc((100% - 900px)/2));background:var(--panel)} nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center} a{color:var(--accent);overflow-wrap:anywhere} .brand{font-weight:800;font-size:1.35rem;text-decoration:none} main{max-width:900px;margin:auto;padding:2rem 1.2rem} h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;overflow-wrap:anywhere} h2{font-size:1.25rem} .lead{font-size:1.1rem;color:var(--muted)} .eyebrow,.crumb,small{color:var(--muted);font-size:.9rem} section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0} dl{display:grid;grid-template-columns:minmax(125px,1fr) 2fr;gap:.45rem 1rem} dt{font-weight:650} dd{margin:0;overflow-wrap:anywhere} .primary{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:.65rem 1rem;border-radius:6px;text-decoration:none} .directory{list-style:none;padding:0} .directory li{padding:.6rem 0;border-bottom:1px solid var(--line)} .directory small{display:block} footer{font-size:.9rem;color:var(--muted)} @media(max-width:480px){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}} a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}\n`;
+ return files;
+}
+const records=JSON.parse(fs.readFileSync(path.join(root,'docs/datasets.json'),'utf8'));
+const files=generate(records); const check=process.argv.includes('--check');
+const dir=path.join(root,'docs/datasets');
+const stale=fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!Object.hasOwn(files,'docs/datasets/'+x.name+'/index.html')):[];
+if(stale.length){throw Error('Remove obsolete generated resource directories explicitly: '+stale.map(x=>x.name).join(', '));}
+for(const [name,content] of Object.entries(files)){const target=path.join(root,name);if(check){if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==content)throw Error('Outdated generated file: '+name);}else{fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,content);}}
+console.log((check?'Verified ':'Generated ')+records.length+' resource pages; '+(records.length+2)+' sitemap URLs.');
