@@ -21,3 +21,7 @@ Five additional source-reviewed papers: impedance-spectrum forecasting (budget a
 ### Batch 3 — 6 December 2026
 
 Five source-reviewed directions: closed-loop protocol ranking, interpretable feature stability, SambaMixer causal observation-window audit, EISGAN unlabeled adaptation and trajectory-level uncertainty calibration. Four E2 directions use indexed original-method evidence; one E1 uses the original abstract and later benchmark. Full-text access was incomplete and no E3 novelty verification or experiments are claimed. Fourteen unique papers are now source-reviewed; 109 reviewed papers is the current milestone, distinct from the 109 indexed resource records.
+
+### Batch 4 — 6 December 2026
+
+Five source-reviewed directions: KAN-PINN model misspecification, HHO-LSTM tuning-budget fairness, causal degradation-stage assignment, quantum anomaly attribution, and operational indicator availability. Two E2 and three E1 entries, with original-source excerpts and targeted related literature. Complete methods/code and anomaly label provenance remain to be verified where specified; no E3 novelty claim or experimental validation. Nineteen unique papers are now source-reviewed.

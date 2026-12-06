@@ -2071,6 +2071,146 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Recent work already discusses censor-aware causal evaluation; this is a targeted calibration comparison, not a claim that causal evaluation is new."
       }
     ]
+  },
+  "10.3390/en18225865": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract and indexed architecture and ablation discussion; later publisher abstract; complete tables and code not audited.",
+    "already_done": "The 2025 KAN-PINN combines a Kolmogorov–Arnold representation with a Verhulst-based degradation constraint and a composite objective incorporating data error, physical residual and smoothness. The authors already report architecture and regularization ablations. A subsequent PIKAN study evaluates SOH and RUL under different fast-charging protocols.",
+    "rationale": "Do not present combining KAN and physical regularization or an ordinary architecture ablation as new. Evaluate the sensitivity to misspecified degradation dynamics, with parameter and tuning budget controlled. A smooth monotone approximation can be inappropriate for some observed recovery and multi-stage trajectories.",
+    "category": "Physics-model misspecification",
+    "question": "When the assumed degradation dynamics disagree with held-out observed trajectories, does a validation-selected physical constraint improve prediction or introduce systematic bias?",
+    "experiment": "Reproduce the published KAN-PINN loss and compare KAN and MLP backbones under identical feature, parameter and training budgets. Compare no constraint, the original constraint, and a validation-selected constraint strength; separately examine sensitivity to plausible alternative trajectory assumptions. Hold out entire cells and operating groups. Define recovery/noise strata from documented measurements for evaluation only, never using target future values to tune the model.",
+    "prerequisites": "Original architecture and loss definitions, cell-disjoint splits, chronological capacity reference tests, enough distinct ageing conditions, and documented capacity measurement uncertainty. An empirical trajectory model is not a first-principles law.",
+    "success_criterion": "Report per-cell SOH MAE/RMSE, late-life bias, residuals and sensitivity to constraint weight. Reject the hypothesis of improved robustness if the constraint systematically increases held-out error in nonconforming groups or provides no gain over matched classical regularization.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/1996-1073/18/22/5865",
+        "locator": "Architecture, composite loss and ablation discussion (indexed text)",
+        "finding": "Original paper already evaluates physical regularization and KAN contributions."
+      },
+      {
+        "url": "https://www.mdpi.com/1996-1073/19/16/3742",
+        "locator": "Abstract and cited related work",
+        "finding": "Later physics-informed KAN work already combines SOH/RUL and varied charging protocols."
+      }
+    ]
+  },
+  "10.3390/su16156316": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract, indexed transfer results and conclusion; targeted later paper summaries; full code and split construction not inspected.",
+    "already_done": "The authors optimize LSTM hidden units and training epochs with Harris hawk optimization, transfer the model between battery datasets, and compare a target-only training strategy using the initial 30% of CALCE data. They explicitly identify charging-protocol and chemistry transfer as future work. Later studies already investigate cross-chemistry SOH and few-shot LSTM adaptation with other search methods.",
+    "rationale": "Changing the nature-inspired optimizer or demonstrating cross-chemistry transfer alone is not a compelling novelty claim. Isolate whether the search algorithm adds value beyond a fair hyperparameter budget under genuinely independent adaptation and test groups.",
+    "category": "Transfer tuning-budget fairness",
+    "question": "Does Harris hawk optimization improve transferred LSTM health estimation compared with random and Bayesian hyperparameter search at the same tuning and target-label budgets?",
+    "experiment": "Reproduce the original architecture, then use an identical hyperparameter domain and evaluation count (also record wall-clock cost) for HHO, random search and Bayesian optimization. Select candidates with source validation or explicitly separate target adaptation/validation cells. Compare frozen source hyperparameters, each tuned model, and target-only learning. Separate within-cell temporal forecasting from held-out-target-cell inference.",
+    "prerequisites": "Matched feature definitions, target reference capacities, independent target cells and documented adaptation-label timing. If there are insufficient cells for three disjoint groups, characterize the result as a temporal pilot, not cross-cell generalization.",
+    "success_criterion": "Report held-out cell RMSE/MAE, median tuning time, variability across search seeds and negative transfer frequency. If HHO gains vanish at equal search budget or arise from test-set tuning, the optimizer-specific claim is not supported.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2071-1050/16/15/6316",
+        "locator": "Transfer learning results for CALCE and conclusion",
+        "finding": "Original transfer comparison, HHO optimization variables and documented future protocol/chemistry direction."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S036054422503720X",
+        "locator": "Abstract",
+        "finding": "Few-shot LSTM adaptation and particle-swarm hyperparameter tuning have already been investigated."
+      },
+      {
+        "url": "https://www.mdpi.com/2227-7390/14/23/4424",
+        "locator": "Indexed evaluation protocol",
+        "finding": "A subsequent cross-chemistry estimator already addresses causal inputs, disjoint adaptation/test cells and source-only hyperparameter selection."
+      }
+    ]
+  },
+  "10.3390/electronics13163244": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract and indexed multi-stage results; targeted later original article summaries; complete implementation not inspected.",
+    "already_done": "The 2024 paper introduces a mixed-attention U-Net and a multi-stage degradation division strategy based on geometric knee points. The authors compare staged and non-staged versions in Tables 3 and 4. Subsequent papers already propose online knee identification and transferable degradation diagnosis.",
+    "rationale": "The original stage segmentation may be meaningful for retrospective analysis. A prospective SOH task must not be assigned a stage using later capacity observations that would be unavailable in operation. Test this as an information-availability question, not an accusation that the paper leaked data.",
+    "category": "Causal degradation-stage assignment",
+    "question": "How much of the staged SOH-estimation benefit survives when stage assignment is made causally from measurements available at prediction time?",
+    "experiment": "After obtaining the full segmentation and input definitions, reproduce the staged and unstaged results. Compare retrospective stage labels (oracle), a training-only learned causal stage estimator, a published online knee detector and no-stage estimation. Keep complete cells/batches disjoint and apply identical SOH input windows and models. For causal inference, never segment test trajectories using later observations.",
+    "prerequisites": "Chronological capacity reference tests, observable signals, cell/batch IDs and documented knee definitions. Retrospective stages may serve as training labels or an oracle, not as online test features. Handle cells without a detected knee or with incomplete trajectories.",
+    "success_criterion": "Compare SOH error by actual stage, causal detection delay, false alerts and the oracle-to-causal performance gap. Reject if a causal stage assignment offers no gain over an unstaged model or worsens errors around transitions.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2079-9292/13/16/3244",
+        "locator": "Multi-stage division discussion and Tables 3–4",
+        "finding": "Original work already compares staged and non-staged models using geometric knee-point division."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0306261925003769",
+        "locator": "Abstract and indexed method overview",
+        "finding": "Online knee identification using regression and Bayesian inference is already studied."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0378775325018646",
+        "locator": "Abstract",
+        "finding": "Later work already integrates online knee-onset detection and knee prediction with transferable physics-informed diagnosis."
+      }
+    ]
+  },
+  "10.3390/app15179452": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract and indexed performance claims; later benchmark abstract and cross-domain comparison; exact anomaly label construction and complete split not verified.",
+    "already_done": "The original paper combines a variational quantum neural network with Isolation Forest and reports ROC-AUC of 0.9820 versus a classical Isolation Forest comparison. Later open battery anomaly detection benchmarks cover a broad collection of classical statistical and machine-learning detectors. Matched classical/quantum anomaly comparisons are also studied in other domains.",
+    "rationale": "A comparison against one unaugmented detector does not by itself establish the quantum component as the cause of improvement. The precise provenance of the anomaly labels must be checked before translating score improvements to real battery faults.",
+    "category": "Quantum anomaly attribution and external validity",
+    "question": "Does the variational quantum representation offer a measurable anomaly-detection advantage over matched classical representations on independently labelled battery anomaly events?",
+    "experiment": "First reproduce the original label-generation and evaluation protocol after inspecting the full paper/code. Compare raw Isolation Forest, PCA or random-feature Isolation Forest, a similarly sized trained classical encoder plus Isolation Forest, and the quantum encoder plus the same detector; fix input dimension, threshold calibration, seeds and tuning budgets. Test independently documented anomaly-event cohorts if available; evaluate injected or simulated anomalies separately and never treat them as physical failures.",
+    "prerequisites": "Traceable event labels, independent cell/system IDs, chronological sensor windows and documented anomaly provenance. For real-fault claims, use original event-labelled records, not only SOH outliers or injected spikes. If suitable labels are unavailable, limit conclusions to reproducibility of the original benchmark.",
+    "success_criterion": "Report PR-AUC, low-false-alarm recall, false alerts per unit time and event-level detection delay where labels support it, with group/seed uncertainty. Measure simulator versus hardware execution cost separately. Reject a quantum-specific benefit if gains disappear against matched classical baselines or fail to transfer to independently labelled events.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2076-3417/15/17/9452",
+        "locator": "Abstract and contribution/performance discussion",
+        "finding": "Hybrid VQNN/Isolation Forest and reported comparison are already the original contribution."
+      },
+      {
+        "url": "https://arxiv.org/abs/2511.01745",
+        "locator": "Abstract",
+        "finding": "OSBAD benchmarks 15 battery anomaly detectors; use as a candidate source of stronger conventional comparisons, subject to compatibility."
+      },
+      {
+        "url": "https://www.mdpi.com/2079-9292/15/19/4506",
+        "locator": "Abstract and benchmark design",
+        "finding": "Matched resource budgets, low false-positive-rate evaluation and finite-shot analysis are already practiced in another anomaly domain."
+      }
+    ]
+  },
+  "10.1038/s44172-024-00304-2": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher/PMC article excerpts, results and explicit diagnostic limitation; targeted related article summary.",
+    "already_done": "Lanubile et al. develop five physics-guided health indicators computed from operating signals, examine partial-data availability and evaluate single-source-cell and leave-one-cell-out scenarios on five cells. The paper explicitly notes that power autocorrelation cannot be directly used as an indicator during unconstrained real driving, although it may be useful during a periodic diagnostic. The study is based on laboratory cycling using driving profiles, not an independently monitored fleet.",
+    "rationale": "Do not propose partial charging or missing indicators alone as new. Quantify how often the indicators are actually obtainable during irregular use and whether a conservative estimator can retain accuracy when specific diagnostic opportunities are absent.",
+    "category": "Operational indicator availability",
+    "question": "What is the error–availability trade-off when domain-guided health indicators are acquired only during eligible, irregular driving or charging windows?",
+    "experiment": "Reproduce the original linear regression and indicator formulas. Replay only observed timestamped windows that meet the documented indicator prerequisites; compare complete-indicator oracle, missing-indicator regression with masks, and a conservative no-estimate policy. Use cell-level splits and separately hold out any compatible field profiles. If synthetic duty-cycle masking is necessary, label it a sensitivity analysis rather than actual fleet validation.",
+    "prerequisites": "Native voltage/current/time signals, reference capacity tests, charge/discharge eligibility definitions and cell IDs. Compatible real operational records with independent reference-health labels are needed for fleet claims. Do not equate missing indicators with randomly missing data; availability may correlate with usage.",
+    "success_criterion": "Report frequency of usable estimates, elapsed time between estimates, SOH error conditional on availability, worst-group error and rejection rates. Reject if the masking strategy improves apparent accuracy only by excluding difficult operating periods or leaves too few useful estimates.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s44172-024-00304-2",
+        "locator": "Health indicator discussion and two evaluation scenarios",
+        "finding": "Original paper already investigates partial data and notes the limitation of power autocorrelation in real driving."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11557864/",
+        "locator": "Results, linear regression scenarios",
+        "finding": "Single-cell training and other-cell evaluation are documented."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2590116826000408",
+        "locator": "Article summary",
+        "finding": "Later knowledge-guided few-shot research already uses opportunistic full-charge events and limited reference labels."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
