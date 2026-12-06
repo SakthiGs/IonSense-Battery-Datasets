@@ -1776,6 +1776,146 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "The authors explicitly describe the RPT-label substitution and provide standardized and customizable splits."
       }
     ]
+  },
+  "10.1038/s41467-020-15235-7": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original paper abstract and frequency-selection discussion; targeted later publisher abstracts. Full supplemental audit and systematic novelty search pending.",
+    "already_done": "The 2020 study uses Gaussian process learning on impedance spectra and attributes predictive information to low frequencies, including selected 17.80 and 2.16 Hz points. Later papers already address partial-spectrum SOH inference and frequency selection robust to operating conditions.",
+    "rationale": "Do not claim sparse frequency selection or cross-condition transfer alone is new. A useful comparison is the empirical trade-off between acquisition budget and calibrated prediction errors under temperature shift, with frequency selection fixed before seeing target labels.",
+    "category": "Impedance measurement budget and uncertainty",
+    "question": "At equal actual EIS acquisition time, do source-selected frequency subsets preserve predictive accuracy and uncertainty calibration on unseen temperature conditions?",
+    "experiment": "Reproduce the original Gaussian process model and compare full spectrum, its selected frequencies, and a training-only cost-constrained subset with matched regressors. Hold out entire cells and temperatures when cohort structure permits. Use measured acquisition times where available, otherwise clearly report a modeled cost separately. Compare prediction error and interval coverage at equal cost; do not treat interpolated frequencies as independent measurements.",
+    "prerequisites": "Raw complex spectra, reference capacity or lifetime targets, frequency grids, temperature/SOC metadata and independent cells. If measurement time is unavailable, the retrospective comparison is a cost proxy, not a deployment result. Verify which later datasets have compatible spectra.",
+    "success_criterion": "At a predeclared acquisition budget, compare held-out MAE/RMSE, worst-temperature error and interval coverage/width with cell-group confidence intervals. Reject the hypothesis if sparse measurements materially worsen groupwise error or calibration at the same budget.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1038/s41467-020-15235-7",
+        "locator": "Abstract and discussion of selected frequencies",
+        "finding": "Original Gaussian process study already identifies informative low-frequency points."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0378775324003641",
+        "locator": "2024 article summary",
+        "finding": "Partial spectra and interpretable frequency importance have already been studied."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X26016488",
+        "locator": "2026 article summary",
+        "finding": "Condition-invariant frequency selection and reconstruction across SOC, temperature and cell types are reported; this is not a novelty claim."
+      }
+    ]
+  },
+  "10.1038/s41467-022-29837-w": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text cycling and estimation sections; targeted later article summaries, not exhaustive.",
+    "already_done": "The paper compares ElasticNet, XGBoost and SVR on post-charge relaxation statistics, examines alternative splits and duration, and applies transfer learning across commercial cell datasets. Original sampling intervals are 120 s or 30 s; the base model uses 30 minutes. Subsequent work already studies short relaxation and even 5-second capacity estimation.",
+    "rationale": "Neither shortening relaxation nor using transfer learning is a defensible novelty claim. A more specific question is when an interrupted relaxation is sufficient to issue a calibrated health estimate under a fixed error tolerance.",
+    "category": "Adaptive diagnostic stopping",
+    "question": "Can a sequential, validation-calibrated stopping policy reduce diagnostic waiting time while controlling capacity estimation errors on independent cells and operating conditions?",
+    "experiment": "Construct only observed prefixes at the native sampling cadence, requiring sufficient points for each feature. Compare fixed-duration estimators and an adaptive stopping rule using identical source-only calibration, cell-disjoint splits and held-out conditions. Evaluate a separately documented high-rate dataset only if testing seconds-scale windows; never synthesize 5-second samples from 30/120-second records.",
+    "prerequisites": "Timestamped relaxation voltage, documented charging endpoints, reference discharge capacity, cell IDs and temperatures. Prefixes must be uninterrupted during the evaluated interval; deployability for partial-charge relaxation is not implied by full-charge records.",
+    "success_criterion": "Report waiting time distribution, capacity RMSE in normalized percentage points, fraction of estimates exceeding a predeclared tolerance and groupwise error. Fail the hypothesis if adaptive stopping saves no time at matched tolerance or degrades held-out reliability. No distribution-free guarantee under domain shift.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9046220/",
+        "locator": "Results: Battery cycling data; Capacity estimation; Fig. 3 and Supplementary Fig. 3",
+        "finding": "Sampling cadence, cell-level split, feature and duration comparisons are already reported."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X25021103",
+        "locator": "2025 article summary",
+        "finding": "Short relaxation for joint SOH/RUL and transfer learning is already investigated."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X2600246X",
+        "locator": "2026 article summary",
+        "finding": "Five-second relaxation capacity estimation has been studied on other records."
+      }
+    ]
+  },
+  "10.1038/s41467-024-52653-3": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original article discussion and methods; later databank-based studies checked at abstract/summary level.",
+    "already_done": "The study compares regression models for predicting heat-release distributions from post-event mass measurements with zero/few calorimetry observations on held-out cell types. It identifies cases where mass is not informative, and explicitly limits applicability to similar cell chemistry, SOC and test conditions. The paper cautions against replacing actual safety measurements.",
+    "rationale": "Do not present prediction of heat-release variability or few-shot testing as new, or imply pre-event fault prediction. Investigate how reliably a retrospective uncertainty or applicability rule identifies cases where the original estimation model should not be used.",
+    "category": "Safety model applicability",
+    "question": "Can a retrospective applicability gate identify cell groups for which mass-based heat-release distribution estimates are unreliable, before presenting those estimates as usable?",
+    "experiment": "Use only existing published calorimetry records, with a frozen data version and independently held-out cell groups. Reproduce the reported baseline and compare source-validation-calibrated applicability scores and a no-estimate policy. Audit outcomes using held-out measured total and fractional heat-release distributions. Separate distribution estimation after an event from forecasting before an event. No new hazardous experiments are proposed.",
+    "prerequisites": "Traceable cell-group IDs, paired calorimetry and mass measurements, test-condition metadata and sufficient repeated records. Do not extrapolate to unrepresented SOC/chemistry or missing conditions. Published records are for retrospective analysis only; model output is not safety certification.",
+    "success_criterion": "Report distribution error, coverage of measured heat outcomes, rejection rates and uncertainty by group. The gate fails if unreliable groups are accepted or rejection is uninformative. Never use estimated heat distributions alone for safety approval.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1038/s41467-024-52653-3",
+        "locator": "Discussion and Methods: Data collection and Modeling approach",
+        "finding": "Authors explicitly limit training scope, identify uninformative mass relationships and caution against substituting predictions for measurements."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/12/7/240",
+        "locator": "2026 article summary",
+        "finding": "Later database-based work examines protocol/chemistry effects; simple subgroup comparisons are not necessarily new."
+      },
+      {
+        "url": "https://link.springer.com/article/10.1007/s44444-026-00134-x",
+        "locator": "2026 article summary",
+        "finding": "Recent severity variability analysis notes missing independently measured covariates and distinguishes severity from initiation."
+      }
+    ]
+  },
+  "10.1038/s41598-023-33018-0": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original abstract, reported results and application discussion available via indexed article text; full supplementary material and follow-up novelty review pending.",
+    "already_done": "The hybrid Bayesian physics-informed model uses fleet-derived priors, cell-specific updates from full or partial discharges, and accounts for missing history and uncertainty using NASA data. The paper already proposes uncertainty-guided acquisition of new reference discharges.",
+    "rationale": "Do not claim partial-discharge adaptation or uncertainty-guided reference acquisition as new. Compare concrete reference-test scheduling policies under a matched measurement budget and assess whether fleet priors remain calibrated on unseen usage patterns.",
+    "category": "Reference-test scheduling and calibration",
+    "question": "Under a fixed number of reference discharge observations, does a validation-calibrated uncertainty-triggered update policy improve predictive calibration versus periodic and random reference schedules on unseen cells?",
+    "experiment": "Replay recorded full and partial discharge observations in chronological order. Construct fleet priors excluding each test cell; compare no updates, periodic updates, random reference schedules and a threshold policy tuned on source validation cells. Use reference observations only when they were actually available, and assess the same forecast horizons. If partial histories are constructed from full discharges, explicitly label them as simulated observation masking rather than new real tests.",
+    "prerequisites": "Timestamped voltage/current traces, valid capacity labels, reference discharge dates and independent cells. NASA cohorts with too few independent cells should be treated as pilot only; external cohort needed for stronger conclusions.",
+    "success_criterion": "At equal reference count, compare voltage/available-capacity error, interval coverage and width, end-of-discharge forecast error and reference-test timing. Reject if the proposed schedule is no better than periodic scheduling or leads to materially worse calibration for held-out cells.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1038/s41598-023-33018-0",
+        "locator": "Abstract; Results on model updating; application discussion",
+        "finding": "Fleet-informed partial/full discharge updates and uncertainty-guided acquisition already form part of the original framework."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0378775321010259",
+        "locator": "2021 article summary",
+        "finding": "Related hybrid physics-informed Bayesian prognosis and calibration with sparse observations precedes this paper."
+      }
+    ]
+  },
+  "10.3390/en14041206": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text early-prediction and conclusion sections; targeted later knee-prediction article summaries.",
+    "already_done": "Strange et al. define resistance elbows and onset, use retrospective labels and an RVM using 50 early cycles in leave-one-cell-out evaluation, and include model-imputed resistance for some cells. They report noisier elbow labels than capacity knees and explicitly leave more noise-tolerant prediction and cross-dataset relationships for future work. Later research already studies curvature-based capacity knee onset and cross-chemistry onset prediction.",
+    "rationale": "Avoid treating resistance elbow detection and capacity knee prediction as interchangeable. Focus on the effect of retrospective label uncertainty and measured versus imputed resistance on prospective prediction evaluation.",
+    "category": "Elbow-onset label reliability",
+    "question": "How much does resistance-elbow label uncertainty and use of imputed IR affect prospective onset prediction under an independent measured-resistance evaluation?",
+    "experiment": "Reproduce the original identification algorithm on complete measured-IR traces and derive label sensitivity using plausible smoothing/bootstrap perturbations and alternative curvature definitions. Compare the original RVM and an interval-target or robust regression model with identical early observation cutoffs. Keep cells and batches disjoint, fit any imputer on training cells only, and evaluate primary results on measured-IR labels. Retain no-onset/censored cells rather than assigning arbitrary elbow times.",
+    "prerequisites": "Per-cycle measured resistance with protocol and SOC, full trajectories for retrospective labels, cell/batch provenance and sufficient completed or censored cells. Imputed-resistance records cannot serve as independent measurement ground truth. Capacity-only cohorts do not qualify for resistance elbow evaluation.",
+    "success_criterion": "Report label agreement and uncertainty, onset error in cycles, interval coverage, and false-alarm/lead-time results if prospective alerts are evaluated. Fail if robust labels or models do not improve performance/coverage relative to original RVM on measured-IR held-out cells; report sensitivity to label definition.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.3390/en14041206",
+        "locator": "Sections 3, 4 and 5; Table 5",
+        "finding": "Original retrospective elbow labels, 50-cycle RVM, measured/imputed IR and author-documented noise challenge."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.jpowsour.2024.234619",
+        "locator": "2024 paper conclusion/article summary",
+        "finding": "Curvature-based capacity knee-onset work suggests adapting the method to IR elbows; not proof that the adaptation has never been performed."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S2095495625000889",
+        "locator": "2025 article summary",
+        "finding": "Early aging onset prediction across chemistries is already studied."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
