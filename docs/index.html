@@ -3221,6 +3221,156 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Subsequent formation-curve feature prediction is already investigated."
       }
     ]
+  },
+  "10.1038/s41467-022-32422-w": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original PMC full-text Introduction, Results, Discussion and Methods; targeted subsequent research abstracts. Code and raw data not reproduced.",
+    "already_done": "Jones et al. use a pre-charge impedance spectrum and the known future charge/discharge protocol to forecast discharge capacity on 88 coin cells, without prior usage history. They already compare state-only and action-only inputs, multi-step forecasts, manufacturer and temperature shift. Their discussion proposes forecasting from other initial SOCs. Later iMOE work already addresses uncertain second-life usage.",
+    "rationale": "Unknown historical usage is not the same as unknown future usage. The original conditional forecasting formulation motivates an explicit comparison of uncertainty from future protocol information versus uncertainty in the current state; neither stochastic forecasting nor second-life transfer alone establishes novelty.",
+    "category": "Future-use information uncertainty",
+    "question": "How much forecast accuracy and interval calibration are retained when future cycling protocols are represented by a training-derived distribution rather than supplied as known inputs?",
+    "experiment": "Reproduce the original EIS-and-action conditional model and its state-only comparator. At fixed causal forecast origins, compare known-future-action oracle, source-only expected-action baseline and scenario-averaged predictions using protocol distributions learned only from training cells. Evaluate the same observed target outcomes and forecast horizons, holding out physical cells and protocol-distribution groups. Where observed actions were randomly assigned, distinguish knowledge of the assignment distribution from knowledge of realized actions. Do not optimize or prescribe charging protocols.",
+    "prerequisites": "Original impedance spectra, observed actions, capacity outcomes, cell IDs and forecast origin timestamps. Check the original split and code. Use only observed outcomes for accuracy evaluation; alternative action scenarios are model predictions, not independently measured counterfactuals.",
+    "success_criterion": "Compare capacity error, interval score, empirical coverage and width against state-only and known-action references. Reject the scenario approach if it adds no calibration benefit at comparable width or fails under held-out usage distributions. Do not claim a formal coverage guarantee under shift.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9381522/",
+        "locator": "Results Figs. 3–4; Discussion; Methods: regression tasks",
+        "finding": "Actual future-action sequences are model inputs; state-only comparison, domain shifts and multistep forecasts are already reported."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41467-026-69369-1",
+        "locator": "Abstract and framework overview",
+        "finding": "Later iMOE explicitly addresses uncertain future second-life use, so this is a targeted comparison rather than a claim of first stochastic forecasting."
+      },
+      {
+        "url": "https://doi.org/10.1002/bte2.70136",
+        "locator": "Indexed uncertainty taxonomy",
+        "finding": "Scenario analysis for unknown future operation is recognized in recent review literature."
+      }
+    ]
+  },
+  "10.1038/s41597-020-00602-2": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original published abstract and indexed Technical Validation excerpts, including warning-flag precision results; targeted later battery text-mining research. Direct full-text access blocked; database records not audited.",
+    "already_done": "The database extracts chemical-property relations for five battery-material properties using a battery-adapted ChemDataExtractor. The authors report roughly 80% overall precision and show that removing flagged records improves precision while discarding substantial data. Later transformer-based text mining already extends extraction to end-to-end battery recipes.",
+    "rationale": "Automated extraction and filtering are existing contributions. A narrower useful evaluation concerns whether screening rules remain reliable across property types and previously unseen papers, and whether additional verification is worth its annotation cost.",
+    "category": "Property-specific extraction verification",
+    "question": "At a fixed manual verification budget, can property-specific screening of extracted records improve source-grounded accuracy while preserving useful coverage compared with blanket warning-flag filtering?",
+    "experiment": "Sample records from a frozen database version by property, warning status and publication. Have independent reviewers check the source text for compound identity, property, numeric value, units and relevant context using a predeclared rubric. Split by source document before tuning any screening rule. Compare original flag filtering, random audit and a simple property-specific priority policy; optionally compare a later extraction toolkit on identical accessible source passages. Preserve unresolved disagreements and report source-access failures separately. Do not treat all plausible extracted values as validated measurements.",
+    "prerequisites": "Database version, record-to-document provenance, accessible original passages and licensing, unit normalization and independent reviewer adjudication. If original text is unavailable, mark the record unverifiable, not incorrect.",
+    "success_criterion": "Report record precision, retained fraction, error categories, inter-reviewer agreement and annotation effort with document-clustered uncertainty. Reject a screening benefit if gains disappear on unseen papers or disproportionately remove valid rare properties.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7411033/",
+        "locator": "Indexed Technical Validation and warning-flag discussion",
+        "finding": "Original paper reports default precision and the precision/retention trade-off from flag filtering."
+      },
+      {
+        "url": "https://www.nature.com/articles/s43246-025-00825-z",
+        "locator": "Article overview: Text-to-Battery Recipe",
+        "finding": "Later transformer extraction addresses battery recipes and ambiguous entity expressions."
+      },
+      {
+        "url": "https://www.materialsforbatteries.org/about/",
+        "locator": "About: BatteryDataExtractor",
+        "finding": "A subsequent domain-specific extraction toolkit is available as a potential comparator."
+      }
+    ]
+  },
+  "10.1088/2516-1083/ac692c": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published institutional abstract, LiionDB project description and versioned PyBaMM parameter documentation. Original full review methods not independently inspected; no parameter sets assembled or simulations run.",
+    "already_done": "Wang et al. review measurement and inference of parameters for isothermal Doyle–Fuller–Newman models, discussing practical limitations, and provide a literature-derived parameter database. PyBaMM already distributes named parameter sets with distinct source provenance and model assumptions.",
+    "rationale": "Building a parameter database is not new. Entries from different cells, measurement conditions and model assumptions need not be mutually compatible. Test whether a transparent provenance eligibility rule improves predictive reproducibility compared with ad hoc parameter substitution.",
+    "category": "DFN parameter provenance and compatibility",
+    "question": "Does provenance-constrained parameter selection improve the reproducibility of voltage predictions across independent operating conditions compared with unconstrained literature-based substitutions?",
+    "experiment": "Select a documented reference cell with a complete published parameter set and independent measured discharge curves. Reproduce the reference DFN configuration in a pinned PyBaMM version. Compare the reference set, a limited number of explicitly documented literature substitutions and provenance-filtered substitutions where source chemistry, units, measurement conditions and model conventions are compatible. Restrict changes to interpretable parameter groups and conduct numerical sensitivity analysis. Fit only on allowed calibration conditions; evaluate independent measured profiles. Record solver failures and never assume a fitted parameter is uniquely identified.",
+    "prerequisites": "Full original review and database snapshot, parameter definitions, units and functional dependence, cell-specific reference set and independent validation curves. Do not assemble arbitrary cross-chemistry sets or interpret simulation output as a measured property.",
+    "success_criterion": "Report voltage MAE, solver failure rate, parameter provenance completeness and sensitivity across held-out profiles. Reject a provenance-filter advantage if predictive performance is not reproducibly improved relative to transparent baseline choices. No claim that a better voltage fit identifies the true parameters.",
+    "sources": [
+      {
+        "url": "https://experts.mcmaster.ca/scholarly-works/2155295",
+        "locator": "Published abstract",
+        "finding": "Documents parameter measurement/inference methods and practical application limitations within isothermal DFN models."
+      },
+      {
+        "url": "https://github.com/ndrewwang/liiondb",
+        "locator": "Project README description",
+        "finding": "Literature-curated DFN parameter database accompanying the review."
+      },
+      {
+        "url": "https://docs.pybamm.org/en/stable/source/api/parameters/parameter_sets.html",
+        "locator": "Parameter Sets documentation",
+        "finding": "Named parameter sets have differing provenance, cell designs and assumptions; this supports explicit compatibility checks."
+      }
+    ]
+  },
+  "10.1038/s41467-025-56832-8": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract and indexed model/alert descriptions, associated Zenodo record and related EVBattery study abstract. Direct PMC full-text access blocked; exact split, timestamps and alert logic not audited.",
+    "already_done": "The study integrates physical model constraints and deep learning for online fault diagnosis and evaluates data from 515 vehicles. Indexed text describes a first-level alert followed by fault-type probabilities and reports point/type discrimination. The released dataset identifies three anonymized battery manufacturers.",
+    "rationale": "Physics-constrained detection and multi-manufacturer field evaluation already exist. The documented multi-manufacturer structure motivates a conservative study of how alert calibration transfers to another manufacturer at equal observation budgets. The accessible evidence does not establish that the original paper omitted this comparison.",
+    "category": "Cross-manufacturer alert calibration",
+    "question": "How stable is a validation-calibrated alert threshold when applied to a held-out manufacturer, relative to simple normalized-residual baselines at the same available observation budget?",
+    "experiment": "Obtain full paper, source schema and original split before reproducing the detector. Partition complete vehicles by manufacturer; freeze source-trained models and source-only thresholds. Compare original alert logic, a simple residual baseline and a source-validation-normalized alert score. Evaluate held-out vehicles using independently documented labels and equal causal observation windows. Report event timing only if verified event onset and healthy exposure are available; otherwise evaluate retrospective vehicle-level classification. Analyze existing records only; no new fault generation or operational safety interventions.",
+    "prerequisites": "Vehicle and manufacturer IDs, measured sensor sequences, exact fault label granularity, sampling cadence and source-trained model inputs. Sufficient independent healthy and labelled vehicles are required; do not infer fleet-wide prevalence from selected records or treat repeated samples as independent.",
+    "success_criterion": "Report held-out vehicle PR-AUC and false-positive proportion, and event-level recall/false-alert rate only where labels and exposure support them. Reject calibration portability if false-alert performance deteriorates materially or benefits vanish against simple baselines. Offline benchmarking does not establish safety certification.",
+    "sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39952987/",
+        "locator": "Published abstract",
+        "finding": "Physical constraints, online fault diagnosis and 515-vehicle evaluation are established contributions."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41467-025-56832-8",
+        "locator": "Indexed results and first-level alarm discussion",
+        "finding": "Describes hierarchical alert logic and fault identification results."
+      },
+      {
+        "url": "https://zenodo.org/records/10656500",
+        "locator": "Dataset description",
+        "finding": "Documents three anonymized manufacturers and field-data provenance."
+      },
+      {
+        "url": "https://arxiv.org/abs/2201.12358",
+        "locator": "EVBattery abstract",
+        "finding": "Related multi-manufacturer vehicle health/anomaly benchmarks already exist."
+      }
+    ]
+  },
+  "10.1038/s41560-024-01476-z": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract and indexed figure/context text, author explanation of utilization coefficient and later related full-cell inventory article summary. Direct original full-text access blocked; experimental files and calculation implementation not audited.",
+    "already_done": "The original work converts measured electrode capacity into active lithium inventory analysis using theoretical specific capacity and introduces a cathode utilization coefficient. The approach is applied to high-energy rechargeable lithium-metal cells. A 2026 study independently investigates quantitative lithium reservoirs in anode-free cells using complementary structural, chemical and electrochemical measurements.",
+    "rationale": "Lithium inventory tracking and combining complementary measurements are already studied. A useful extension is propagating uncertainty in reference stoichiometry, capacity and utilization estimates to assess which inferred trends are robust. The proposed audit does not claim that the original authors neglected uncertainty.",
+    "category": "Lithium inventory inference uncertainty",
+    "question": "How sensitive are inferred active-lithium inventory trajectories to uncertainty in the theoretical-capacity reference, measured capacity and utilization calibration?",
+    "experiment": "Obtain original equations, calibration data and archived diagnostic curves. Reproduce the published inventory calculation and use physically justified measurement-uncertainty bounds or explicitly labelled sensitivity ranges. Compare fixed-reference and uncertainty-propagated estimates across independent measured cells and diagnostic visits. If independent lithium-inventory measurements from a compatible study exist, compare them only after matching cell architecture, reservoir definitions and units. Do not use capacity-derived labels as independent validation of a capacity-derived estimator.",
+    "prerequisites": "Original capacity and diagnostic data, theoretical reference definitions, mass normalization, documented uncertainty and calibration methodology. Independent measurements are required for absolute inventory validation. Distinguish active lithium, lithium in different reservoirs and ordinary capacity retention.",
+    "success_criterion": "Report uncertainty bands, sensitivity to each input, robustness of trend direction and agreement with independent measurements if available. Reject strong inventory-change interpretations if uncertainty encompasses competing explanations. Without independent measurements report a sensitivity audit only, not validated lithium-loss attribution.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41560-024-01476-z",
+        "locator": "Abstract and indexed description of theoretical-capacity conversion",
+        "finding": "Original method converts capacity into an active lithium inventory analysis."
+      },
+      {
+        "url": "https://communities.springernature.com/amp/posts/lithium-inventory-tracking-as-a-nondestructive-battery-evaluation-and-monitoring-method",
+        "locator": "Author explanation of cathode utilization coefficient",
+        "finding": "Explains relationship between measured capacity and theoretical capacity increment."
+      },
+      {
+        "url": "https://doi.org/10.1002/aenm.71028",
+        "locator": "2026 article abstract and framework summary",
+        "finding": "Related quantitative reservoir tracking combines complementary measurement methods in anode-free lithium-metal cells; compatibility must be established."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

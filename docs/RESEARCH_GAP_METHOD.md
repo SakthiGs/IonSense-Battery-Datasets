@@ -53,3 +53,7 @@ Five source-supported directions: accelerated calendar-aging forecast reliabilit
 ### Batch 11 — 6 December 2026
 
 Five source-supported E1 directions: PulseBat diagnostic observation budgets, second-life enrollment calibration, Discovery Learning design-ranking reliability, incremental formation-diagnostic information, and formation protocol replicate uncertainty. All use documented premises from published abstracts and indexed source text; direct full-text retrieval was blocked, and no claim is made that the proposed experiment is absent from the full papers. Original files, cohort overlap and experimental feasibility have not been audited. Fifty-four distinct paper records now have source-reviewed directions. No E2 promotion for this batch, systematic novelty claim, or experimental validation.
+
+### Batch 12 — 6 December 2026
+
+Five source-supported directions: unknown future-use information in impedance forecasting, property-specific extraction verification, DFN parameter provenance compatibility, cross-manufacturer alert calibration, and lithium inventory inference uncertainty. One E2 based on directly accessible original PMC methods and results; four E1 based on documented premises in accessible abstracts and indexed excerpts. Full original text unavailable for four entries; proposed omissions are not certified. Subsequent research is acknowledged. Fifty-nine unique paper records now have source-reviewed directions. No raw-data audit, experiments or systematic novelty verification.
