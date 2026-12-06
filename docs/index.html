@@ -398,6 +398,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .use-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .gap-panel{border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);padding:10px 12px;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
 .gap-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:8px 0}.gap-nav{color:var(--accent-ink);font-weight:650}.views button[data-view=gaps] span{display:inline}.views{flex-wrap:wrap}.gap-explorer{display:grid;gap:14px}.gap-hero{padding:18px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel)}.gap-hero h3{margin:0 0 6px;font-size:21px}.gap-hero p{margin:8px 0;line-height:1.55}.gap-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.gap-stats>div{background:var(--sunken);border-radius:var(--r-s);padding:10px;display:grid;gap:4px}.gap-stats strong{font-size:23px}.gap-stats span{font-size:12px;color:var(--muted)}.gap-explorer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gap-explorer-controls input,.gap-explorer-controls select{height:36px;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--panel);color:var(--ink);padding:0 10px;min-width:0;max-width:100%;font:inherit;font-size:13px}.gap-explorer-controls input{flex:1 1 270px}.gap-scope,.gap-explorer-status{margin:0;font-size:13px;color:var(--muted)}.gap-explorer-list{display:grid;gap:12px}.gap-paper{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:var(--r-m);overflow-wrap:anywhere;min-width:0}.gap-paper-head{padding-bottom:10px}.gap-paper-head h3{margin:0;font-size:16px}.gap-opportunity{border-top:1px solid var(--line);padding:12px 0;font-size:13.5px;line-height:1.55}.gap-opportunity-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gap-question{font-weight:600}.gap-opportunity p{margin:7px 0}.gap-contexts{margin:8px 0;color:var(--ink-2);font-size:12.5px}.gap-contexts summary{cursor:pointer;color:var(--accent-ink)}.gap-context{padding:7px 0;border-bottom:1px solid var(--line)}.gap-dataset-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}.gap-dataset-links .btn{height:auto;min-height:29px;white-space:normal;text-align:left;font-size:12px;padding:4px 8px;max-width:100%}.gap-pagination{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px}.gap-panel summary{cursor:pointer;font-weight:650;color:var(--accent-ink);line-height:1.55}.gap-label{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;white-space:nowrap}.gap-panel p{margin:6px 0;line-height:1.5}.gap-disclaimer{color:var(--muted);font-size:12px}.gap-basis{color:var(--ink-2)}.gap-list{padding-left:21px;margin:9px 0}.gap-list li{padding:6px 0}.gap-list li+li{border-top:1px solid var(--line)}
+.gap-heatmap{padding:15px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel);display:grid;gap:10px;min-width:0}.gap-heat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.gap-heat-head h3{margin:0;font-size:17px}.gap-heat-head select{max-width:100%;font:inherit;font-size:13px;padding:7px;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-s)}.gap-heatmap p{margin:5px 0}.gap-heat-table{min-width:920px}.gap-heat-table .hc.z{cursor:pointer}.gap-heat-detail{background:var(--sunken);border-radius:var(--r-s);padding:10px 12px;font-size:13px;overflow-wrap:anywhere}.gap-heat-detail h4{margin:0 0 6px}.gap-heat-detail ul{margin:5px 0;padding-left:20px;max-height:230px;overflow:auto}.gap-heat-detail li{margin:4px 0}
 .gap-rank{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);font-size:13px;color:var(--ink-2)}.gap-rank summary{cursor:pointer;font-weight:600;color:var(--ink)}.gap-rank-number{color:var(--accent-ink);font-variant-numeric:tabular-nums}.gap-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.gap-rank-grid>div{display:grid;gap:4px}.gap-rank-grid progress{width:100%;height:8px;accent-color:var(--accent)}.gap-rank ul{padding-left:20px;margin:6px 0}
 .use-links a{color:var(--accent-ink);text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 
@@ -894,7 +895,7 @@ const COLLAPSE_OVER = 10, COLLAPSED_ROWS = 8;
 /* ---------- State ---------- */
 const state = {
   q: '', sort: 'documented', view: 'cards', open: null, lastAdded: null, compare: [],
-  gapQuery: '', gapCategory: '', gapLevel: 'reviewed', gapPage: 1, gapSort: 'preparation',
+  gapQuery: '', gapCategory: '', gapLevel: 'reviewed', gapPage: 1, gapSort: 'preparation', gapHeatMode: 'datasets',
   sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])),
   mode: { task: 'any', signal: 'any' },
   expanded: {}
@@ -1347,6 +1348,67 @@ function opportunityRankingPanel(rank){
     h('p',{class:'gap-disclaimer'},'Unknowns and cautions earn no readiness points. This is a documentation-priority heuristic, not a novelty, feasibility, safety or publication-success score. Multiple contexts are not evidence of independence.'));
 }
 /* OPPORTUNITY_RANKING_END */
+/* RESEARCH_COVERAGE_HEATMAP_START */
+/* Count unique resources or publication keys per cell. Overlap between cells is intentional. */
+function researchCoverageMatrix(records, paperRows, chems, tasks, mode){
+  const grid=new Map();
+  const byId=new Map(records.map(d=>[d.id,d]));
+  const key=(c,t)=>JSON.stringify([c,t]);
+  const add=(c,t,id,datasetId)=>{
+    if(!chems.includes(c)||!tasks.includes(t))return;
+    const k=key(c,t);
+    if(!grid.has(k))grid.set(k,{ids:new Set(),datasets:new Set()});
+    const cell=grid.get(k);cell.ids.add(id);cell.datasets.add(datasetId);
+  };
+  if(mode==='datasets'){
+    for(const d of records)for(const c of new Set(chemOf(d)))for(const t of new Set(d.tasks||[]))add(c,t,d.id,d.id);
+  }else{
+    for(const p of paperRows){
+      if(mode==='reviewed'&&(!p.review||p.evidence_level==='E0'))continue;
+      if(mode==='qml'&&!/quantum|\bqml\b/i.test([p.paper_title,...(p.basis.methods||[])].join(' ')))continue;
+      const d=byId.get(p.dataset_id);if(!d)continue;
+      for(const c of new Set(chemOf(d)))for(const t of new Set(p.basis.tasks||[]))add(c,t,p.paper_key,d.id);
+    }
+  }
+  return grid;
+}
+function researchCoverageHeatmap(records, paperRows){
+  const modes=[['datasets','Dataset resources'],['papers','Mapped publications'],['reviewed','Papers with research proposals'],['qml','Quantum / QML publications']];
+  const chems=[...new Set(data.flatMap(d=>chemOf(d)))].sort((a,b)=>a.localeCompare(b));
+  const tasks=[...new Set(data.flatMap(d=>d.tasks||[]))].sort((a,b)=>a.localeCompare(b));
+  const root=h('section',{class:'gap-heatmap','aria-label':'Research coverage heatmap'});
+  const display=h('div',{}),detail=h('div',{class:'gap-heat-detail','aria-live':'polite'});
+  const modeSelect=h('select',{'aria-label':'Heatmap counting mode',onchange:e=>{state.gapHeatMode=e.target.value;draw();writeUrl();}},modes.map(([v,label])=>h('option',{value:v,selected:v===state.gapHeatMode},label)));
+  const descriptions={datasets:'Unique selected dataset resources with both catalogue labels. Includes portals and derived resources.',papers:'Unique mapped publication keys, using the paper’s recorded tasks and linked dataset chemistry labels.',reviewed:'Unique mapped publication keys with an E1/E2 proposal; evidence quality varies and novelty is not established.',qml:'Unique mapped publication keys with quantum or QML in recorded title or methods; not evidence of quantum advantage.'};
+  function draw(){
+    const mode=state.gapHeatMode;
+    const grid=researchCoverageMatrix(records,paperRows,chems,tasks,mode);
+    const count=(c,t)=>grid.get(JSON.stringify([c,t]))?.ids.size||0;
+    const max=Math.max(1,...[...grid.values()].map(x=>x.ids.size));
+    const label=modes.find(x=>x[0]===mode)[1];
+    const total=chems.length*tasks.length;
+    const nonzero=[...grid.values()].filter(x=>x.ids.size).length;
+    detail.replaceChildren(h('p',{},'Select any cell, including zero, to inspect its catalogue evidence.'));
+    const thead=h('thead',{},h('tr',{},h('th',{scope:'col'},'Cell chemistry'),tasks.map(t=>h('th',{scope:'col'},t))));
+    const tbody=h('tbody',{},chems.map(c=>h('tr',{},h('th',{scope:'row'},c),tasks.map(t=>{
+      const n=count(c,t),tier=n?Math.min(5,Math.ceil(n/max*5)):0;
+      const cell=grid.get(JSON.stringify([c,t]));
+      return h('td',{},h('button',{type:'button',class:'hc '+(n?'l'+tier:'z'),'aria-label':c+', '+t+': '+n+' '+label,title:c+' / '+t+': '+n,onclick:()=>{
+        const ids=cell?.datasets||new Set();
+        const matches=records.filter(d=>ids.has(d.id));
+        const matchedPapers=mode==='datasets'?[]:[...new Map(paperRows.filter(p=>cell?.ids.has(p.paper_key)&&ids.has(p.dataset_id)&&(p.basis.tasks||[]).includes(t)&&chemOf(records.find(d=>d.id===p.dataset_id)||{}).includes(c)).map(p=>[p.paper_key,p])).values()];
+        detail.replaceChildren(h('h4',{},c+' × '+t+' — '+n+' '+label.toLowerCase()),h('p',{},n?'Catalogue matches; verify actual data and paper scope before drawing scientific conclusions.':'No matching records in the current selection. This is not evidence that the research area is novel or that no datasets exist elsewhere.'),
+          matchedPapers.length?h('details',{},h('summary',{},'Matching publication keys ('+matchedPapers.length+')'),h('ul',{},matchedPapers.map(p=>h('li',{},http(p.basis.source_url)?extLink(http(p.basis.source_url),p.paper_title,'link-btn'):p.paper_title)))):null,
+          matches.length?h('ul',{},matches.map(d=>h('li',{},h('button',{type:'button',class:'link-btn',onclick:()=>openDetail(d)},d.name)))):null);
+      }},String(n)));
+    }))));
+    display.replaceChildren(h('p',{class:'gap-scope'},descriptions[mode]+' Multi-chemistry and multi-task records may appear in several cells. Counts are not additive.'),h('p',{class:'gap-scope'},nonzero+' populated combinations · '+(total-nonzero)+' zero-count combinations · '+records.length+' selected resources'),h('div',{class:'table-wrap'},h('table',{class:'cov gap-heat-table'},h('caption',{class:'sr-only'},label+' by chemistry and research task'),thead,tbody)),h('div',{class:'scale','aria-hidden':'true'},'0 = no matches', [1,2,3,4,5].map(i=>h('i',{style:'background:var(--h'+i+')'})),'More (max '+max+')'));
+  }
+  root.append(h('div',{class:'gap-heat-head'},h('h3',{},'Research Coverage Heatmap'),modeSelect),h('p',{class:'gap-disclaimer'},'Explore underrepresented chemistry–task combinations. Zero means no catalogue matches under current filters, not a proven scientific gap. Uses recorded chemistry labels, which may be provisional; “Not specified” and mixed labels remain visible.'),display,detail);
+  draw();return root;
+}
+/* RESEARCH_COVERAGE_HEATMAP_END */
+
 
 function researchGapsView(){
   const rows=gapRows(results,USES,researchGapCandidates);
@@ -1392,6 +1454,7 @@ function researchGapsView(){
   }
   const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size]];
   wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
+    researchCoverageHeatmap(results,rows),
     h('div',{class:'gap-explorer-controls'},search,cat,level,rankSort,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='reviewed';state.gapSort='preparation';rankSort.value='preparation';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
     h('p',{class:'gap-scope'},'Dataset search and filters above also constrain this view. The opportunity search matches paper titles, authors, methods, questions and experiments. Counts are for the selected datasets.'),
     h('details',{class:'gap-rank'},h('summary',{},'How the preparation ranking works'),h('p',{},'Review documentation: up to 30 points reserved (10 catalogue-only, 20 scoped review, 0 unreviewed; the final 10 are reserved for future independently audited review evidence). Plan documentation: 5 points per populated question, experiment, prerequisite, success criterion, rationale and prior-work field (30 max). Dataset readiness: up to 40 points from eight passport dimensions; source reviewed = 5, desk reviewed = 2.5, catalogue recorded = 1.25, other or missing = 0. Highest-scoring selected dataset context is used, not a sum across datasets. Scores do not measure scientific novelty or probability of success.')),status,list);
@@ -5448,7 +5511,7 @@ function writeUrl() {
     for (const [k, m] of Object.entries(state.mode)) if (m === 'all' && state.sel[k].size) p.set(k + 'Match', 'all');
     if (state.sort !== 'documented') p.set('sort', state.sort);
     if (state.view !== 'cards') p.set('view', state.view);
-    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); p.set('gapevidence',state.gapLevel); if(state.gapSort!=='preparation')p.set('gapsort',state.gapSort); }
+    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); p.set('gapevidence',state.gapLevel); if(state.gapSort!=='preparation')p.set('gapsort',state.gapSort); if(state.gapHeatMode!=='datasets')p.set('gapheat',state.gapHeatMode); }
     if (state.open) p.set('dataset', state.open);
     if (state.compare.length) p.set('compare', state.compare.join(','));
     if (cmpDlg.open) p.set('panel', 'compare');
@@ -5468,7 +5531,7 @@ function readUrl() {
   for (const k of Object.keys(state.mode)) if (p.get(k + 'Match') === 'all') state.mode[k] = 'all';
   if (['name', 'category', 'documented', 'newest'].includes(p.get('sort'))) state.sort = p.get('sort');
   if (['cards', 'table', 'coverage', 'gaps'].includes(p.get('view'))) state.view = p.get('view');
-  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.has('gapevidence')?p.get('gapevidence'):'reviewed'; state.gapSort=p.get('gapsort')==='recent'?'recent':'preparation'; state.gapPage=1;
+  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.has('gapevidence')?p.get('gapevidence'):'reviewed'; state.gapSort=p.get('gapsort')==='recent'?'recent':'preparation'; state.gapHeatMode=['datasets','papers','reviewed','qml'].includes(p.get('gapheat'))?p.get('gapheat'):'datasets'; state.gapPage=1;
   $('#sort').value = state.sort;
   const ids = (p.get('compare') || '').split(',').map(s => s.trim()).filter(Boolean);
   state.compare = [...new Set(ids)].filter(id => data.some(d => d.id === id)).slice(0, COMPARE_MAX);
