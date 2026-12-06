@@ -3916,6 +3916,101 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Existing catalogue reports this study scope; independently verify the cited material before undertaking the proposed experiment."
       }
     ]
+  },
+  "10.1016/j.est.2024.110783": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
+    "already_done": "The study uses SHAP, partial dependence and individual conditional expectation to interpret parallel-module performance on factorial experiments.",
+    "rationale": "Explanations of nonlinear response are already the contribution. A distinct audit is whether explanations remain stable under group-respecting resampling rather than assuming a single importance ranking is universal.",
+    "category": "Explanation stability",
+    "question": "How reproducible are module-level feature importance estimates across independent experimental groups?",
+    "experiment": "Reproduce the published predictor after checking methods. On existing records only, compare SHAP and grouped permutation importance across resampled independent module/cell groups; report rank stability and correlated-feature sensitivity. Compare a linear model using the same inputs. Do not prescribe new physical configurations.",
+    "prerequisites": "Factor definitions, module membership, measured outcomes and sufficient independent groups. Respect factorial dependencies; correlated feature attribution is not causal evidence.",
+    "success_criterion": "Report rank correlations, uncertainty intervals and held-out prediction errors; reject stable attribution if ranks change materially across valid resamples.",
+    "sources": [
+      {
+        "url": "https://wrap.warwick.ac.uk/id/eprint/183420/",
+        "locator": "Institutional abstract and publisher indexed summary",
+        "finding": "The study uses SHAP, partial dependence and individual conditional expectation to interpret parallel-module performance on factorial experiments."
+      }
+    ]
+  },
+  "10.1016/j.est.2023.109884": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
+    "already_done": "The original benchmark publishes common preprocessing and compares several standard deep-learning architectures for SOH on 55 cells, according to the indexed abstract and catalogue.",
+    "rationale": "A further model leaderboard is not sufficient. Test whether architecture rankings depend on the amount of observed curve information under a consistent acquisition budget.",
+    "category": "Observation-budget benchmark",
+    "question": "Do the published model rankings remain stable when available charging or discharge observations are restricted to matched measured windows?",
+    "experiment": "Reproduce the benchmark splits and baseline preprocessing. Compare full observed curves and predefined partial windows at native sampling resolution using the same architectures and tuning budgets. Refit preprocessing within each training fold; evaluate held-out cells and report separate protocol groups. Include simple curve-feature regression.",
+    "prerequisites": "Raw time series, cell IDs, original preprocessing and splits, compatible reference-capacity labels. Verify window availability and avoid using reference capacity as an input.",
+    "success_criterion": "Report MAE/MAPE, rank stability, eligible observation coverage and actual observation duration. Reject ranking robustness if results change substantially under matched windows.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352152X23032826",
+        "locator": "Publisher indexed abstract; catalogue provides cell count and benchmark scope",
+        "finding": "The original benchmark publishes common preprocessing and compares several standard deep-learning architectures for SOH on 55 cells, according to the indexed abstract and catalogue."
+      }
+    ]
+  },
+  "10.1016/j.aei.2025.103211": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
+    "already_done": "The paper combines refined composite multiscale Hilbert cumulative residual entropy features with BatteryPINN for SOH estimation. Catalogue reports within-batch evaluations.",
+    "rationale": "Both entropy engineering and physics-informed learning are existing contributions. A factorial comparison can isolate their incremental benefits under identical conditions, subject to checking whether the authors already report this comparison.",
+    "category": "Entropy and physics attribution",
+    "question": "Which component of the combined estimator contributes to held-out-cell SOH accuracy under a fixed observation budget?",
+    "experiment": "After auditing the full methods and existing ablations, compare a two-by-two factorial design: original entropy versus simple statistical features, with and without the published physics term. Keep encoder capacity, preprocessing, training budget and cell splits matched; evaluate within-batch and whole-batch transfer only where compatible. Repeat seeds.",
+    "prerequisites": "Exact entropy definitions and physics loss, native signals, cell/batch IDs and capacity labels. Fit all preprocessing on training cells. If equivalent ablations already exist, treat as replication.",
+    "success_criterion": "Report per-cell MAE, interaction effects, cross-batch error and computation cost. Reject incremental benefit if simpler features and losses achieve equivalent accuracy.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S1474034625001041",
+        "locator": "Publisher indexed abstract; full article access failed",
+        "finding": "The paper combines refined composite multiscale Hilbert cumulative residual entropy features with BatteryPINN for SOH estimation. Catalogue reports within-batch evaluations."
+      }
+    ]
+  },
+  "10.1016/j.joule.2022.10.016": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
+    "already_done": "The study uses cycle-level electrochemical features to distinguish predominant degradation mechanisms in 44 batteries spanning two cathode compositions, two loadings and five charging rates.",
+    "rationale": "Mechanism classification across designs is already studied. A narrower evaluation is whether uncertainty reflects ambiguity in the independently established mechanism labels.",
+    "category": "Degradation label ambiguity",
+    "question": "How sensitive are mechanism-classifier conclusions to ambiguous or mixed reference labels when evaluating held-out cells?",
+    "experiment": "Audit the published label construction and available independent diagnostic evidence. Reproduce the classifier, compare hard-label scoring with explicitly documented ambiguous-label scoring where supported, and compare calibration on held-out design groups. Do not invent soft labels from the classifier itself or infer mechanisms without independent evidence.",
+    "prerequisites": "Original labels, diagnostic provenance, cell/design IDs and enough independent examples. If no ambiguity annotations exist, restrict work to sensitivity analysis with clearly simulated label perturbations.",
+    "success_criterion": "Report balanced accuracy, calibration, ambiguity coverage and group-level uncertainty. Reject claims of reliable mechanism identification where reference labels cannot distinguish alternatives.",
+    "sources": [
+      {
+        "url": "https://inl.elsevierpure.com/en/publications/battery-aging-mode-identification-across-nmc-compositions-and-des/",
+        "locator": "INL publication abstract",
+        "finding": "The study uses cycle-level electrochemical features to distinguish predominant degradation mechanisms in 44 batteries spanning two cathode compositions, two loadings and five charging rates."
+      }
+    ]
+  },
+  "estimation of the state of charge and health of lithium-ion batteries based on deep learning": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
+    "already_done": "The master's thesis investigates deep-learning SOC and SOH estimation; the catalogue describes voltage/current/temperature windows and held-out ageing conditions for SOH.",
+    "rationale": "Generic neural comparisons are already represented. A conditional replication can test whether different sampling cadences change architecture rankings, without claiming an omission before reading the thesis.",
+    "category": "Sampling-cadence sensitivity",
+    "question": "At equal elapsed observation time, how sensitive are SOC and SOH model rankings to reduced sampling cadence?",
+    "experiment": "After verifying the thesis methods, compare original architectures using native observations and deterministic subsampling, preserving elapsed window duration. Evaluate SOC and SOH separately, keep groups disjoint and normalization training-only. Compare a simple statistical baseline; do not generate fictitious higher-rate data.",
+    "prerequisites": "Full thesis, native timestamps, independent SOC/SOH references and split identifiers. Verify whether raw data are released. Simulated subsampling is not field validation.",
+    "success_criterion": "Report task-specific MAE, rank changes, retained observation count and computational cost. Reject cadence robustness if errors exceed a predefined tolerance on held-out groups.",
+    "sources": [
+      {
+        "url": "https://unire.unige.it/handle/123456789/16238?locale-attribute=it&show=full",
+        "locator": "Indexed university thesis abstract; full record access limited",
+        "finding": "The master's thesis investigates deep-learning SOC and SOH estimation; the catalogue describes voltage/current/temperature windows and held-out ageing conditions for SOH."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
