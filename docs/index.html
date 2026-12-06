@@ -3726,6 +3726,101 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Nested validation of EIS feature optimization already investigated."
       }
     ]
+  },
+  "10.1016/j.apenergy.2023.121660": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
+    "already_done": "The original LSTM transfer study already pretrains on 20 NCA cells at two temperatures and adapts using two NCM cells at 25 °C before testing at 45 °C.",
+    "rationale": "Cross-chemistry and temperature transfer are already demonstrated. The sensitivity of the result to which two calibration cells are chosen is a distinct evaluation question, not an established literature gap.",
+    "category": "Calibration-cell selection sensitivity",
+    "question": "How much does two-cell adaptation performance vary with calibration-cell choice at fixed target temperature and observation budget?",
+    "experiment": "Reproduce original split; if enough eligible NCM cells exist, enumerate or repeatedly sample disjoint two-cell calibration sets from the eligible source-temperature pool. Compare random selection, training-only diversity selection, target-only and source-only models using identical observation prefixes. Freeze the independent 45 °C test cohort.",
+    "prerequisites": "Cell identities, cycling curves, exact original retraining policy and enough eligible calibration cells. If only two are available, report that selection sensitivity cannot be tested with this dataset.",
+    "success_criterion": "Report distribution of per-cell forecast RMSE, cycle-life error and worst calibration-set performance. Reject a selection benefit if it fails against random selection under equal budgets.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0306261923010243",
+        "locator": "Publisher abstract",
+        "finding": "Documents source pretraining and two-cell target adaptation."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2024.234106": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
+    "already_done": "The databank paper describes hundreds of existing calorimetry tests covering multiple commercial cell designs and conditions.",
+    "rationale": "A reproducible coverage audit is useful before pooling the databank for safety inference; the proposed work does not seek to optimize hazardous outcomes.",
+    "category": "Benchmark provenance and coverage",
+    "question": "How sensitive are published aggregate safety summaries to missing metadata and repeated observations from the same experimental group?",
+    "experiment": "Use only existing published records. Freeze the dataset version, inventory completeness of identifiers and measurement definitions, compare complete-case and missingness-stratified descriptive summaries, and quantify uncertainty using group-level resampling where identifiers permit. Do not rank hazardous conditions or propose new abuse tests.",
+    "prerequisites": "Versioned records, measurement definitions and traceable test groups. Missing metadata must not be interpreted as a negative observation.",
+    "success_criterion": "Report metadata completeness, effective independent group counts and sensitivity of aggregate uncertainty intervals. If identifiers are absent, disclose that independence cannot be established.",
+    "sources": [
+      {
+        "url": "https://publications.diamond.ac.uk/pubman/viewpublication?publicationId=17074",
+        "locator": "Institutional publication abstract",
+        "finding": "Establishes scope of the open-source databank."
+      }
+    ]
+  },
+  "10.1149/1945-7111/ac4fef": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
+    "already_done": "The original work compares internal dynamics, heat and mass measurements across cell designs and test types and explicitly motivates repeated measurements and statistical analysis.",
+    "rationale": "Repeated-test variability is already recognized. A reporting-focused extension is to assess the stability of published aggregate uncertainty estimates without new physical experiments.",
+    "category": "Repeatability and uncertainty reporting",
+    "question": "How stable are retrospective aggregate uncertainty estimates to the choice of statistical estimator when experimental groups have few repeats?",
+    "experiment": "Use existing published measurements only; reproduce aggregate summaries where data permit and compare conventional and robust uncertainty estimators using group-respecting resampling. Report sensitivity to small group sizes and missing observations; avoid ranking cell designs by hazardous effects.",
+    "prerequisites": "Published repeat identifiers, consistent measurement units and sufficient observations. If group sizes are too small, report descriptive results rather than inferential conclusions.",
+    "success_criterion": "Report interval widths, estimator sensitivity and the proportion of groups with insufficient data. Do not interpret descriptive intervals as safety certification.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1149/1945-7111/ac4fef",
+        "locator": "Introduction and indexed article text",
+        "finding": "Recognizes repeat-test variation and statistical characterization."
+      }
+    ]
+  },
+  "10.3390/app14199107": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
+    "already_done": "The article uses several optimized ML classifiers for retrospective thermal-runaway cause diagnosis and analyzes feature importance, identifying a heat-loss-rate feature as influential.",
+    "rationale": "Retrospective attribution must not be confused with early warning. An audit of feature availability and independent evaluation is a useful diagnostic-validity check.",
+    "category": "Retrospective diagnostic validity",
+    "question": "How much of reported retrospective classification performance relies on measurements unavailable at a declared decision time?",
+    "experiment": "Audit the published feature definitions and their acquisition timing using existing records only. Reproduce the original retrospective evaluation and compare with a restricted set of genuinely available features if documented, with group-disjoint evaluation where identifiers permit. Treat unavailable timestamps as unknown, not as evidence of early availability.",
+    "prerequisites": "Feature timestamps and definitions, group identifiers, class labels and original preprocessing. No new abuse tests; no deployment or early-warning claims without appropriate prospective validation.",
+    "success_criterion": "Report retrospective classification uncertainty, eligible sample coverage and differences between feature sets. If timing is not documented, conclude early-warning validity cannot be assessed.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2076-3417/14/19/9107",
+        "locator": "Abstract and feature-importance summary",
+        "finding": "Documents optimized classifiers and heat-loss-rate importance."
+      }
+    ]
+  },
+  "10.1016/j.apenergy.2025.125524": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
+    "already_done": "The catalogue describes a long-duration LCO/graphite aging experiment measuring reversible and irreversible thickness changes; the institutional record confirms the associated paper on differential mechanical diagnostics.",
+    "rationale": "Mechanical diagnostics are already the original contribution. A narrower proposed test is the incremental diagnostic information beyond electrical signals and elapsed aging time, conditional on access to synchronized records.",
+    "category": "Incremental mechanical diagnostic information",
+    "question": "Do mechanical features improve chronological capacity estimation beyond electrical features and cycle index at matched observation windows?",
+    "experiment": "Reproduce published differential features after auditing the full methods. Compare cycle-index, electrical-only, mechanical-only and fused regressors on identical chronological blocks, fitting normalization and derivative smoothing only on training data. Use independent cells if available; otherwise report within-cell results only.",
+    "prerequisites": "Synchronized thickness, voltage, current and capacity records, measurement resolution and documented mechanical fixture conditions. Verify cohort size; a single cell cannot establish population generalization.",
+    "success_criterion": "Report chronological capacity MAE, incremental benefit relative to cycle index, sensitivity to derivative smoothing and observation coverage. Reject incremental benefit if electrical-only models match fusion.",
+    "sources": [
+      {
+        "url": "https://iris.polito.it/handle/11583/2997949",
+        "locator": "Institutional publication record; catalogue description",
+        "finding": "Confirms article identity; detailed experiment and data availability require full-text audit."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
