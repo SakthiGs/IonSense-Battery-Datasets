@@ -2,9 +2,9 @@
   "updated": "2026-12-06",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the site blocks automated checks; 'broken' means it failed two checks in a row.",
   "summary": {
-    "ok": 109,
-    "unverified": 5,
-    "broken": 9
+    "ok": 123,
+    "unverified": 8,
+    "broken": 8
   },
   "datasets": {
     "home-storage-rwth": {
@@ -41,8 +41,8 @@
     },
     "predicting-battery-end-of-life-from-solar-off-grid-field-data": {
       "url": "https://ora.ox.ac.uk/objects/uuid:e41d3d4c-f74e-4d76-81fd-0caa77ec6cec",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06"
@@ -283,7 +283,7 @@
       "url": "https://www.nrel.gov/transportation/battery-failure.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 19,
+      "consecutive_failures": 20,
       "checked": "2026-12-06",
       "last_ok": null
     },
@@ -305,9 +305,9 @@
     },
     "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles": {
       "url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/data2395",
-      "status": "unverified",
-      "http": 500,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06"
     },
@@ -374,7 +374,7 @@
       "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06",
-      "redirects_to": "https://www.nature.com/articles/s41467-024-54454-0?error=cookies_not_supported&code=7adfaa5a-a949-4ab3-8e78-8042a1928215"
+      "redirects_to": "https://www.nature.com/articles/s41467-024-54454-0?error=cookies_not_supported&code=74d5b467-7d43-40d1-9ae5-0ce1b6158587"
     },
     "wmg-dib-dataset-rapid-soh-estimation-via-eis-and-ml": {
       "url": "https://data.mendeley.com/datasets/mn9fb7xdx6/3",
@@ -423,7 +423,7 @@
       "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06",
-      "redirects_to": "https://www.nature.com/articles/s41467-024-54656-6?error=cookies_not_supported&code=16effc72-4d3c-4106-bb05-9102f72b9cc5"
+      "redirects_to": "https://www.nature.com/articles/s41467-024-54656-6?error=cookies_not_supported&code=9c4f4505-5f3e-4dff-84a2-3b0105c512bf"
     },
     "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries": {
       "url": "https://doi.org/10.14459/2024mp1762675",
@@ -436,8 +436,8 @@
     },
     "data-repository-for-electrochemical-thermal-modelling-of-high-power-li-ion-pouch-cells": {
       "url": "https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06"
@@ -524,11 +524,11 @@
     },
     "accelerated-battery-life-testing-nasa": {
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
-      "status": "broken",
-      "http": null,
-      "consecutive_failures": 2,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-06",
-      "last_ok": "2026-11-29"
+      "last_ok": "2026-12-06"
     },
     "magbridge-battery-v1": {
       "url": "https://zenodo.org/records/20260147",
@@ -548,16 +548,16 @@
     },
     "oxford-battery-degradation-dataset-1": {
       "url": "https://ora.ox.ac.uk/objects/uuid:03ba4b01-cfed-46d3-9b1a-7d4a7bdf6fac",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06"
     },
     "oxford-path-dependent-degradation": {
       "url": "https://ora.ox.ac.uk/objects/uuid:de62b5d2-6154-426d-bcbb-30253ddb7d1e",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-06",
       "last_ok": "2026-12-06"
@@ -566,7 +566,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-06",
       "last_ok": "2026-11-15"
     },
@@ -574,7 +574,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-06",
       "last_ok": "2026-11-15"
     },
@@ -639,7 +639,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-06",
       "last_ok": "2026-11-15"
     },
@@ -647,7 +647,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-06",
       "last_ok": "2026-11-15"
     },
@@ -680,7 +680,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-06",
       "last_ok": "2026-11-15"
     },
@@ -696,7 +696,7 @@
       "url": "https://www.batteryarchive.org/",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-06",
       "last_ok": "2026-11-15"
     },
@@ -852,7 +852,7 @@
       "url": "https://rdspace.uni-bayreuth.de/entities/researchdata/0bb95cc2-8ce9-4dcb-b7c0-4eda5949f9ed",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "checked": "2026-12-06",
       "last_ok": null
     },
@@ -994,6 +994,134 @@
     },
     "electroacoustic-impedance-deformation": {
       "url": "https://zenodo.org/records/19608839",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "kit-electrolyte-5035": {
+      "url": "https://zenodo.org/records/7244939",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "mit-polymer-electrolyte-discovery": {
+      "url": "https://zenodo.org/records/16741235",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "digibat-discovery-benchmark": {
+      "url": "https://zenodo.org/records/20532539",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "aurora-robotic-battery-data": {
+      "url": "https://zenodo.org/records/15481956",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "printed-electrode-quality-images": {
+      "url": "https://zenodo.org/records/18500397",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "sulfide-solid-state-regulators": {
+      "url": "https://zenodo.org/records/20680739",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "sodium-solid-state-interlayers": {
+      "url": "https://zenodo.org/records/18786491",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "thermal-electrochemical-parameterisation": {
+      "url": "https://zenodo.org/records/5171874",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "dry-coating-nmc-extrusion": {
+      "url": "https://zenodo.org/records/18154015",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "ev-weld-quality-images": {
+      "url": "https://zenodo.org/records/14025630",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "separator-quality-control-data": {
+      "url": "https://zenodo.org/records/5665584",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "futuram-battery-compositions": {
+      "url": "https://zenodo.org/records/19957568",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "na-storage-solvent-cointercalation": {
+      "url": "https://zenodo.org/records/20728620",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "alkali-metal-electrolyte-response": {
+      "url": "https://zenodo.org/records/17737547",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "dielectrophoretic-electrode-sorting": {
+      "url": "https://zenodo.org/records/7593873",
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
+      "checked": "2026-12-06",
+      "last_ok": "2026-12-06"
+    },
+    "lco-available-power-measurements": {
+      "url": "https://zenodo.org/records/12543440",
       "status": "ok",
       "http": 200,
       "consecutive_failures": 0,
