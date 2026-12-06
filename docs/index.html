@@ -1916,6 +1916,161 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Early aging onset prediction across chemistries is already studied."
       }
     ]
+  },
+  "10.1038/s41586-020-1994-5": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract and indexed optimization methods; targeted follow-up abstracts; supplementary files not audited.",
+    "already_done": "Attia et al. combined early lifetime prediction and Bayesian optimization to select promising protocols from 224 candidates in 16 days. The method already accounts for early prediction noise. Later hierarchical Bayesian protocol prediction, multiobjective optimization including knee capacity, and parallel acquisition methods also exist.",
+    "rationale": "Do not propose Bayesian optimization, parallelization or multiobjective charging alone as novel. Quantify whether uncertainty in early lifetime ranking justifies selective full-life confirmation under the same channel-time budget.",
+    "category": "Protocol ranking under early-label uncertainty",
+    "question": "Does targeted full-life confirmation of uncertain protocol rankings improve final protocol selection at a matched cumulative channel-time budget?",
+    "experiment": "Replay archived charging experiments chronologically, using only observations available at each decision point. Compare the published early-prediction acquisition strategy, a fixed confirmation schedule and a ranking-uncertainty-triggered confirmation policy. Evaluate only protocols with observed outcomes; if a complete candidate table is unavailable, use a separately labeled simulator sensitivity experiment rather than fabricate counterfactual lifetimes.",
+    "prerequisites": "Original round, cell, protocol and observation timestamps, completed lifetime labels and channel-time accounting; preserve training/confirmation/test independence. No prospective charging recommendation without qualified laboratory validation.",
+    "success_criterion": "At equal observed channel-time budget, compare selected-protocol lifetime, ranking regret within the observed evaluation set, rank stability and uncertainty over independent replay seeds. Reject if confirmation does not improve ranking reliability or uses greater cost without benefit.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-020-1994-5",
+        "locator": "Abstract; Bayesian optimization algorithm",
+        "finding": "Original closed-loop early-life estimation and candidate selection."
+      },
+      {
+        "url": "https://web.mit.edu/braatzgroup/Attia_Nature_2020.pdf#page=8",
+        "locator": "Bayesian optimization algorithm (indexed methods excerpt)",
+        "finding": "Original likelihood includes uncertainty from early prediction; uncertainty awareness itself is not a new idea."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2542435121004542",
+        "locator": "Abstract",
+        "finding": "Hierarchical Bayesian protocol lifetime distribution prediction already investigated."
+      },
+      {
+        "url": "https://scholars.cityu.edu.hk/en/publications/fast-charging-protocols-design-of-lithium-ion-battery-a-multiple-/",
+        "locator": "Abstract",
+        "finding": "Multiobjective selection using early knee capacity and cycle life already investigated."
+      }
+    ]
+  },
+  "10.1149/1945-7111/ac2704": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original author/institution abstract and subsequent full-text benchmark excerpts; original full text inaccessible in this session.",
+    "already_done": "Attia, Severson and Witmer introduce a capacity-matrix representation and compare interpretable univariate and multivariate predictors with existing models on an established benchmark. A subsequent open benchmark study tests variance and discharge features on multiple external datasets and observes poor extrapolation and limited universality.",
+    "rationale": "Simple-versus-deep benchmarking and external transfer are already investigated. A focused methodological question is whether feature selection remains stable under small changes in the available training cohort and whether that stability predicts held-out error.",
+    "category": "Small-cohort feature stability",
+    "question": "Can training-only resampling stability of engineered capacity-matrix features predict which interpretable models generalize to held-out cell groups?",
+    "experiment": "Reproduce original feature definitions after obtaining the full methods. Within nested group splits, repeatedly resample training cells, fit feature selection and scaling inside each fold, and compare stable-feature models, the original variance model and an unrestricted regularized model. Evaluate predefined held-out protocols and separate external cohorts only when voltage windows and endpoints align. Distinguish feature-selection stability from causality.",
+    "prerequisites": "Original full feature definitions/code, per-cell capacity curves, protocol and cohort identifiers, sufficient training groups. Do not mix overlapping source and derived records or choose features using external test labels.",
+    "success_criterion": "Measure rank/selection agreement, error dispersion and held-out MAE in cycles. Falsify if stability is unrelated to held-out error or the stability-constrained model loses accuracy relative to matched simple baselines.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2101.01885",
+        "locator": "Abstract",
+        "finding": "Capacity matrix and simple interpretable models are core contributions."
+      },
+      {
+        "url": "https://research.ibm.com/publications/statistical-learning-for-accurate-and-interpretable-battery-lifetime-prediction",
+        "locator": "Institutional publication abstract (alternative indexed copy)",
+        "finding": "Simple engineered-feature models are explicitly positioned as competitive baselines."
+      },
+      {
+        "url": "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2022.1058999/full",
+        "locator": "External test comparisons, feature distributions and Table 2",
+        "finding": "Follow-up already investigates external feature shift and retraining; further generic transfer comparisons are insufficient as novelty."
+      }
+    ]
+  },
+  "10.1109/access.2024.3524321": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original abstract, indexed article text and author implementation README; later article full-text excerpts. Complete original ablation tables not independently retrieved.",
+    "already_done": "SambaMixer uses Mamba state-space models with anchor resampling and time positional encoding on NASA discharge data. The authors report comparison metrics on several held-out batteries and describe filtered and unfiltered preprocessing. A 2026 follow-up already adds impedance fusion and tests an elevated-temperature battery.",
+    "rationale": "Adding impedance or a Mamba backbone alone is not a new gap. Full-discharge duration and integrated current can be direct proxies for the capacity label, so online health estimation must specify the point at which the prediction is issued. This is a proposed audit, not an allegation of leakage in the original task.",
+    "category": "Observation-window validity",
+    "question": "How much of SambaMixer's reported SOH accuracy remains when predictions must be issued from fixed causal prefixes without access to end-of-discharge duration or full-cycle capacity?",
+    "experiment": "Replicate the published full-discharge benchmark separately. Construct fixed elapsed-time prefixes at a common documented start condition, resample only the observed prefix, and remove unavailable endpoint-derived quantities. Compare SambaMixer, a small temporal baseline and a simple prefix-based regression using identical inputs and cell-level splits. Test held-out temperature groups when sample sizes permit. Report filter exclusions and full-discharge versus prefix tasks separately.",
+    "prerequisites": "Native timestamped voltage/current/temperature discharge traces, capacity reference labels, cell IDs and start-condition metadata. Check input construction and filtering code before interpreting any performance difference. Capacity integration over the full discharge is an oracle comparison, not a prospective estimator.",
+    "success_criterion": "Plot SOH MAE/RMSE against elapsed observation time and compare worst-cell errors. The model's early-window utility is unsupported if it does not outperform matched simple baselines or needs essentially the entire discharge.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2411.00233",
+        "locator": "Abstract",
+        "finding": "Mamba-based SOH, anchor resampling and NASA discharge evaluation."
+      },
+      {
+        "url": "https://github.com/sascha-kirch/samba-mixer",
+        "locator": "README: Contribution, Results and data preprocessing",
+        "finding": "Time positional encoding, evaluation battery results and preprocessing are documented."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/12/6/196",
+        "locator": "Section 4.4.1 and Tables 3 and 5",
+        "finding": "Multimodal Mamba and impedance fusion are already evaluated; an unseen elevated-temperature cell is included."
+      }
+    ]
+  },
+  "10.1016/j.apenergy.2021.118317": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Publisher abstract, introduction, model and experimental-data excerpts; subsequent article abstracts; full results and supplements not audited.",
+    "already_done": "EISGAN uses InfoGAN to learn latent impedance features without capacity labels and GPR to estimate capacity. Original experiments use commercial 45 mAh coin-cell spectra under different SOC, DC and relaxation states. Subsequent VAEGAN, semi-supervised CNN and DRT/co-training studies also exploit limited labels.",
+    "rationale": "Unsupervised EIS representation learning alone is not new. Separate the benefit of unlabeled target-domain adaptation from the benefit of having additional target capacity labels, controlling for the measurement-state distribution.",
+    "category": "Unlabeled adaptation versus label budget",
+    "question": "At equal target capacity-label budgets, does unlabeled adaptation of EISGAN improve capacity estimation on held-out cells and measurement states relative to simpler latent and raw-spectrum baselines?",
+    "experiment": "Hold out entire target cells before any representation training; define an explicit separate unlabeled adaptation cohort. Compare source-only, unlabeled target adaptation, and supervised adaptation at zero, few and larger labeled-cell budgets. Use matched GPR heads with PCA, raw spectrum and EISGAN features; include a VAE baseline if reproducible. Match SOC, DC/relaxation and temperature coverage, and keep final target-cell spectra out of training except in a separately labeled transductive protocol.",
+    "prerequisites": "Raw complex spectra, cell IDs, measurement-state metadata and reference capacities. Independent target cells and adaptation data are essential; the original small coin-cell cohort may support only exploratory estimates. Do not pool incompatible form factors without a defined transfer protocol.",
+    "success_criterion": "Report label-budget learning curves, per-cell normalized capacity MAE and uncertainty across seeds. Reject if unlabeled adaptation offers no gain over matched baselines or improvement depends on test-cell exposure.",
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0306261921015725",
+        "locator": "Abstract, introduction, EISGAN and Experimental data excerpts",
+        "finding": "Unsupervised latent extraction, GPR, and measurement-condition variation are already studied."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0013468624009344",
+        "locator": "Abstract",
+        "finding": "VAEGAN latent extraction for EIS-based capacity estimation already proposed."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2095495622005216",
+        "locator": "Abstract and method overview",
+        "finding": "Semi-supervised capacity prediction from labeled and unlabeled spectra already studied."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0360544225007716",
+        "locator": "Abstract",
+        "finding": "DRT and heterogeneous co-training for limited impedance labels already reported."
+      }
+    ]
+  },
+  "10.1039/d2dd00067a": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract and indexed article text including ensemble roll-out; later publisher abstracts; full calibration tables and supplements not retrieved.",
+    "already_done": "Rieger et al. demonstrate autoregressive early degradation-trajectory prediction with arbitrary observed prefixes, ensemble uncertainty, explainability and in/out-of-distribution evaluation. Later work integrates empirical fade models to improve uncertainty calibration under shift. Adding uncertainty or predicting full trajectories alone is therefore not a new contribution.",
+    "rationale": "A battery trajectory can have acceptable pointwise prediction intervals yet unreliable uncertainty for the entire path or threshold-crossing time. Audit that distinction explicitly at fixed observation cutoffs instead of claiming the original uncertainty is wrong.",
+    "category": "Trajectory-level uncertainty calibration",
+    "question": "At the same early observation budget, do ensemble pointwise intervals reliably represent simultaneous degradation-path uncertainty and uncertainty in end-of-life threshold crossing?",
+    "experiment": "Reproduce the original ensemble using training-only preprocessing and cell-disjoint splits. At fixed observed-cycle cutoffs, derive pointwise intervals and compare with a validation-calibrated pathwise band based on the maximum standardized residual across a predeclared horizon. Estimate threshold-crossing distributions from complete ensemble paths, treating censored outcomes explicitly. Evaluate separately on source-like and shifted groups; include a simple empirical fade-model baseline and avoid using future capacity observations in input construction.",
+    "prerequisites": "Full chronological capacity trajectories, consistent EOL definition, known protocols and independent cells. Enough calibration cells for empirical quantiles; do not claim exchangeability or nominal coverage under domain shift. Choose a common evaluable horizon and account for censoring.",
+    "success_criterion": "Report pointwise versus simultaneous coverage, interval width, trajectory error, EOL coverage and interval score. The extension fails if improved path coverage is obtained only by unusably wide bands or fails on independent cells.",
+    "sources": [
+      {
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2023/dd/d2dd00067a",
+        "locator": "Abstract and indexed description of ensemble trajectory roll-out",
+        "finding": "Arbitrary prefixes, full-trajectory predictions and uncertainty-aware ensembles are existing contributions."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0306261925004337",
+        "locator": "Abstract",
+        "finding": "Later empirical capacity-fade/ML integration addresses OOD accuracy and uncertainty calibration."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/12/11/484",
+        "locator": "Evaluation protocol and leakage discussion",
+        "finding": "Recent work already discusses censor-aware causal evaluation; this is a targeted calibration comparison, not a claim that causal evaluation is new."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

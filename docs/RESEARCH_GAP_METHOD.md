@@ -17,3 +17,7 @@ The explorer defaults to E1/E2 and retains E0 under the evidence filter. A sourc
 ### Batch 2 — 6 December 2026
 
 Five additional source-reviewed papers: impedance-spectrum forecasting (budget and uncertainty), relaxation voltage (adaptive diagnostic stopping), heat-release variability (retrospective applicability gate), Bayesian physics-informed prognosis (reference-test scheduling), and internal-resistance elbows (label reliability). Source review scopes are recorded per paper; accessible abstract or indexed discussion evidence is explicitly distinguished from full text. No experimental validation or exhaustive novelty search has been performed. The explorer now covers nine reviewed papers. Each batch replaces generic hypotheses only for matched paper keys.
+
+### Batch 3 — 6 December 2026
+
+Five source-reviewed directions: closed-loop protocol ranking, interpretable feature stability, SambaMixer causal observation-window audit, EISGAN unlabeled adaptation and trajectory-level uncertainty calibration. Four E2 directions use indexed original-method evidence; one E1 uses the original abstract and later benchmark. Full-text access was incomplete and no E3 novelty verification or experiments are claimed. Fourteen unique papers are now source-reviewed; 109 reviewed papers is the current milestone, distinct from the 109 indexed resource records.
