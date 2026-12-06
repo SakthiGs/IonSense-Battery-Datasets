@@ -2361,6 +2361,141 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Ordering of stress history is already recognized as a possible aging influence."
       }
     ]
+  },
+  "10.1038/s41597-024-03859-z": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text Technical Validation and Usage Notes; related aging dataset documentation. No raw-data audit or systematic novelty search.",
+    "already_done": "The two-stage experimental-design study provides 279 cells under 93 conditions and explicitly documents tester malfunctions, missing logs, test pauses, and other irregularities. It recommends excluding technically corrupted records unless studying robustness. Related aging datasets also document diagnostic-related stress and plausibility checks.",
+    "rationale": "Missing telemetry during continued cycling is different from an actual interruption of cycling or an unknown operating load. A reproducible benchmark should distinguish these cases rather than apply one blanket interpolation or exclusion rule.",
+    "category": "Incident-aware aging benchmarks",
+    "question": "How do documented test incidents and data-exclusion choices affect held-out aging model accuracy and the apparent ranking of competing models?",
+    "experiment": "Build an incident ledger from Technical Validation before fitting any model. Define a clean evaluation set, a separate affected-record stress test, and training-only exclusion or masking policies. Compare complete-case training, incident-aware masking, and naive interpolation on identical independent cell/condition splits. Use actual elapsed time for documented paused tests and mark continued cycling with missing telemetry as unknown exposure rather than zero exposure. Do not estimate missing labels from future test data.",
+    "prerequisites": "Original cell/condition identifiers, test-file names, chronological diagnostic outcomes and incident log; confirm flags against actual files. Do not interpret documented equipment problems as intrinsic battery faults. Incident categories may have too few independent examples for statistical conclusions.",
+    "success_criterion": "Report retained coverage, per-cell capacity and resistance error, model-ranking stability and group-level uncertainty. An incident-aware policy is supported only if it improves robust held-out evaluation without selective exclusion of difficult but valid observations.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11412976/",
+        "locator": "Technical Validation: Known incidents encountered during the study; Usage Notes; Fig. 8",
+        "finding": "Specific missing data, equipment incidents and final diagnostic effects are documented, providing a direct basis for an incident-aware audit."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405776/",
+        "locator": "Usage Notes and Technical Validation",
+        "finding": "A complementary data descriptor also documents plausibility checks and measurement-related aging exposure."
+      }
+    ]
+  },
+  "10.1038/s41467-025-67565-z": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text Results and Discussion, Methods and related hysteresis literature; reproduction files not independently executed.",
+    "already_done": "The authors compare mechanistic priors, correction and compensation residual learners across three dynamic-aging datasets and examine reduced sampling and unseen operating profiles. They explicitly state that validation was performed separately within the datasets and identify cross-material application, particularly LFP hysteresis and flat OCV, as future work.",
+    "rationale": "Generic hybrid residual learning and unseen driving-profile validation are already demonstrated. A useful extension is to test how much target-chemistry calibration is needed to preserve residual-learning benefit, compared with an independently calibrated physical estimator.",
+    "category": "Cross-chemistry residual calibration",
+    "question": "At a fixed target-cell calibration budget, does chemistry-specific normalization of mechanistic features improve transfer of a frozen residual learner to LFP relative to target-only and source-only alternatives?",
+    "experiment": "Reproduce the two residual pipelines and their separate within-dataset benchmarks. Select a compatible LFP cohort with reference capacity and voltage/current histories; calibrate the physical estimator using only permitted target training cells. Compare source-only transfer, frozen residual with chemistry-specific feature normalization, limited residual adaptation and a target-only residual model at equal label budgets. Include a properly parameterized hysteresis-aware physical-only baseline. Evaluate untouched target cells, with no target-test curve used for calibration.",
+    "prerequisites": "Independent LFP cells with compatible dynamic profiles, reference capacity and appropriate OCV/hysteresis calibration records. Separate data used for identifying physical parameters from evaluation. If target records lack reliable SOC references, evaluate SOH only.",
+    "success_criterion": "Report per-cell SOH/SOC error where labels support it, negative-transfer frequency, label budget and compute cost. Reject if the transferred residual offers no advantage over a calibrated physical-only or target-only model; distinguish simulation from deployment validation.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12827459/",
+        "locator": "Results and Discussion: unseen testing conditions; Discussion; Methods",
+        "finding": "Explicit cross-material limitation, existing separate dataset validations and future LFP challenge."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S2590116825000803",
+        "locator": "Abstract",
+        "finding": "Temperature-aware LFP minor-loop hysteresis and adaptive SOC estimation already studied, suggesting an appropriate comparator."
+      }
+    ]
+  },
+  "10.1038/s44172-025-00409-2": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher abstract and indexed validation/model descriptions, plus related statistical fault-monitoring literature. Complete threshold logic, raw files and supplemental tests not independently audited.",
+    "already_done": "The method combines a lumped thermal model and neural network, uses eight temperature sensors from a larger installed set and detects several recorded cooling and sensor faults. Statistical residual monitoring, control charts and other model-constrained pack fault detection methods already exist.",
+    "rationale": "Sparse sensing and hybrid thermal models are already contributions. An operationally meaningful question is whether reliable alerts remain possible during ordinary changes in operating regime without tuning thresholds on the test faults.",
+    "category": "Thermal-alert calibration under normal variation",
+    "question": "At the same false-alert budget, does operating-condition-aware residual calibration improve discrimination of recorded thermal faults from healthy transient operation?",
+    "experiment": "Use only archived healthy and labelled fault records. Reproduce the original detector after checking its full threshold logic. Compare its published policy, a simple statistical control chart and a condition-stratified residual calibration policy using held-out healthy sessions. Freeze thresholds before evaluating independent fault sessions; use matched available sensors and causal time windows. If only one pack is available, report session-level rather than cross-pack validation. No fault creation or safety-control changes are proposed.",
+    "prerequisites": "Time-aligned sensor readings, recorded operating conditions and independently documented fault labels/onsets, healthy sessions and sensor calibration records. External pack data are needed for general claims. Unlabelled residual deviations do not establish fault mechanisms.",
+    "success_criterion": "At a predeclared healthy-session false-alert rate, compare event recall, alert latency, and confidence intervals clustered by session/pack. Reject if calibration suppresses genuine recorded events or fails to reduce false alerts under healthy variation. This is offline validation, not a safety certification.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s44172-025-00409-2",
+        "locator": "Abstract; Validation of integrated physics and deep neural network based temperature estimation model",
+        "finding": "Original sparse-sensor hybrid thermal model and recorded fault detection."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/9/2/70",
+        "locator": "Statistical detection methods and experimental comparisons",
+        "finding": "Mean residuals and statistical control charts are established alternatives."
+      },
+      {
+        "url": "https://www.nature.com/articles/s41467-025-56832-8",
+        "locator": "Detection framework overview",
+        "finding": "Related model-constrained fault monitoring uses statistical residual methods under stochastic conditions."
+      }
+    ]
+  },
+  "10.1038/s44172-024-00221-4": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original indexed model description and validation conditions; related temperature-aware and empirical hysteresis studies. Full parameter estimation and raw loops not audited.",
+    "already_done": "The paper introduces a probability-distributed equivalent circuit motivated by physical hysteresis behaviour and validates using a cylindrical LFP cell. Existing research includes Preisach, temperature-dependent hysteresis models and minor-loop-aware SOC estimation.",
+    "rationale": "Adding temperature dependence or reproducing minor loops alone is not a new idea. An informative model-selection study would compare how many characterization measurements each model needs to generalize to unseen reversal histories, under matched computational budgets.",
+    "category": "Hysteresis characterization efficiency",
+    "question": "Can a probability-distributed equivalent circuit achieve a better voltage-error versus characterization-cost trade-off than simpler hysteresis models on withheld LFP reversal histories?",
+    "experiment": "Reproduce the proposed circuit from the published methods. Compare it with a one-state model, a Preisach implementation and a temperature-aware empirical baseline when compatible data exist. Fit each using matched subsets of measured major/minor-loop characterization records. Hold out complete reversal sequences and, when available, entire cells and temperatures. Keep relaxation assumptions and OCV references consistent; benchmark runtime and parameter count.",
+    "prerequisites": "Measured voltage/current and SOC references, documented rest conditions, independent reversal sequences and a consistent definition of OCV/hysteresis. Multi-temperature or aged-cell claims require measured records beyond the original validation; interpolated curves do not constitute independent measurements.",
+    "success_criterion": "Compare held-out voltage MAE in mV, reversal-loop error, parameter uncertainty, fitting-data budget and runtime. Reject if the distributed model requires more characterization without meaningful accuracy or robustness gain. Do not interpret fitted resistance distributions as uniquely identified physical mechanisms.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s44172-024-00221-4",
+        "locator": "Model description; hysteresis model validation",
+        "finding": "Original probability-distributed circuit and validation with an A123 cylindrical cell."
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/full/10.1080/00051144.2024.2368365",
+        "locator": "Abstract",
+        "finding": "Temperature-dependent hysteresis models already exist."
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S037877532602210X",
+        "locator": "Article summary",
+        "finding": "Comparative empirical hysteresis benchmarking and modified Preisach modelling are already studied."
+      }
+    ]
+  },
+  "accurate battery lifetime prediction across diverse aging conditions with deep learning": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original arXiv abstract and peer-reviewed 2025 journal version's indexed methods and reference-cell analysis; related 2026 study. Code and complete benchmark files not independently audited.",
+    "already_done": "BatLiNet combines inter-cell and individual-cell learning and already compares transfer across chemistries and reference-cell choices. The peer-reviewed journal version explicitly examines reference selection. Later retrieval-augmented battery lifetime work also leverages historical examples.",
+    "rationale": "Generic inter-cell learning, reference selection and chemistry transfer are existing contributions. A narrower evaluation concerns the performance and uncertainty achievable with a strictly limited archive of completed, independently labelled reference cells available at a real prediction date.",
+    "category": "Reference-library budget and availability",
+    "question": "At a fixed early observation window, how sensitive is BatLiNet to the number and diversity of completed historical reference cells actually available for inference?",
+    "experiment": "Reproduce the original inter-cell benchmark and reference selection. Construct nested reference libraries of fixed sizes from training cells only, compare random, condition-balanced and feature-diverse selection using only early features and known training metadata. Where reliable timestamps exist, restrict references to cells whose end-of-life outcomes were known before each target prediction; otherwise describe this as a retrospective library-size sensitivity experiment. Compare with the published single-cell model and a simple regularized feature regression. Keep target cells and derived duplicates out of every reference library.",
+    "prerequisites": "Original feature construction, reference lifetime availability, cell and protocol identifiers, compatible EOL definitions and complete outcome provenance. A chronological claim requires real timestamps; pairwise examples do not increase the number of independent cells.",
+    "success_criterion": "Report error and uncertainty versus reference count, worst-condition error and computational cost; compare identical target sets and training budgets. Reject if selection benefit disappears on held-out groups or if a small archive cannot match the single-cell baseline. Avoid interpreting sample-pair count as independent evidence.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2310.05052",
+        "locator": "Abstract (catalogue preprint version)",
+        "finding": "Original catalogue record introduces inter-cell lifetime learning across diverse aging conditions."
+      },
+      {
+        "url": "https://www.nature.com/articles/s42256-024-00972-x",
+        "locator": "Inter-cell learning methods; Fig. 5 reference-cell selection; cross-chemistry transfer",
+        "finding": "Peer-reviewed version already compares reference cells and chemistry transfer, so these alone are not new gaps."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/12/8/284",
+        "locator": "Introduction and article overview",
+        "finding": "Later retrieval-augmented lifetime prediction uses historical degradation examples, motivating explicit comparison rather than novelty claims."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

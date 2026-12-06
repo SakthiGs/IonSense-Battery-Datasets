@@ -29,3 +29,7 @@ Five source-reviewed directions: KAN-PINN model misspecification, HHO-LSTM tunin
 ### Batch 5 — 6 December 2026
 
 Five source-reviewed directions: diagnostic exposure confounding in the NMC/C-SiO dataset, early current-sharing prognosis in parallel packs, PV degradation-mode identifiability, internal-sensor representativeness, and discharge-profile descriptor transfer. Three E1 and two E2 entries. Reviewed full-text sections where accessible and explicitly labelled indexed-text limitations; no experimental validation or systematic novelty search. Included the 2026 correction to Dynamic cycling enhances battery lifetime. Twenty-four distinct records now have source-reviewed directions.
+
+### Batch 6 — 6 December 2026
+
+Five source-reviewed directions: incident-aware aging benchmarks, cross-chemistry residual calibration, thermal-alert calibration under normal variation, hysteresis characterization efficiency, and BatLiNet reference-library availability. Two E1 and three E2 entries; original full text where accessible, otherwise indexed methods explicitly identified. BatLiNet's journal version is linked under the existing preprint key to avoid double counting. Twenty-nine distinct records now have source-reviewed directions. No raw data, experiments or exhaustive novelty search were completed.
