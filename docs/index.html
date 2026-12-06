@@ -4501,6 +4501,196 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "The Oxford thesis is linked to the Oxford Battery Degradation Dataset 1; related published work investigates degradation diagnostics and the interplay of physical and chemical mechanisms."
       }
     ]
+  },
+  "10.3850/978-981-94-3281-3_esrel-sra-e2025-p9886-cd": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "Catalogue records mixture-density-network RUL forecasts and six-fold cell-level evaluation for eVTOL batteries.",
+    "rationale": "Probabilistic maintenance forecasting is already investigated; a retrospective calibration-reporting audit is distinct from proposing new maintenance policies.",
+    "category": "Forecast distribution reporting",
+    "question": "Are the published probabilistic forecasts empirically calibrated across observation ages in the available historical records?",
+    "experiment": "After reviewing the original methods, reconstruct published forecast/reference pairs and compare reported distributions with empirical errors using appropriate proper scoring rules. Aggregate by independent cell and report excluded records separately. No operational maintenance thresholds or flight recommendations.",
+    "prerequisites": "Original forecast distributions, reference outcomes, fold membership, exclusion reasons and censoring definitions. Do not equate historical forecast quality with flight readiness.",
+    "success_criterion": "Report proper scores, empirical coverage where meaningful, group-level uncertainty and reproducibility of reported aggregate metrics. If distributions are unavailable, restrict work to documentation.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.3850/978-981-94-3281-3_ESREL-SRA-E2025-P9886-cd",
+        "locator": "Catalogue extraction of Table 3",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1073/pnas.1917172117": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The study uses sensitive magnetometry to examine heterogeneous charge storage and transient internal currents in lithium-ion cells.",
+    "rationale": "Magnetic imaging is already demonstrated. A useful conditional study concerns measurement repeatability and separation of background variation from reproducible spatial structure, without claiming magnetic SOH validation.",
+    "category": "Magnetic measurement reproducibility",
+    "question": "How reproducible are measured spatial magnetic signatures across repeated observations after accounting for documented background variation?",
+    "experiment": "Inspect the original measurement and background-correction procedures. On existing repeated scans, compare published processing with simple background subtraction and registration sensitivity. Hold out complete measurement sessions and report spatial agreement; if no repeats exist, perform a documentation audit only.",
+    "prerequisites": "Raw scans, measurement-session IDs, coordinate reference, documented background measurements and sensor uncertainty. Independent paired capacity labels are necessary for SOH claims.",
+    "success_criterion": "Report spatial agreement, repeatability uncertainty and sensitivity to registration. Reject reproducibility claims if variation between repeats dominates stable structure.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1073/pnas.1917172117",
+        "locator": "Publication title and catalogue evidence",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "robust xev battery state-of-charge estimator design using deep neural networks": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The associated study develops a feedforward neural SOC estimator using drive-cycle measurements.",
+    "rationale": "Robust SOC estimation is already the topic. A conditional benchmark can evaluate whether conclusions depend on time alignment of measured input channels.",
+    "category": "Sensor time-alignment sensitivity",
+    "question": "How sensitive is offline SOC estimation to plausible timestamp misalignment between measured input channels?",
+    "experiment": "Verify native sampling and original preprocessing. Reproduce the feedforward model and a simple baseline, then apply documented, retrospective input alignment perturbations at fixed observed windows. Keep entire drive profiles separate and reference SOC unchanged. Report synthetic perturbations separately from naturally recorded timing errors.",
+    "prerequisites": "Native timestamps, input signals, independent SOC references and documented measurement timing tolerances. No invented deployment tolerances or operational claims.",
+    "success_criterion": "Report SOC MAE and error versus timing perturbation, by held-out profile. Reject robustness if error exceeds a prespecified evaluation tolerance.",
+    "sources": [
+      {
+        "url": "https://data.mendeley.com/datasets/cp3473x7xv/3",
+        "locator": "Associated dataset record; original method audit pending",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "long short-term memory networks for accurate state-of-charge estimation of li-ion batteries": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The original study estimates SOC using an LSTM and measured voltage, current and temperature, according to the catalogue.",
+    "rationale": "An LSTM estimator is not novel. A conditional comparison should isolate benefit from temporal history at matched observations and model budgets.",
+    "category": "Temporal history attribution",
+    "question": "At the same observation window and training budget, does recurrence outperform nonrecurrent temporal features on independent drive profiles?",
+    "experiment": "After inspecting original splits, compare LSTM, lagged-feature regression and a compact temporal convolution using identical measured history, training-only scaling and complete held-out profiles. Compare several fixed historical windows, with no future data.",
+    "prerequisites": "Original architecture, native time series, profile IDs, reference SOC definitions and independent cell IDs if available. Within-cell profile generalization is not cross-cell generalization.",
+    "success_criterion": "Report SOC MAE, high-quantile error, computation cost and sensitivity to window length. Reject recurrence-specific benefit if matched nonrecurrent models perform comparably.",
+    "sources": [
+      {
+        "url": "https://data.mendeley.com/datasets/wykht8y7tg/1",
+        "locator": "Associated dataset record and catalogue",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1145/3462203.3475878": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The catalogue identifies deep LSTM SOC estimation across battery specifications and discharge cycles.",
+    "rationale": "Cross-specification evaluation is already the topic. A narrower conditional test concerns normalization and whether target-specific scale information is required.",
+    "category": "Target normalization dependence",
+    "question": "How sensitive is cross-specification SOC transfer to the use of target-specific normalization parameters?",
+    "experiment": "Inspect original methods and compare source-only normalization, documented target specifications available before prediction, and a fixed labelled adaptation budget. Hold out complete battery specifications and profiles when possible; use identical architecture and report any target information separately.",
+    "prerequisites": "Original normalization rules, nominal specifications, cell and profile IDs, and SOC reference construction. Do not use future observed extrema or test labels for scaling.",
+    "success_criterion": "Report per-specification SOC MAE, worst-group error and adaptation budget. Reject source-only transfer claims if performance requires unavailable target information.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1145/3462203.3475878",
+        "locator": "Publication identifier and catalogue",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1149/1945-7111/ac2d3e": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The original study investigates reversible and irreversible expansion under multiple stress factors; the catalogue links expansion to capacity loss.",
+    "rationale": "Expansion decomposition is already studied. A conditional diagnostic audit concerns sensitivity of derived expansion features to reference-state alignment.",
+    "category": "Expansion reference sensitivity",
+    "question": "How sensitive are retrospective expansion-derived ageing indicators to the choice of a consistent observed reference state?",
+    "experiment": "Inspect the original decomposition. On existing synchronized records, compare published reference alignment with alternative observed reference points justified by the measurement protocol. Evaluate repeatability and association with independent capacity references within comparable groups; do not infer causal stress effects from confounded groups.",
+    "prerequisites": "Measured expansion, timestamps, SOC and temperature metadata, reference capacity and fixture conditions. Verify repeated observations and comparable reference states.",
+    "success_criterion": "Report feature variability, capacity association with uncertainty and eligible observation coverage. Reject robustness if conclusions depend on unsupported reference alignment.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1149/1945-7111/ac2d3e",
+        "locator": "Publication identifier and Battery Archive catalogue evidence",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2021.230024": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The study predicts capacity trajectories from early cycling data using sequence-to-sequence learning; catalogue reports a 100-cycle observation window and held-out cells.",
+    "rationale": "Whole-trajectory prediction is already demonstrated. A useful conditional comparison concerns whether trajectory errors obscure errors in the onset of nonlinear degradation.",
+    "category": "Trajectory shape evaluation",
+    "question": "Do models with comparable average trajectory error differ in their ability to reproduce observed changes in degradation slope?",
+    "experiment": "Verify original evaluation and define slope-change annotations independently using measured reference capacity, with uncertainty. Compare the published sequence model and simple regularized trajectory baselines at identical early cutoffs. Evaluate held-out cells and report trajectory and slope-change metrics separately. Do not force a knee label onto every trajectory.",
+    "prerequisites": "Chronological capacity traces, cell IDs, exact original split, observation cutoffs and defensible change-point definitions. Treat unobserved slope changes as censored.",
+    "success_criterion": "Report trajectory MAE, timing error for observed changes and false change-point declarations with cell-level uncertainty. Reject improved shape prediction if average error gains do not translate to reliable slope-change estimates.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.jpowsour.2021.230024",
+        "locator": "Catalogue extraction of abstract and supplementary split",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.3390/wevj11020041": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The study examines electrothermal recuperation for winter range extension through vehicle simulation using drive and heating data.",
+    "rationale": "Range extension is already the subject. A conditional validation audit can examine how simulated energy-accounting conclusions depend on recorded trip selection and measurement completeness.",
+    "category": "Trip-level energy-accounting reproducibility",
+    "question": "How stable are published modeled energy-accounting summaries across independently recorded trips with differing observation coverage?",
+    "experiment": "Inspect original equations and data availability. Reproduce aggregate energy accounting using existing records only, grouping by trip and comparing complete-record and missingness-stratified summaries. Separate measured quantities from modeled quantities; do not propose vehicle-control changes.",
+    "prerequisites": "Recorded trip IDs, energy and heating measurements, model assumptions and measurement units. If only aggregates are public, restrict analysis to published scenario reproducibility.",
+    "success_criterion": "Report reproducibility, trip-level uncertainty, data coverage and sensitivity to missing observations. Do not infer real-world range improvement from simulations alone.",
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2032-6653/11/2/41",
+        "locator": "Publication identifier and linked catalogue data",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2022.231127": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The paper develops early-cycle features for battery lifetime prediction across cathode chemistries.",
+    "rationale": "Early feature engineering and multi-chemistry prediction are existing contributions. Test the stability of feature selection under a fixed observation budget and independently grouped evaluation, subject to checking existing ablations.",
+    "category": "Feature-selection stability across chemistries",
+    "question": "Do selected early-cycle features remain predictive when feature selection and tuning exclude an entire chemistry group?",
+    "experiment": "After reviewing original features and splits, reproduce reported baselines and compare training-only feature selection with a prespecified small feature set and regularized all-feature regression. Hold out complete chemistry groups where enough independent groups exist, matching observation cutoffs and lifetime definitions.",
+    "prerequisites": "Raw early-cycle curves, feature definitions, chemistry and cell IDs, compatible lifetime endpoints and adequate independent groups. Do not equate chemistry effects with manufacturer or protocol effects.",
+    "success_criterion": "Report lifetime MAE in cycles, selection stability, worst-group error and paired uncertainty. Reject transferable feature claims if selected features fail under group holdout.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.jpowsour.2022.231127",
+        "locator": "Catalogue-linked publication and data record",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
+  },
+  "10.1149/1945-7111/abc8c0": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
+    "already_done": "The catalogue describes a study of degradation before safety testing using cells aged to specified capacity-fade levels under different cycling histories.",
+    "rationale": "The degradation-safety relationship is already investigated. A retrospective reporting audit can assess comparability of reference-capacity definitions and ageing labels without seeking to optimize hazardous outcomes.",
+    "category": "Ageing label traceability",
+    "question": "How consistently can published ageing labels be traced to observed reference-capacity tests and documented measurement uncertainty?",
+    "experiment": "Use only existing published data and documentation. Inventory the reference-capacity definitions, measurement timing, units and links between records and reported aggregates. Recompute descriptive label agreement where possible, grouping repeated measurements. No new abuse tests or operational safety thresholds.",
+    "prerequisites": "Existing reference-test records, measurement definitions and cell IDs; do not infer safety outcomes or certification from capacity labels.",
+    "success_criterion": "Report label completeness, agreement and reproducibility of descriptive summaries; if records are insufficient, identify unresolved provenance only.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1149/1945-7111/abc8c0",
+        "locator": "Publication identifier and Battery Archive study summary",
+        "finding": "Catalogue-supported study scope; independently verify original source before undertaking experiment."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
