@@ -397,7 +397,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .tag{border-radius:6px;padding:1px 7px;font-size:12px;line-height:1.5;background:var(--sunken);color:var(--ink-2)}
 .use-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .gap-panel{border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);padding:10px 12px;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
-.gap-panel summary{cursor:pointer;font-weight:650;color:var(--accent-ink);line-height:1.55}.gap-label{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;white-space:nowrap}.gap-panel p{margin:6px 0;line-height:1.5}.gap-disclaimer{color:var(--muted);font-size:12px}.gap-basis{color:var(--ink-2)}.gap-list{padding-left:21px;margin:9px 0}.gap-list li{padding:6px 0}.gap-list li+li{border-top:1px solid var(--line)}
+.gap-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:8px 0}.gap-nav{color:var(--accent-ink);font-weight:650}.views button[data-view=gaps] span{display:inline}.views{flex-wrap:wrap}.gap-explorer{display:grid;gap:14px}.gap-hero{padding:18px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel)}.gap-hero h3{margin:0 0 6px;font-size:21px}.gap-hero p{margin:8px 0;line-height:1.55}.gap-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.gap-stats>div{background:var(--sunken);border-radius:var(--r-s);padding:10px;display:grid;gap:4px}.gap-stats strong{font-size:23px}.gap-stats span{font-size:12px;color:var(--muted)}.gap-explorer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gap-explorer-controls input,.gap-explorer-controls select{height:36px;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--panel);color:var(--ink);padding:0 10px;min-width:0;max-width:100%;font:inherit;font-size:13px}.gap-explorer-controls input{flex:1 1 270px}.gap-scope,.gap-explorer-status{margin:0;font-size:13px;color:var(--muted)}.gap-explorer-list{display:grid;gap:12px}.gap-paper{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:var(--r-m);overflow-wrap:anywhere;min-width:0}.gap-paper-head{padding-bottom:10px}.gap-paper-head h3{margin:0;font-size:16px}.gap-opportunity{border-top:1px solid var(--line);padding:12px 0;font-size:13.5px;line-height:1.55}.gap-opportunity-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gap-question{font-weight:600}.gap-opportunity p{margin:7px 0}.gap-contexts{margin:8px 0;color:var(--ink-2);font-size:12.5px}.gap-contexts summary{cursor:pointer;color:var(--accent-ink)}.gap-context{padding:7px 0;border-bottom:1px solid var(--line)}.gap-dataset-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}.gap-dataset-links .btn{height:auto;min-height:29px;white-space:normal;text-align:left;font-size:12px;padding:4px 8px;max-width:100%}.gap-pagination{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px}.gap-panel summary{cursor:pointer;font-weight:650;color:var(--accent-ink);line-height:1.55}.gap-label{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;white-space:nowrap}.gap-panel p{margin:6px 0;line-height:1.5}.gap-disclaimer{color:var(--muted);font-size:12px}.gap-basis{color:var(--ink-2)}.gap-list{padding-left:21px;margin:9px 0}.gap-list li{padding:6px 0}.gap-list li+li{border-top:1px solid var(--line)}
 .use-links a{color:var(--accent-ink);text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 
 /* Reported results: published numbers, ranked only within the same test set */
@@ -587,6 +587,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
     </a>
     <nav aria-label="Project links">
       <a class="navlink wide" href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new" target="_blank" rel="noopener noreferrer">Suggest a dataset</a>
+      <a class="navlink gap-nav" href="?view=gaps#results">Research Gaps</a>
       <a class="navlink" href="#cite">Cite</a>
       <a class="navlink" href="https://github.com/SakthiGs/IonSense-Battery-Datasets" target="_blank" rel="noopener noreferrer">GitHub</a>
       <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme"></button>
@@ -646,6 +647,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
     </section>
 
     <section class="news" id="news" aria-labelledby="news-h" hidden></section>
+    <div class="gap-entry"><a class="btn primary" href="?view=gaps#results">Explore Research Gaps</a><span>Discover candidate research questions across indexed papers · E0 hypotheses</span></div>
 
     <section class="results" id="results" aria-labelledby="results-title">
       <div class="toolbar">
@@ -664,6 +666,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
             <button type="button" data-view="cards" aria-pressed="true" aria-label="Cards"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Cards</span></button>
             <button type="button" data-view="table" aria-pressed="false" aria-label="Table"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Table</span></button>
             <button type="button" data-view="coverage" aria-pressed="false" aria-label="Coverage"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="3.6" height="3.6" rx=".8" fill="currentColor"/><rect x="6.2" y="1.5" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="10.9" y="1.5" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".2"/><rect x="1.5" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="6.2" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor"/><rect x="10.9" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="1.5" y="10.9" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".2"/><rect x="6.2" y="10.9" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="10.9" y="10.9" width="3.6" height="3.6" rx=".8" fill="currentColor"/></svg><span>Coverage</span></button>
+            <button type="button" data-view="gaps" aria-pressed="false" aria-label="Research Gaps"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 4 4M7 4.7v4.6M4.7 7h4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Research Gaps</span></button>
           </div>
         </div>
       </div>
@@ -866,6 +869,7 @@ const COLLAPSE_OVER = 10, COLLAPSED_ROWS = 8;
 /* ---------- State ---------- */
 const state = {
   q: '', sort: 'documented', view: 'cards', open: null, lastAdded: null, compare: [],
+  gapQuery: '', gapCategory: '', gapLevel: '', gapPage: 1,
   sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])),
   mode: { task: 'any', signal: 'any' },
   expanded: {}
@@ -1262,17 +1266,90 @@ function renderActive() {
   ].filter(Boolean));
 }
 
+/* GAP_EXPLORER_START */
+function gapRows(records, uses, generate){
+  return records.flatMap(d => (uses[d.id]?.papers || []).filter(p=>p&&p.title).flatMap(p=>{
+    const g=generate(p,d);
+    return g.suggestions.map(s=>({paper_key:g.paper_key,paper_title:g.paper_title,authors:p.authors||'',year:p.year||null,venue:p.venue||'',dataset_id:d.id,dataset_name:d.name,chemistries:(d.chemistries||[d.chemistry]).filter(Boolean),evidence_level:g.evidence_level,category:s.category,question:s.question,experiment:s.experiment,basis:g.basis,verification:g.verification}));
+  }));
+}
+function filterGapRows(rows, query, category, level){
+  const tokens=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return rows.filter(r=>(!category||r.category===category)&&(!level||r.evidence_level===level)&&tokens.every(t=>[r.paper_title,r.authors,r.year,r.venue,r.dataset_name,r.category,r.question,r.experiment,...r.chemistries,...r.basis.tasks,...r.basis.methods,r.basis.reported_use,r.basis.source_evidence].join(' ').toLowerCase().includes(t)));
+}
+function groupGapRows(rows){
+  const papers=new Map();
+  for(const r of rows){
+    if(!papers.has(r.paper_key))papers.set(r.paper_key,{key:r.paper_key,title:r.paper_title,authors:r.authors,year:r.year,venue:r.venue,source_url:r.basis.source_url,opportunities:new Map()});
+    const p=papers.get(r.paper_key);
+    const k=JSON.stringify([r.category,r.question,r.experiment,r.evidence_level]);
+    if(!p.opportunities.has(k))p.opportunities.set(k,{category:r.category,question:r.question,experiment:r.experiment,evidence_level:r.evidence_level,contexts:[]});
+    const o=p.opportunities.get(k);
+    if(!o.contexts.some(c=>c.dataset_id===r.dataset_id))o.contexts.push(r);
+  }
+  return [...papers.values()].map(p=>({...p,opportunities:[...p.opportunities.values()]})).sort((a,b)=>(b.year||0)-(a.year||0)||a.title.localeCompare(b.title));
+}
+/* GAP_EXPLORER_END */
+function researchGapsView(){
+  const rows=gapRows(results,USES,researchGapCandidates);
+  const allPapers=groupGapRows(rows);
+  const categories=[...new Set(rows.map(r=>r.category))].sort();
+  if(state.gapCategory&&!categories.includes(state.gapCategory))state.gapCategory='';
+  const levels=[...new Set(rows.map(r=>r.evidence_level))].sort();
+  if(state.gapLevel&&!levels.includes(state.gapLevel))state.gapLevel='';
+  const wrap=h('section',{class:'gap-explorer','aria-label':'Research Gaps explorer'});
+  const list=h('div',{class:'gap-explorer-list'});
+  const status=h('p',{class:'gap-explorer-status','aria-live':'polite'});
+  const count=h('span',{});
+  const search=h('input',{type:'search',placeholder:'Search papers, tasks, methods, opportunities…','aria-label':'Search research opportunities',value:state.gapQuery||'',oninput:e=>{state.gapQuery=e.target.value;state.gapPage=1;draw();writeUrl();}});
+  const cat=h('select',{'aria-label':'Filter opportunity category',onchange:e=>{state.gapCategory=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All opportunity categories'),categories.map(c=>h('option',{value:c,selected:c===state.gapCategory},c)));
+  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All evidence levels'),levels.map(l=>h('option',{value:l,selected:l===state.gapLevel},l==='E0'?'E0 — Suggested (unverified)':l)));
+  const exportBtn=h('button',{type:'button',class:'btn',onclick:()=>{
+    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'');
+    if(!selected.length)return;
+    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'Candidate hypotheses only; not verified literature gaps or novel findings. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+    const a=h('a',{href:url,download:'ionsense-research-gap-hypotheses.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }},'Export filtered opportunities');
+  function draw(){
+    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'');
+    const groups=groupGapRows(selected), size=12, maxPage=Math.max(1,Math.ceil(groups.length/size));
+    state.gapPage=Math.min(maxPage,Math.max(1,state.gapPage||1));
+    const first=(state.gapPage-1)*size;
+    const uniqueQuestions=groups.reduce((n,p)=>n+p.opportunities.length,0);
+    status.textContent=`${groups.length} papers · ${uniqueQuestions} grouped candidate questions · ${selected.length} dataset-linked suggestion instances`;
+    exportBtn.disabled=!selected.length;
+    const cards=groups.slice(first,first+size).map(p=>h('article',{class:'gap-paper'},
+      h('div',{class:'gap-paper-head'},http(p.source_url)?extLink(http(p.source_url),p.title,'use-title'):h('h3',{},p.title),h('div',{class:'use-by'},[p.authors,p.year,p.venue].filter(Boolean).join(' · '))),
+      p.opportunities.map(o=>h('div',{class:'gap-opportunity'},h('div',{class:'gap-opportunity-head'},h('strong',{},o.category),h('span',{class:'gap-label'},o.evidence_level+' · suggested')),
+        h('p',{class:'gap-question'},o.question),h('p',{},h('strong',{},'Possible experiment: '),o.experiment),
+        h('details',{class:'gap-contexts'},h('summary',{},`Dataset context and evidence (${o.contexts.length})`),o.contexts.map(c=>h('div',{class:'gap-context'},h('button',{type:'button',class:'link-btn',onclick:()=>{const d=data.find(x=>x.id===c.dataset_id);if(d)openDetail(d,'detail-uses');}},c.dataset_name),h('p',{},h('strong',{},'Catalogue evidence: '),c.basis.source_evidence||'Not recorded'),c.basis.recorded_split?h('p',{},h('strong',{},'Recorded split: '),c.basis.recorded_split):null,c.basis.reported_use?h('p',{},c.basis.reported_use):null))),
+        h('div',{class:'gap-dataset-links'},h('span',{},'Datasets: '),o.contexts.map(c=>h('button',{type:'button',class:'btn',onclick:()=>{const d=data.find(x=>x.id===c.dataset_id);if(d)openDetail(d,'detail-uses');}},c.dataset_name)))))));
+    const pagination=h('div',{class:'gap-pagination'},h('button',{class:'btn',type:'button',disabled:state.gapPage<=1,onclick:()=>{state.gapPage--;draw();status.scrollIntoView({block:'nearest'});}},'Previous'),h('span',{},`Page ${state.gapPage} of ${maxPage}`),h('button',{class:'btn',type:'button',disabled:state.gapPage>=maxPage,onclick:()=>{state.gapPage++;draw();status.scrollIntoView({block:'nearest'});}},'Next'));
+    list.replaceChildren(...(cards.length?[...cards,pagination]:[h('div',{class:'empty'},h('h3',{},'No matching research opportunities'),h('p',{},'Try another research search or category, or clear the dataset filters.'))]));
+  }
+  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Verified gaps',0]];
+  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'E0 = suggested hypothesis, not a confirmed gap, novelty claim or author-documented limitation. Check full papers, later literature, data rights, labels and feasibility before starting an experiment.')),
+    h('div',{class:'gap-explorer-controls'},search,cat,level,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='';state.gapPage=1;search.value='';cat.value='';level.value='';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
+    h('p',{class:'gap-scope'},'Dataset search and filters above also constrain this view. The opportunity search matches paper titles, authors, methods, questions and experiments. Counts are for the selected datasets.'),
+    status,list);
+  draw();
+  return wrap;
+}
+
 function renderResults() {
   const n = results.length;
   const title = $('#results-title');
   title.replaceChildren(plural(n, 'dataset'), ' ', h('span', {}, isFiltered() ? `of ${data.length}` : ''));
   $('#export-manifest').disabled = n === 0;
   document.querySelectorAll('.views button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
-  $('#sort-wrap').hidden = state.view === 'coverage';
+  $('#sort-wrap').hidden = state.view === 'coverage' || state.view === 'gaps';
+  if (state.view === 'gaps') title.replaceChildren('Research Gaps ', h('span', {}, `in ${n} selected resources`));
   const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk : null;
   const view = $('#view');
   view.removeAttribute('aria-busy');
-  if (!n) view.replaceChildren(emptyState());
+  if (state.view === 'gaps') view.replaceChildren(researchGapsView());
+  else if (!n) view.replaceChildren(emptyState());
   else if (state.view === 'table') view.replaceChildren(tableView());
   else if (state.view === 'coverage') view.replaceChildren(coverageView());
   else view.replaceChildren(h('div', { class: 'cards' }, results.map(card)));
@@ -2220,6 +2297,7 @@ function writeUrl() {
     for (const [k, m] of Object.entries(state.mode)) if (m === 'all' && state.sel[k].size) p.set(k + 'Match', 'all');
     if (state.sort !== 'documented') p.set('sort', state.sort);
     if (state.view !== 'cards') p.set('view', state.view);
+    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); if(state.gapLevel) p.set('gapevidence',state.gapLevel); }
     if (state.open) p.set('dataset', state.open);
     if (state.compare.length) p.set('compare', state.compare.join(','));
     if (cmpDlg.open) p.set('panel', 'compare');
@@ -2238,7 +2316,8 @@ function readUrl() {
   if (p.has('knee') && FACET.task.options.includes('Knee onset')) state.sel.task.add('Knee onset');
   for (const k of Object.keys(state.mode)) if (p.get(k + 'Match') === 'all') state.mode[k] = 'all';
   if (['name', 'category', 'documented', 'newest'].includes(p.get('sort'))) state.sort = p.get('sort');
-  if (['cards', 'table', 'coverage'].includes(p.get('view'))) state.view = p.get('view');
+  if (['cards', 'table', 'coverage', 'gaps'].includes(p.get('view'))) state.view = p.get('view');
+  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.get('gapevidence')||''; state.gapPage=1;
   $('#sort').value = state.sort;
   const ids = (p.get('compare') || '').split(',').map(s => s.trim()).filter(Boolean);
   state.compare = [...new Set(ids)].filter(id => data.some(d => d.id === id)).slice(0, COMPARE_MAX);

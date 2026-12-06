@@ -24,3 +24,18 @@ for(const [id,entry] of Object.entries(uses)){
 }
 assert.ok(associations>0);assert.ok(home.includes('researchGapPanel(p,d)'));assert.ok(home.includes('research_gap_candidates:'));
 console.log('Research gap hypotheses: '+associations+' associations; '+keys.size+' unique DOI/title keys. All E0.');
+
+// Explorer grouping, filtering and coverage: exercise the exact browser helpers.
+const explorer=home.split('/* GAP_EXPLORER_START */')[1]?.split('/* GAP_EXPLORER_END */')[0];
+assert.ok(explorer);
+const {gapRows,filterGapRows,groupGapRows}=Function(explorer+'\nreturn {gapRows,filterGapRows,groupGapRows};')();
+const rows=gapRows(records,uses,generate);
+const groups=groupGapRows(rows);
+assert.equal(groups.length,keys.size);
+assert.equal(rows.length,records.reduce((n,d)=>n+(uses[d.id]?.papers||[]).reduce((a,p)=>a+generate(p,d).suggestions.length,0),0));
+assert.equal(filterGapRows(rows,'','','E3').length,0);
+assert.equal(filterGapRows(rows,'no-match-zzzzzz','','').length,0);
+for(const r of rows){assert.ok(filterGapRows([r],'',r.category,'E0').length===1);assert.ok(filterGapRows([r],'','not-an-existing-category','').length===0);}
+assert.ok(groupGapRows([]).length===0);
+assert.ok(home.includes('data-view="gaps"')&&home.includes('researchGapsView()')&&home.includes("'gapq'")&&home.includes('Export filtered opportunities'));
+console.log('Explorer: '+groups.length+' papers; '+rows.length+' dataset-linked suggestions; '+groups.reduce((n,p)=>n+p.opportunities.length,0)+' grouped questions.');
