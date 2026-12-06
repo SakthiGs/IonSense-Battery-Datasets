@@ -30,7 +30,7 @@ The current index contains **109 entries in 9 research categories**. It covers r
 
 ## Research Gap Intelligence (E0 hypotheses)
 
-Expand **Research Gap Intelligence** below any paper in a dataset's **Used in research** section. IonSense proposes task- and method-aware research questions and possible experiments using existing catalogue metadata. The research manifest also exports these suggestions. They are **not verified literature gaps or claims of novelty**; check full papers and later literature, source access, labels and feasibility before pursuing them. See the [evidence policy](docs/RESEARCH_GAP_METHOD.md).
+Open the [Research Gaps explorer](https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps#results) to search candidate questions by paper, task, method or category and export matching opportunities. Alternatively, expand **Research Gap Intelligence** below any paper in a dataset's **Used in research** section. IonSense proposes task- and method-aware research questions and possible experiments using existing catalogue metadata. The research manifest also exports these suggestions. They are **not verified literature gaps or claims of novelty**; check full papers and later literature, source access, labels and feasibility before pursuing them. See the [evidence policy](docs/RESEARCH_GAP_METHOD.md).
 
 ## Data Readiness Passports (initial metadata-only snapshot)
 
