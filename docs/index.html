@@ -3821,6 +3821,101 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Confirms article identity; detailed experiment and data availability require full-text audit."
       }
     ]
+  },
+  "10.3390/wevj17010055": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
+    "already_done": "The catalogue identifies a review reusing the group's LCO cycling experiment for deformation-based SOC estimation, differential expansion diagnostics and ageing-model validation.",
+    "rationale": "Reusing the same experiment does not provide independent validation. A useful extension concerns sensitivity to ageing-dependent deformation baselines rather than proposing deformation-based SOC estimation again.",
+    "category": "Deformation baseline drift",
+    "question": "How does ageing-dependent baseline drift affect deformation-based SOC estimation when calibration is frozen at earlier cycles?",
+    "experiment": "Reproduce the published estimation method after verifying its equations. Compare initial-only calibration, periodically recalibrated mechanical models and electrical-only baselines on identical chronological windows. Count calibration measurements and evaluate later reference cycles separately; if additional cells exist, hold them out completely.",
+    "prerequisites": "Synchronized deformation, current, voltage and reference SOC records, temperature and fixture information. Verify whether raw records cover all relevant figures. Reuse of the same cell across papers is not independent validation.",
+    "success_criterion": "Report SOC MAE in percentage points, drift with ageing, calibration burden and worst-window error. Reject an adaptive-calibration benefit if matched electrical or fixed-baseline models perform comparably.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.3390/wevj17010055",
+        "locator": "Catalogue evidence: Section 2.2; Figures 3, 5, 6, 10",
+        "finding": "Existing catalogue reports this study scope; independently verify the cited material before undertaking the proposed experiment."
+      }
+    ]
+  },
+  "10.1039/d5ta09520d": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
+    "already_done": "The catalogue describes measured coulombic efficiency across SOC, charge rate and health, followed by optimization and comparison with conventional charging.",
+    "rationale": "The proposed direction is not another unconstrained charging optimizer. It is an offline audit of efficiency-estimation uncertainty and sensitivity of published model predictions to calibration data.",
+    "category": "Efficiency model calibration reliability",
+    "question": "How sensitive are predicted health-related outcomes to the choice and quantity of coulombic-efficiency calibration measurements?",
+    "experiment": "Use only existing measurements and published charging profiles. Reproduce the reported regression models where data permit; compare linear and Gaussian-process estimates using disjoint experimental groups, repeated calibration subsets and matched feature inputs. Evaluate prediction intervals and residuals on withheld measurements; do not generate or recommend new charging settings.",
+    "prerequisites": "Raw efficiency measurements, instrumentation uncertainty, cell identity, SOC/rate/health metadata and published model settings. Distinguish model predictions from observed ageing outcomes; do not extrapolate outside tested conditions.",
+    "success_criterion": "Report efficiency prediction error, calibration coverage, uncertainty sensitivity and discrepancies between published predictions and observed outcomes where paired data exist. No operational charging or safety recommendations from retrospective estimates.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1039/D5TA09520D",
+        "locator": "Catalogue evidence: article abstract and dataset protocol reference",
+        "finding": "Existing catalogue reports this study scope; independently verify the cited material before undertaking the proposed experiment."
+      }
+    ]
+  },
+  "10.1016/j.jpowsour.2022.232498": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
+    "already_done": "The catalogue identifies commercial NCA/silicon-graphite cell ageing measurements under calendar and cycling conditions, cited by subsequent modelling studies.",
+    "rationale": "The original paper was not accessible in the catalogue audit. Treat the proposed comparison as a conditional dataset-quality research question, not an asserted omission by the authors.",
+    "category": "Calendar and cycling label harmonization",
+    "question": "How much does the definition and timing of reference-capacity measurements affect comparison of degradation trajectories across ageing protocols?",
+    "experiment": "First inspect original methods and data dictionary. Inventory reference-test conditions, timestamps and capacity normalization. Compare trajectories using only compatible observed reference tests and contrast with naive pooling as a retrospective sensitivity analysis. Use cell-level grouping and do not infer additive ageing mechanisms from separate cohorts.",
+    "prerequisites": "Original paper and raw records, cell identifiers, reference-test protocols, storage and cycling metadata. If incompatible reference tests cannot be harmonized without extrapolation, report separate cohorts.",
+    "success_criterion": "Report eligible cells, reference-test discrepancies, uncertainty in normalized capacity and changes in descriptive model errors. If metadata are insufficient, stop at a provenance audit.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1016/j.jpowsour.2022.232498",
+        "locator": "Catalogue evidence: secondary citations; original full text not inspected",
+        "finding": "Existing catalogue reports this study scope; independently verify the cited material before undertaking the proposed experiment."
+      }
+    ]
+  },
+  "physics-based modeling of cyclic and calendar aging of libs with si-gr composite anodes": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
+    "already_done": "The catalogue describes a physics-based model separating SEI growth from silicon-specific ageing effects and evaluated on calendar and cyclic ageing records.",
+    "rationale": "Mechanism separation is already the model's stated purpose. Assess practical parameter identifiability and uncertainty rather than proposing another mechanism decomposition as novel.",
+    "category": "Practical parameter identifiability",
+    "question": "Can the fitted model's degradation contributions be distinguished reliably using the available reference measurements, or do multiple parameter sets explain the same trajectories?",
+    "experiment": "After reproducing the published model and objective, use multi-start fitting, parameter-profile analysis and sensitivity calculations on training conditions. Compare total-capacity prediction and inferred mechanism contributions for near-equivalent parameter sets on held-out conditions. Add independently measured diagnostic observables only if present in the released records.",
+    "prerequisites": "Published equations, bounds, initial conditions, model code or faithful implementation and measurement uncertainty. Verify which degradation observables are independently measured. Simulation agreement does not establish physical mechanism truth.",
+    "success_criterion": "Report held-out capacity errors, parameter uncertainty, contribution variability and objective profiles. Reject unique mechanism attribution if several admissible parameter sets fit observations equally well.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2604.26545",
+        "locator": "Catalogue evidence: Section II A and Table I",
+        "finding": "Existing catalogue reports this study scope; independently verify the cited material before undertaking the proposed experiment."
+      }
+    ]
+  },
+  "10.1016/j.dib.2024.110227": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
+    "already_done": "The data article is catalogued as describing 54 module tests on four parallel-connected cells and single-cell characterization of 39 cells.",
+    "rationale": "A factorial design does not automatically imply independent observations. A useful benchmark question is how reuse of constituent cells and grouping affects uncertainty in imbalance estimates.",
+    "category": "Parallel module benchmark independence",
+    "question": "How sensitive are retrospective imbalance prediction errors to grouping by constituent cell identity rather than randomly splitting module tests?",
+    "experiment": "Audit the data dictionary and reconstruct module-to-cell membership where available. Compare random test-level splits with cell-disjoint or connected-component grouping of shared constituents, using identical simple regression baselines and measured inputs. Report infeasibility if all tests share connected cell groups; no new module construction or experiments.",
+    "prerequisites": "Module and constituent identifiers, measured outcomes, factor definitions and independent group counts. Verify the catalogue's test counts against the article before quantitative analysis.",
+    "success_criterion": "Report independent group counts, prediction error, uncertainty and split feasibility. Reject generalization claims based on random splitting if shared-cell grouping substantially changes performance.",
+    "sources": [
+      {
+        "url": "https://wrap.warwick.ac.uk/183745/",
+        "locator": "Catalogue evidence: Experimental design, materials and methods",
+        "finding": "Existing catalogue reports this study scope; independently verify the cited material before undertaking the proposed experiment."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){
