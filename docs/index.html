@@ -575,6 +575,22 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
 }
+
+/* Distinct violet accent for Research Gaps, separate from the green dataset UI. */
+:root{--gap-ink:#5b21b6;--gap-soft:#f3e8ff;--gap-line:#a78bfa;--gap-action:#6d28d9;--gap-action-hover:#5b21b6;--gap-on-action:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gap-ink:#c4b5fd;--gap-soft:#2b2040;--gap-line:#8b5cf6;--gap-action:#c4b5fd;--gap-action-hover:#ddd6fe;--gap-on-action:#22143b}}
+:root[data-theme="dark"]{--gap-ink:#c4b5fd;--gap-soft:#2b2040;--gap-line:#8b5cf6;--gap-action:#c4b5fd;--gap-action-hover:#ddd6fe;--gap-on-action:#22143b}
+.gap-nav{color:var(--gap-ink);background:var(--gap-soft);font-weight:700}
+.gap-nav:hover{color:var(--gap-ink);background:var(--gap-soft);text-decoration:underline}
+.gap-entry .btn.primary{background:var(--gap-action);border-color:var(--gap-action);color:var(--gap-on-action)}
+.gap-entry .btn.primary:hover{background:var(--gap-action-hover);border-color:var(--gap-action-hover);color:var(--gap-on-action)}
+.views button[data-view="gaps"]{color:var(--gap-ink);background:var(--gap-soft);font-weight:700}
+.views button[data-view="gaps"][aria-pressed="true"]{background:var(--gap-action);color:var(--gap-on-action)}
+.gap-hero h3,.gap-panel summary,.gap-opportunity-head strong,.gap-list li>strong{color:var(--gap-ink)}
+.gap-hero,.gap-panel{border-color:var(--gap-line)}
+.gap-panel{background:var(--gap-soft)}
+.gap-nav:focus-visible,.gap-entry .btn:focus-visible,.views button[data-view="gaps"]:focus-visible,.gap-panel summary:focus-visible{outline-color:var(--gap-ink)}
+
 </style>
 </head>
 <body>
