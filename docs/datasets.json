@@ -4361,5 +4361,375 @@
     "access_status": "not_checked",
     "chemistries": [],
     "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "kit-electrolyte-5035",
+    "name": "KIT/Jülich Electrolyte Conductivity — 5,035 Experiments",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "KIT / Forschungszentrum Jülich",
+    "scale": "5,035 experiments",
+    "description": "Measured conductivity of lithium-ion electrolyte formulations at various temperatures.",
+    "url": "https://zenodo.org/records/7244939",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Ionic conductivity",
+      "Temperature"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "mit-polymer-electrolyte-discovery",
+    "name": "MIT Autonomous Polymer Electrolyte Discovery",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "MIT",
+    "scale": "CSV · 77.7 kB",
+    "description": "Experimental ionic conductivities of polycaprolactone formulations with varied salts, concentrations and temperatures.",
+    "url": "https://zenodo.org/records/16741235",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Ionic conductivity",
+      "Temperature"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "digibat-discovery-benchmark",
+    "name": "DIGIBAT Discovery Benchmark",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Multiple / mixed",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Imperial College London",
+    "scale": "Approximately 250 coin cells",
+    "description": "Automated cell assembly benchmark spanning cathode, anode and electrolyte chemistries.",
+    "url": "https://zenodo.org/records/20532539",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "aurora-robotic-battery-data",
+    "name": "Aurora Autonomous Robotic Battery Materials Platform",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Empa",
+    "scale": "Cell count not verified",
+    "description": "Battery assembly and cycling data produced by the Aurora robotic platform.",
+    "url": "https://zenodo.org/records/15481956",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Cycling"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "printed-electrode-quality-images",
+    "name": "Printed Electrode Surface Quality Images",
+    "category": "Battery Imaging",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo / Nyabadza",
+    "scale": "Three electrode materials",
+    "description": "Optical images of screen-printed tin, zinc and titanium electrodes grouped by surface-quality class.",
+    "url": "https://zenodo.org/records/18500397",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Optical images",
+      "Quality labels"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "sulfide-solid-state-regulators",
+    "name": "Sulfide Solid-State Electrolyte Interfacial Regulators",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Experimental and computational data",
+    "description": "Supporting data for a study of molecular interfacial regulators in sulfide solid-state electrolytes.",
+    "url": "https://zenodo.org/records/20680739",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "sodium-solid-state-interlayers",
+    "name": "Anode-Free Sodium Solid-State Interlayer Measurements",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Sodium-ion",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Scale not verified",
+    "description": "Impedance, microscopy and conductivity measurements accompanying research on carbonaceous interlayers.",
+    "url": "https://zenodo.org/records/18786491",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "EIS",
+      "Microscopy",
+      "Conductivity"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "thermal-electrochemical-parameterisation",
+    "name": "Thermal–Electrochemical Battery Parameterisation",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Parameter tables",
+    "description": "Measured or derived transport and thermal parameters as functions of lithium concentration and temperature.",
+    "url": "https://zenodo.org/records/5171874",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Diffusivity",
+      "Thermal conductivity",
+      "Specific heat"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "dry-coating-nmc-extrusion",
+    "name": "Industrial Dry Coating of NMC Electrodes",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "NMC",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Supporting data and notebook",
+    "description": "Data for industrial dry coating by extrusion mixing, including impedance analysis for electrode tortuosity.",
+    "url": "https://zenodo.org/records/18154015",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Impedance"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "NMC"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "ev-weld-quality-images",
+    "name": "EV Battery Weld Surface Defect Images",
+    "category": "Battery Imaging",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Scale not verified",
+    "description": "Two-dimensional images for visual weld-quality classification.",
+    "url": "https://zenodo.org/records/14025630",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Optical images",
+      "Defect labels"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "separator-quality-control-data",
+    "name": "Battery Separator Quality Control — Example Data",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Example dataset",
+    "description": "Supporting example data for separator quality-control research; not a full cell ageing cohort.",
+    "url": "https://zenodo.org/records/5665584",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "futuram-battery-compositions",
+    "name": "FutuRaM Battery Material Composition Data",
+    "category": "Second-Life & Recycling",
+    "chemistry": "Multiple / mixed",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "FutuRaM",
+    "scale": "Composition tables",
+    "description": "Battery composition by type, chemistry, component, material and element; not cycling data.",
+    "url": "https://zenodo.org/records/19957568",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [
+      "Material composition"
+    ],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "na-storage-solvent-cointercalation",
+    "name": "Sodium Storage and Solvent Co-Intercalation",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Sodium-ion",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Helmholtz Institute Ulm",
+    "scale": "179.7 MB archive",
+    "description": "Experimental supporting data for a study of electrolyte confinement and sodium storage.",
+    "url": "https://zenodo.org/records/20728620",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "alkali-metal-electrolyte-response",
+    "name": "Alkali Metal Electrochemical Response in Liquid Electrolytes",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Scale not verified",
+    "description": "Supporting dataset for a study of electrochemical response at alkali-metal/electrolyte interfaces.",
+    "url": "https://zenodo.org/records/17737547",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "dielectrophoretic-electrode-sorting",
+    "name": "Electrode Material Sorting by Dielectrophoresis",
+    "category": "Second-Life & Recycling",
+    "chemistry": "Unspecified",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "Supporting files",
+    "description": "Repository accompanying research on sorting lithium-ion battery electrode materials.",
+    "url": "https://zenodo.org/records/7593873",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [],
+    "chemistry_review_status": "not_checked"
+  },
+  {
+    "id": "lco-available-power-measurements",
+    "name": "LCO Pouch Cell Available Power Measurements",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "LCO",
+    "tasks": [
+      "Other research"
+    ],
+    "source": "Zenodo",
+    "scale": "6.8 Ah pouch cell",
+    "description": "Experimental dataset for available-power characterization of a lithium-ion pouch cell.",
+    "url": "https://zenodo.org/records/12543440",
+    "paper": "",
+    "access": "Open landing page",
+    "signals": [],
+    "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
+    "source_type": "data_repository",
+    "access_status": "not_checked",
+    "chemistries": [
+      "LCO"
+    ],
+    "chemistry_review_status": "not_checked"
   }
 ]
