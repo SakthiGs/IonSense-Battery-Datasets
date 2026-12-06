@@ -2781,6 +2781,151 @@ const REVIEWED_RESEARCH_GAPS = {
         "finding": "Related work addresses sample size required for cell-to-cell degradation variability estimates."
       }
     ]
+  },
+  "10.1038/s41560-024-01620-9": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Published article indexed text on field capacity tests and current-offset estimation; original repository metadata and related dissertation abstract. Full publisher HTML was inaccessible and raw records not audited.",
+    "already_done": "Figgener et al. estimate usable capacity from operational measurements of 21 home storage systems, validating against periodic field capacity tests. They explicitly distinguish usable capacity from cell-level health and report a systematic difference between field-test values and estimated trends in the LFP system group. The method already accounts for current measurement offset.",
+    "rationale": "Field capacity estimation and current-offset correction are already contributions. Investigate whether systematic disagreement depends on the availability and timing of operational observations and on the distinction between usable system capacity and cell-level reference capacity.",
+    "category": "Seasonal capacity-estimation availability",
+    "question": "How stable are usable-capacity estimates and their agreement with periodic field tests when only a fixed recent observation window is available across seasons?",
+    "experiment": "Reproduce the published estimator after checking its full optimization and filtering rules. Freeze system-specific settings using permitted historical data, then evaluate rolling observation windows of prespecified durations ending before each reference test. Compare the original estimator, a simpler offset-corrected charge-integration baseline where applicable, and a conservative no-estimate policy. Report results by system type and season and hold out complete systems when fitting any shared calibration. Do not treat repeated observations as independent systems.",
+    "prerequisites": "Original timestamped system current, voltage, power and temperature records; field-test dates and usable capacity values; known BMS configuration where available. Confirm that the published measurements permit each comparator. Do not equate pack housing temperature with cell temperature, or usable capacity with intrinsic cell SOH.",
+    "success_criterion": "Report agreement error in Ah or percentage points, estimate availability, confidence widths where supported and system-level uncertainty. Reject a short-window reliability claim if apparent improvements arise from selective exclusions or systematic disagreement increases for held-out system types. No claim of intrinsic cell degradation without independent cell reference measurements.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41560-024-01620-9",
+        "locator": "Abstract, results on field capacity tests, Methods on offset-corrected coulomb counting",
+        "finding": "Original estimation and reference validation are established; indexed results identify differences for M_LFP systems."
+      },
+      {
+        "url": "https://zenodo.org/records/12091223",
+        "locator": "Dataset description",
+        "finding": "Published measurements are system-level current, voltage, power and housing/room temperature."
+      },
+      {
+        "url": "https://publications.rwth-aachen.de/record/996641",
+        "locator": "Dissertation abstract",
+        "finding": "Related work already estimates operational capacity and internal resistance from the same home-storage cohort."
+      }
+    ]
+  },
+  "10.1038/s41467-024-54454-0": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original publisher and PMC indexed abstract and latent-space scaling method; public repository description and later PulseBat preprint abstract. Full article access blocked; code and raw records not audited.",
+    "already_done": "The study develops generative augmentation for SOH of retired cells under varying retirement SOC, using pulse observations across multiple cell designs and chemistries. The indexed scaling method uses source and target SOC-distribution means and prior knowledge of retirement conditions. Later PulseBat work expands the range of pulse measurements and diagnostic tasks.",
+    "rationale": "Generating synthetic retirement conditions is already the original contribution. A deployment-relevant extension is to quantify the information budget for estimating the target SOC distribution; a target-batch distribution is not necessarily available when a single retired cell arrives.",
+    "category": "Target-distribution information budget",
+    "question": "How does the generative estimator perform when the target SOC distribution is unknown, or estimated from only a small independent arrival batch?",
+    "experiment": "Reproduce the latent scaling and SOH estimator with the published protocol as a reference. Before any augmentation, split by physical cell and where feasible retirement source. Compare source-only scaling, scaling estimated from independent unlabelled target batches of prespecified sizes, and the original target-distribution protocol with its information assumptions stated explicitly. Include matched non-generative regression and simple training-only resampling baselines. Test only measured held-out cells, never synthetic test samples. Verify whether expanded PulseBat overlaps the original physical cells before calling it external.",
+    "prerequisites": "Physical-cell IDs across SOC levels, independent reference capacity, recorded or independently estimated SOC, chemistry and retirement provenance. Exact latent scaling and adaptation details must be retrieved before reproduction. If target SOC cannot be observed operationally, label known-SOC evaluation as an oracle case.",
+    "success_criterion": "Report per-cell SOH MAE, worst-retirement-group error, performance versus target-batch size and uncertainty across independent cells. Reject a single-cell deployment claim if benefits require privileged target-distribution knowledge or disappear against simpler matched baselines.",
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41467-024-54454-0",
+        "locator": "Abstract and indexed latent-space scaling method",
+        "finding": "Generative augmentation is established; target and source SOC-distribution means enter the scaling matrix."
+      },
+      {
+        "url": "https://github.com/terencetaothucb/Pulse-Voltage-Response-Generation",
+        "locator": "README: dataset and pulse preprocessing",
+        "finding": "The released implementation describes repeated SOC-level pulse measurements; physical identity must govern evaluation."
+      },
+      {
+        "url": "https://arxiv.org/abs/2502.16848",
+        "locator": "Abstract",
+        "finding": "Expanded PulseBat already covers varied pulse widths, magnitudes, SOC and health conditions."
+      }
+    ]
+  },
+  "10.1002/batt.202000160": {
+    "evidence_level": "E2",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full HTML Results, Discussion and Conclusions; targeted subsequent articles on coupled aging and degradation path prediction. No data downloads or model reproduction.",
+    "already_done": "Raj et al. compare four NCA/graphite aging groups with equal calendar-to-cycle exposure ratios but differing scheduling and cycling rates. They observe more pronounced path dependence at C/2 than C/4 and investigate capacity, resistance and electrode-sensitive diagnostic features. Subsequent research already models coupled calendar/cycle aging and predicts degradation paths under dynamic sequences.",
+    "rationale": "Path-dependent aging and order-aware models already exist. A meaningful comparative study is whether a compact history representation is adequate to capture the documented interaction between scheduling and cycling rate, rather than assuming that a more complex sequence model is necessary.",
+    "category": "History representation adequacy",
+    "question": "Which minimum history descriptors retain predictive information about both capacity and resistance under different aging schedules, beyond cumulative time and throughput?",
+    "experiment": "Reconstruct chronological aging blocks and reference measurements from the released data. Compare a cumulative-exposure baseline, a compact history model including observed block duration and a reproducible coupled-aging comparator, using equal fitting budgets and fixed forecast horizons. Evaluate held-out groups and rates separately. The original four groups are suitable for a pilot and cannot alone establish general sequence-model superiority; seek an independent compatible mixed-aging dataset before broader claims.",
+    "prerequisites": "Original per-cell exposure logs, reference capacity and resistance measurements at comparable conditions, group identifiers and complete elapsed-time information. Check whether diagnostics alter exposure. Do not use future block histories unless evaluating a separately defined known-schedule forecast.",
+    "success_criterion": "Report held-out capacity and resistance errors, complexity and parameter sensitivity. Reject compact-history sufficiency if accuracy degrades materially relative to a matched coupled-aging model. With very few independent schedules, report descriptive results and uncertainty rather than strong generalization claims.",
+    "sources": [
+      {
+        "url": "https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/batt.202000160",
+        "locator": "Sections 3–5; Figs. 2 and 8",
+        "finding": "Original group comparisons show rate-dependent scheduling effects on capacity and resistance."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.jpowsour.2025.238754",
+        "locator": "Article abstract",
+        "finding": "Subsequent semi-empirical models already quantify coupling between cycling and calendar aging."
+      },
+      {
+        "url": "https://pubs.rsc.org/en/content/articlehtml/2025/ee/d4ee04787g",
+        "locator": "Abstract and framework overview",
+        "finding": "Degradation-path prediction under dynamic operating sequences is already investigated."
+      }
+    ]
+  },
+  "10.1149/1945-7111/abae37": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original indexed abstract and figure-caption text; Sandia institutional summary and follow-up temperature-dependent characterization article. Full original HTML unavailable; raw data not audited.",
+    "already_done": "Preger et al. compare LFP, NCA and NMC commercial cells across cycling conditions, reporting capacity retention, cumulative discharge energy and round-trip efficiency. The original figure caption explicitly notes extrapolation of equivalent full cycles for cells not yet at the 80% capacity threshold. Later Sandia characterization examines temperature-dependent mechanisms in NMC and NCA cells.",
+    "rationale": "Energy-throughput comparisons and chemistry-specific aging are already reported. A valuable replication is to assess whether condition rankings are robust to explicitly retaining incomplete tests and to changing the comparison metric, without counting extrapolated endpoints as measured outcomes.",
+    "category": "Energy-service ranking sensitivity",
+    "question": "How sensitive are rankings of tested cell types and conditions to incomplete lifetime observations and the choice of capacity, elapsed time or cumulative delivered energy as service metric?",
+    "experiment": "Freeze the original dataset version and reconstruct the observed capacity-threshold crossings and last recorded times. Replicate the published rankings with extrapolated endpoints clearly marked, then compare observed-only summaries and right-censor-aware time-to-threshold analysis. Independently compare measured cumulative energy at a common supported time or cycle horizon. Restrict cross-chemistry comparisons to actually shared test conditions; do not impute untested conditions or convert nominal chemistry into a causal variable.",
+    "prerequisites": "Cell IDs, actual cycling histories, discharge energy, reference capacity and termination reason. Verify whether unfinished tests have subsequently been extended and use version-consistent labels. Chemistry may be confounded with cell design and manufacturer.",
+    "success_criterion": "Report condition-rank changes, censoring counts, uncertainty and sensitivity to service horizon. Reject universal chemistry rankings if order changes substantially across metrics or supported conditions. A threshold not reached during observation is not a measured lifetime.",
+    "sources": [
+      {
+        "url": "https://doi.org/10.1149/1945-7111/abae37",
+        "locator": "Abstract and figure caption for equivalent full cycle count and cumulative discharge energy at 80% capacity",
+        "finding": "Original energy/efficiency metrics and explicit extrapolation of incomplete lifetime observations."
+      },
+      {
+        "url": "https://www.osti.gov/biblio/1650174",
+        "locator": "Institutional abstract",
+        "finding": "Confirms substantial dependence of service life on cycling conditions within commercial operating bounds."
+      },
+      {
+        "url": "https://doi.org/10.1149/1945-7111/ad1450",
+        "locator": "Abstract and introduction",
+        "finding": "Later study examines temperature-dependent degradation mechanisms in commercial NMC and NCA cells."
+      }
+    ]
+  },
+  "10.1038/s41597-023-02180-5": {
+    "evidence_level": "E1",
+    "reviewed_on": "2026-12-06",
+    "review_scope": "Original full-text Methods, Table 2, Data Records and Technical Validation; targeted 2026 cell-held-out and multi-constraint EOL studies. No raw-data audit.",
+    "already_done": "The eVTOL dataset records mission-cycle voltage, current, energy and temperature with reference tests every 50 missions. The authors explicitly use mission-specific voltage/temperature termination criteria, so end-of-test capacities differ across cells. Later work already benchmarks leakage-safe mission-phase SOH/RUL and develops multi-constraint end-of-life prediction.",
+    "rationale": "Multi-constraint EOL and causal mission forecasting are already researched. A focused benchmark audit should quantify disagreement between capacity-threshold labels and actual recorded mission-test termination, rather than treating either as a universal proxy for the other.",
+    "category": "Mission endpoint label concordance",
+    "question": "How does the choice of capacity-based versus recorded mission-performance endpoint affect remaining-life prediction errors and apparent model ranking on the published eVTOL cell cohort?",
+    "experiment": "Use only archived records. Build a cell-level endpoint ledger from the original protocol and documented tester incidents; distinguish actual test termination, capacity-threshold crossing between periodic RPTs, and incomplete or ambiguous records. At prespecified early mission cutoffs, compare a simple trajectory baseline and the published mission-phase benchmark where reproducible under each endpoint definition, using complete held-out cells and identical causal features. Treat unobserved capacity crossings as censored or interval-censored rather than invented exact events. Compare with the later multi-constraint framework conceptually or experimentally only if its data and methods are compatible.",
+    "prerequisites": "Original mission/segment data, RPT capacity dates, documented termination reasons and known data-quality incidents. A stopped or interrupted log alone is not proof of mission-performance failure. No extrapolation from laboratory cells to aircraft airworthiness.",
+    "success_criterion": "Report endpoint agreement, usable label counts, endpoint-specific RUL errors and uncertainty grouped by cell/profile. Reject a model-independent ranking if it changes materially with the endpoint definition. Do not use the resulting models to certify flight safety or operational dispatch.",
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10238407/",
+        "locator": "Methods, Table 2, Data Records, Technical Validation and known issues",
+        "finding": "Explicit mission termination criteria differ from conventional capacity thresholds; periodic reference tests and data incidents are documented."
+      },
+      {
+        "url": "https://www.mdpi.com/2313-0105/12/9/322",
+        "locator": "Abstract",
+        "finding": "A subsequent cell-held-out mission-phase benchmark already examines threshold-based RUL."
+      },
+      {
+        "url": "https://doi.org/10.1016/j.est.2025.120162",
+        "locator": "Abstract",
+        "finding": "Multi-constraint eVTOL EOL prediction is already studied, so the proposed work is an endpoint-comparability audit, not a novelty claim."
+      }
+    ]
   }
 };
 function researchGapCandidates(p,d){

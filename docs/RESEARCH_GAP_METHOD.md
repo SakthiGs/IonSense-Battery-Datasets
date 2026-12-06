@@ -41,3 +41,7 @@ Five source-reviewed directions: incomplete-follow-up sensitivity in the Stanfor
 ### Batch 8 — 6 December 2026
 
 Five source-reviewed directions: BatteryLife censor-aware benchmark comparability, EVBattery vehicle-level observation budgets, ARCANA public-data transfer reproducibility, independent-cell calibration budgets, and within-batch early degradation ranking. Three E2 and two E1; source scope explicitly identifies preprint versions and indexed transcription, with visual PDF checks for ARCANA and Roman et al. No raw-data audit, experimental validation or exhaustive novelty search. Thirty-nine distinct paper records now have source-reviewed directions.
+
+### Batch 9 — 6 December 2026
+
+Five source-reviewed directions: seasonal home-storage capacity-estimation availability, retirement SOC distribution information budgets for generative learning, adequacy of compact aging-history representations, energy-service ranking sensitivity to incomplete observations, and eVTOL mission versus capacity endpoint concordance. Three E2 and two E1. Original full text where accessible, indexed article excerpts otherwise; blocked full text explicitly recorded. Subsequent coupled-aging and eVTOL multi-constraint work acknowledged. Forty-four distinct paper records now have source-reviewed directions. No raw-data audits, experiments or exhaustive novelty search.
