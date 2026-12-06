@@ -38,7 +38,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41560-024-01620-9",
       "note": "Nature Energy paper groups the 21 systems by cathode: LMO (blended with NMC), NMC and LFP."
-    }
+    },
+    "research_tags": [
+      "Charging & energy",
+      "Real-world data"
+    ]
   },
   {
     "id": "field-28-lfp",
@@ -78,7 +82,11 @@
       "status": "source_verified",
       "url": "https://zenodo.org/records/13715694",
       "note": "Zenodo record: lithium iron phosphate (LFP) battery systems."
-    }
+    },
+    "research_tags": [
+      "Manufacturing",
+      "Real-world data"
+    ]
   },
   {
     "id": "lithium-ion-battery-aging-dataset-based-on-ev-real-driving-profiles",
@@ -116,7 +124,13 @@
       "status": "source_verified",
       "url": "https://onorilab.stanford.edu/products/code-and-data-set",
       "note": "Onori Lab data page lists the chemistry as NMC; papers using the data describe INR21700-M50T NMC / graphite-silicon cells."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Emerging technology",
+      "Real-world data"
+    ]
   },
   {
     "id": "tsinghua-ev",
@@ -148,7 +162,10 @@
       "status": "not_checked",
       "url": "https://data.mendeley.com/datasets/mcsh4hnb8b/1",
       "note": "Not yet checked: the data page could not be opened."
-    }
+    },
+    "research_tags": [
+      "Real-world data"
+    ]
   },
   {
     "id": "predicting-battery-end-of-life-from-solar-off-grid-field-data",
@@ -176,6 +193,9 @@
     "chemistry_review_status": "catalogue_label_not_independently_verified",
     "application_domains": [
       "Stationary energy storage"
+    ],
+    "research_tags": [
+      "Real-world data"
     ]
   },
   {
@@ -207,7 +227,11 @@
       "status": "not_stated",
       "url": "https://www.nature.com/articles/s41560-024-01602-x",
       "note": "Checked: the paper does not state the trucks' battery chemistry. The public files hold emission and cost results; raw operating data is available on request."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Real-world data"
+    ]
   },
   {
     "id": "onroad-capacity",
@@ -240,7 +264,12 @@
       "status": "not_stated",
       "url": "https://github.com/shiyunliu-battery/battery-charging-data-of-on-road-electric-vehicles",
       "note": "Checked: the repository README does not state the chemistry."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Real-world data"
+    ]
   },
   {
     "id": "synthetic-duty-cycles-from-real-world-autonomous-ev-driving",
@@ -272,7 +301,11 @@
       "status": "not_stated",
       "url": "https://purl.stanford.edu/ky011nj6376",
       "note": "Checked: the data record mentions 31 cycled cells but not their chemistry."
-    }
+    },
+    "research_tags": [
+      "Real-world data",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "online-fault-zenodo",
@@ -304,7 +337,10 @@
       "status": "not_stated",
       "url": "https://zenodo.org/records/10656500",
       "note": "Checked: the data record covers 515 vehicles from three anonymised battery makers but does not state the chemistry."
-    }
+    },
+    "research_tags": [
+      "Safety"
+    ]
   },
   {
     "id": "bev-energy-kuleuven",
@@ -337,7 +373,11 @@
       "status": "not_checked",
       "url": "https://rdr.kuleuven.be/dataset.xhtml?persistentId=doi:10.48804/8KPDTW",
       "note": "Not yet checked: the data page could not be opened."
-    }
+    },
+    "research_tags": [
+      "Charging & energy",
+      "Real-world data"
+    ]
   },
   {
     "id": "electric-vehicle-usage-data-set-for-battery-aging-studies",
@@ -374,12 +414,17 @@
       "status": "inferred_related_source",
       "url": "https://portal.fis.tum.de/en/publications/understanding-lithium-ion-battery-degradation-in-vehicle-applicat/",
       "note": "The dataset page does not state the chemistry. It was previously listed as LFP, but the vehicles carry the 58 kWh pack that TUM's ID.3 cell study (Schreiber et al. 2025) describes as NMC/graphite."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Real-world data"
+    ]
   },
   {
     "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
     "name": "Second-Life Lithium-Ion Battery Aging Dataset Based on Grid Storage Cycling",
-    "category": "Lab Aging & Degradation",
+    "category": "Second-Life & Recycling",
     "chemistry": "NMC",
     "tasks": [
       "Degradation analysis"
@@ -411,12 +456,17 @@
       "status": "source_verified",
       "url": "https://doaj.org/article/3db6f545f0f94ff2b4e82e4a8f9d8a0c",
       "note": "Data in Brief abstract: INR21700-M50T cells with NMC cathodes and graphite/silicon anodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "formation-tri",
     "name": "Battery Formation and Structured Aging Cycling Data",
-    "category": "Lab Aging & Degradation",
+    "category": "Battery Manufacturing",
     "chemistry": "Not stated by source",
     "tasks": [
       "Cycle life",
@@ -443,7 +493,11 @@
       "status": "not_stated",
       "url": "https://www.tri.global/research/data-driven-analysis-battery-formation-reveals-role-electrode-utilization-extending-cycle",
       "note": "Checked: the data page and summary do not state the chemistry."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Manufacturing"
+    ]
   },
   {
     "id": "full-factorial-doe-dataset-for-parallel-connected-lithium-ion-cells",
@@ -481,12 +535,15 @@
     "application_domains": [],
     "license": "CC BY 4.0",
     "chemistry_evidence_url": "https://wrap.warwick.ac.uk/183745/1/1-s2.0-S2352340924001987-main.pdf",
-    "chemistry_verification": "source_verified"
+    "chemistry_verification": "source_verified",
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "experimental-data-galvanostatic-discharge-at-different-c-rates-and-temperatures",
     "name": "Experimental Data — Galvanostatic Discharge at Different C-Rates and Temperatures",
-    "category": "Lab Aging & Degradation",
+    "category": "Electrochemical Characterisation",
     "chemistry": "Multiple / mixed",
     "tasks": [
       "Degradation analysis"
@@ -519,12 +576,16 @@
       "status": "source_verified",
       "url": "https://doaj.org/article/68b752677dc84eed99dac571bdddf4d4",
       "note": "Data in Brief article: NCA (Panasonic NCR18650B), NMC (LG INR21700-M50) and LFP (A123 ANR26650m1-B) cells."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Electrochemical characterisation"
+    ]
   },
   {
     "id": "increasing-generalization-capability-of-battery-health-estimation-continual-learning",
     "name": "Increasing Generalization Capability of Battery Health Estimation — Continual Learning",
-    "category": "Lab Aging & Degradation",
+    "category": "State Estimation & Health Monitoring",
     "chemistry": "Not stated by source",
     "tasks": [
       "SOH estimation"
@@ -550,7 +611,11 @@
       "status": "not_stated",
       "url": "https://vbn.aau.dk/files/698872376/1-s2.0-S266638642300588X-main.pdf",
       "note": "Checked: the paper describes pouch, 100 Ah prismatic and small polymer cells but does not state their chemistries."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "tum-commercial-aging",
@@ -584,7 +649,12 @@
       "status": "confirmed_by_users",
       "url": "https://arxiv.org/abs/2604.26545",
       "note": "Two papers that use this data describe NCA cathode / silicon-graphite anode cells (Philipp et al. 2026; Liu et al. 2024). The dataset page and the original paper could not be opened to check directly."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Emerging technology"
+    ]
   },
   {
     "id": "underlying-dataset-for-battery-pack-degradation-under-thermal-gradients",
@@ -620,7 +690,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s44172-023-00153-5",
       "note": "Communications Engineering paper: Dow Kokam SLPB11543140H5 pouch cells with a blended NMC + LCO cathode and graphite anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "early-cycle-life",
@@ -666,7 +740,11 @@
       "Stanford",
       "TRI"
     ],
-    "code_url": "https://github.com/pfermined/knee_identification"
+    "code_url": "https://github.com/pfermined/knee_identification",
+    "research_tags": [
+      "Ageing & degradation",
+      "Charging & energy"
+    ]
   },
   {
     "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
@@ -711,12 +789,16 @@
       "Physics-Informed Neural Network for Lithium-Ion Battery Degradation Modelling",
       "XJTU",
       "Xi'an Jiaotong"
+    ],
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
     ]
   },
   {
     "id": "prognosis-of-multivariate-battery-state-via-transformers",
     "name": "Prognosis of Multivariate Battery State via Transformers",
-    "category": "Lab Aging & Degradation",
+    "category": "State Estimation & Health Monitoring",
     "chemistry": "Multiple / mixed",
     "tasks": [
       "SOH estimation",
@@ -747,7 +829,12 @@
       "status": "source_verified",
       "url": "https://arxiv.org/abs/2309.10014",
       "note": "arXiv abstract: six cathode chemistries, LFP, NMC111, NMC532, NMC622, HE5050 and 5V spinel."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Materials discovery"
+    ]
   },
   {
     "id": "battery-aging-modes-across-nmc-compositions",
@@ -785,7 +872,10 @@
       "status": "source_verified",
       "url": "https://github.com/hypochen/Battery-aging-modes-across-NMC",
       "note": "Dataset README: NMC532 and NMC811 cathodes with graphite anodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "isu-ilcc-battery-aging-dataset",
@@ -821,7 +911,10 @@
       "status": "source_verified",
       "url": "https://arxiv.org/abs/2307.08382",
       "note": "Dataset authors' paper: NMC cathode and graphite anode (they cite it as the ISU & ILCC NMC/Gr dataset)."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "comprehensive-battery-aging-dataset-nmc-c-sio-capacity-impedance-fade",
@@ -861,7 +954,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41597-024-03831-x",
       "note": "Scientific Data descriptor: LG INR18650HG2 cells, NMC cathode and graphite/SiO anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "dynamic-cycling-enhances-battery-lifetime",
@@ -898,7 +995,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41560-024-01675-8",
       "note": "Nature Energy paper: nickel-cobalt-aluminium cathode with a silicon oxide-graphite anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Emerging technology"
+    ]
   },
   {
     "id": "stanford-long-term-calendar-aging-dataset",
@@ -934,7 +1035,11 @@
       "status": "source_verified",
       "url": "https://pangea.stanford.edu/ERE/pdf/OnoriPDF/Journals/101.pdf",
       "note": "Joule paper: K2 Energy LFP, Panasonic NCA and other NMC and LCO cells, all with graphite anodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "wmg-calendar-aging-dataset-lgm50-commercial-cells-39-storage-conditions",
@@ -967,7 +1072,10 @@
       "status": "inferred_related_source",
       "url": "https://wrap.warwick.ac.uk/193742",
       "note": "The data record does not state the chemistry. WMG studies of the same LG M50 cell describe an NMC811 cathode with a silicon oxide-graphite anode (Rashid et al. 2023; Majherova et al. 2025)."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "cycle-aging-data-of-automotive-grade-li-ion-cells-under-realistic-conditions-vw-id-3",
@@ -1002,7 +1110,10 @@
       "status": "source_verified",
       "url": "https://portal.fis.tum.de/en/publications/understanding-lithium-ion-battery-degradation-in-vehicle-applicat/",
       "note": "TUM publication record: NMC cathode and graphite anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "comprehensive-cycle-aging-data-and-analysis-for-commercial-21700-cells",
@@ -1035,7 +1146,11 @@
       "status": "inferred_related_source",
       "url": "https://onorilab.stanford.edu/products/code-and-data-set",
       "note": "The data record does not state the cathode. Other datasets using INR21700-M50T cells describe them as NMC with a graphite-silicon anode (Stanford Energy Control Lab)."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "aging-dataset-lco-battery-with-mechanical-measurements",
@@ -1074,7 +1189,11 @@
       "status": "source_verified",
       "url": "https://zenodo.org/records/14914172",
       "note": "Zenodo record and the Applied Energy paper both state a lithium cobalt oxide cathode and graphite anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "battery-degradation-dataset-based-on-a-forklift-mission-profile",
@@ -1105,7 +1224,11 @@
       "status": "not_stated",
       "url": "https://data.mendeley.com/datasets/yz4pttm73n",
       "note": "Checked: the data record and article describe three prismatic cells but not their chemistry."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "multi-stage-lithium-ion-battery-aging-study",
@@ -1136,12 +1259,15 @@
       "status": "inferred_related_source",
       "url": "https://wrap.warwick.ac.uk/183745/1/1-s2.0-S2352340924001987-main.pdf",
       "note": "The data descriptor does not state the chemistry. The parallel-cell dataset by Piombo et al. (2024) describes the same Samsung INR21700-50E cell as NCA."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "uconn-lco-gr-battery-fast-charging-dataset",
     "name": "UConn LCO/Gr Battery Fast Charging Dataset",
-    "category": "Lab Aging & Degradation",
+    "category": "Charging & Energy Management",
     "chemistry": "LCO",
     "tasks": [
       "SOH estimation",
@@ -1171,7 +1297,11 @@
       "status": "source_verified",
       "url": "https://digitalcommons.lib.uconn.edu/reil_datasets/4/",
       "note": "Dataset page and the J. Mater. Chem. A paper both describe LCO/graphite cells."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Charging & energy"
+    ]
   },
   {
     "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
@@ -1208,7 +1338,10 @@
     "chemistry_review_status": "catalogue_label_not_independently_verified",
     "application_domains": [],
     "license": "CC BY 4.0",
-    "doi": "10.5281/zenodo.17654407"
+    "doi": "10.5281/zenodo.17654407",
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "battery-failure-databank-nrel",
@@ -1243,7 +1376,10 @@
       "status": "source_verified",
       "url": "https://nrel.gov/docs/fy24osti/87431.pdf",
       "note": "Databank paper: most cells are graphite against NMC or NCA; chemistry is not given per cell model."
-    }
+    },
+    "research_tags": [
+      "Safety"
+    ]
   },
   {
     "id": "air-cooled-li-ion-battery-pack-from-a-plug-in-hybrid-vehicle-phev",
@@ -1274,7 +1410,10 @@
       "status": "not_stated",
       "url": "https://www.nature.com/articles/s44172-025-00409-2",
       "note": "Checked: the paper names SB Limotive 5.2 Ah prismatic cells but not their chemistry."
-    }
+    },
+    "research_tags": [
+      "Safety"
+    ]
   },
   {
     "id": "battery-failure-detection-and-fpi-estimation-during-cycling-to-failure",
@@ -1305,12 +1444,15 @@
       "status": "not_stated",
       "url": "https://spiral.imperial.ac.uk/entities/publication/beb15717-db10-4304-8485-efb7e9619057",
       "note": "Checked: the paper and data record describe commercial 21700 cells but do not name the cell or chemistry."
-    }
+    },
+    "research_tags": [
+      "Safety"
+    ]
   },
   {
     "id": "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles",
     "name": "Li-Ion Battery Pack Cycling Dataset with CC-CV Charging and WLTP/Constant Discharge Profiles",
-    "category": "Safety & Failure",
+    "category": "Lab Aging & Degradation",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -1340,7 +1482,10 @@
       "status": "not_checked",
       "url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/data2395",
       "note": "Not yet checked: the data page could not be opened."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "attention-towards-chemistry-agnostic-and-explainable-battery-lifetime-prediction-arcana",
@@ -1382,7 +1527,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41524-024-01286-7",
       "note": "npj Computational Materials paper: the public model was trained on cells with LCO, LFP, NMC and NCA cathodes and fine-tuned on sodium-ion data. These are the chemistries of the training data."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Emerging technology"
+    ]
   },
   {
     "id": "lithium-inventory-tracking-as-a-nondestructive-battery-evaluation-method",
@@ -1416,12 +1565,18 @@
       "status": "source_verified",
       "url": "https://www.osti.gov/pages/servlets/purl/2434007",
       "note": "Author manuscript (Methods, Table 1): LiNi0.8Mn0.1Co0.1O2 (NMC811) cathodes against a lithium metal anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Manufacturing",
+      "Materials discovery"
+    ]
   },
   {
     "id": "gic-nmc-solar-battery-synthetic-data",
     "name": "GIC/NMC Solar Battery Synthetic Data",
-    "category": "State Estimation & Health Monitoring",
+    "category": "Synthetic & Derived Battery Datasets",
     "chemistry": "NMC",
     "tasks": [
       "Degradation analysis"
@@ -1452,7 +1607,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41467-023-38895-7",
       "note": "Nature Communications paper: graphite-based negative electrode and NMC (1:1:1) positive electrode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "data-driven-capacity-estimation-from-voltage-relaxation",
@@ -1494,6 +1653,9 @@
       "Data-Driven Capacity Estimation from Voltage Relaxation",
       "TJU",
       "Tongji"
+    ],
+    "research_tags": [
+      "Battery diagnostics"
     ]
   },
   {
@@ -1527,7 +1689,10 @@
       "status": "not_stated",
       "url": "https://zenodo.org/records/6645536",
       "note": "Checked: neither the paper nor the data record states the chemistry. The Powerstream LiR2032 model is LCO/graphite in the UConn dataset, but the RS Pro cells are filed as a second chemistry."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "identifying-degradation-patterns-via-impedance-spectroscopy-and-machine-learning",
@@ -1563,7 +1728,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41467-020-15235-7",
       "note": "Nature Communications paper (Methods): LiCoO2 cathode and graphite anode, Eunicell LR2032 coin cells."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
@@ -1607,12 +1776,16 @@
       "HUST",
       "Huazhong"
     ],
-    "license": "CC BY 4.0"
+    "license": "CC BY 4.0",
+    "research_tags": [
+      "Battery diagnostics",
+      "Charging & energy"
+    ]
   },
   {
     "id": "generative-learning-assisted-state-of-health-estimation-for-battery-recycling",
     "name": "Generative Learning Assisted State-of-Health Estimation for Battery Recycling",
-    "category": "State Estimation & Health Monitoring",
+    "category": "Second-Life & Recycling",
     "chemistry": "Multiple / mixed",
     "tasks": [
       "SOH estimation",
@@ -1643,7 +1816,11 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41467-024-54454-0",
       "note": "Nature Communications paper: 270 retired cells, 119 NMC, 56 LFP and 95 LMO."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "wmg-dib-dataset-rapid-soh-estimation-via-eis-and-ml",
@@ -1678,12 +1855,15 @@
       "status": "source_verified",
       "url": "https://wrap.warwick.ac.uk/175923/1/1-s2.0-S2352340923002767-main.pdf",
       "note": "Data in Brief article: LGM50 21700 cells with an NMC811 cathode."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "retired-lithium-ion-batteries-dataset",
     "name": "Retired Lithium-Ion Batteries Dataset",
-    "category": "State Estimation & Health Monitoring",
+    "category": "Second-Life & Recycling",
     "chemistry": "Not stated by source",
     "tasks": [
       "Capacity estimation"
@@ -1712,7 +1892,10 @@
       "status": "not_stated",
       "url": "https://zenodo.org/records/14562266",
       "note": "Checked: the record is a pre-release; the authors say the full data will be uploaded after their paper is published."
-    }
+    },
+    "research_tags": [
+      "Second life & recycling"
+    ]
   },
   {
     "id": "ultrasonic-and-deep-learning-dataset-for-real-time-soc-estimation-in-large-format-cells",
@@ -1742,7 +1925,10 @@
       "status": "not_stated",
       "url": "https://github.com/hfarhaditolie/Ultrasonic-SoC",
       "note": "Checked: the repository describes large-format pouch cells but not their chemistry."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "mechanistically-guided-residual-learning-dataset-for-battery-state-monitoring",
@@ -1777,12 +1963,15 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41467-025-67565-z",
       "note": "Nature Communications paper: NCA/graphite pouch cells (MGL SPIM08HP) and NMC/graphite prismatic cells (L148N50B)."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "probability-distributed-equivalent-circuit-model-dataset",
     "name": "Probability Distributed Equivalent Circuit Model Dataset",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Modelling & Simulation",
     "chemistry": "LFP",
     "tasks": [
       "Degradation analysis"
@@ -1811,7 +2000,12 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s44172-024-00221-4",
       "note": "Communications Engineering paper: A123 18650M1A cell, LFP cathode and graphite anode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Materials discovery",
+      "Modelling & simulation"
+    ]
   },
   {
     "id": "source-data-internal-sensors-in-a-smart-battery-impact-on-local-graphite-lithiation",
@@ -1842,12 +2036,15 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41467-024-54656-6",
       "note": "Nature Communications paper: Li-FUN pouch cell with an NMC622 cathode and graphite anode."
-    }
+    },
+    "research_tags": [
+      "Electrochemical characterisation"
+    ]
   },
   {
     "id": "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries",
     "name": "Rate Capability, OCV, Impedance, and Half-Cell Data — Sodium-Ion and LFP Batteries",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "LFP",
     "tasks": [
       "Other research"
@@ -1876,12 +2073,17 @@
     "chemistry_review_status": "source_verified",
     "application_domains": [],
     "chemistry_evidence_url": "https://portal.fis.tum.de/en/publications/comparing-the-electrical-performance-of-commercial-sodium-ion-and/",
-    "chemistry_verification": "source_verified"
+    "chemistry_verification": "source_verified",
+    "research_tags": [
+      "Battery diagnostics",
+      "Emerging technology",
+      "Materials discovery"
+    ]
   },
   {
     "id": "data-repository-for-electrochemical-thermal-modelling-of-high-power-li-ion-pouch-cells",
     "name": "Data Repository for Electrochemical-Thermal Modelling of High Power Li-Ion Pouch Cells",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Modelling & Simulation",
     "chemistry": "LFP",
     "tasks": [
       "Other research"
@@ -1914,12 +2116,16 @@
       "status": "source_verified",
       "url": "https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758",
       "note": "Oxford Research Archive record: lithium iron phosphate/graphite pouch cell."
-    }
+    },
+    "research_tags": [
+      "Imaging",
+      "Modelling & simulation"
+    ]
   },
   {
     "id": "a-cross-scale-framework-for-evaluating-flexibility-values-of-battery-and-fuel-cell-evs",
     "name": "A Cross-Scale Framework for Evaluating Flexibility Values of Battery and Fuel Cell EVs",
-    "category": "Electrochemical Characterisation",
+    "category": "Charging & Energy Management",
     "chemistry": "Not applicable",
     "tasks": [
       "Other research"
@@ -1944,12 +2150,15 @@
       "status": "not_applicable",
       "url": "https://github.com/macroenergy/Dolphyn.jl",
       "note": "An energy-system optimisation model (electricity and hydrogen); it contains no battery cell data."
-    }
+    },
+    "research_tags": [
+      "Charging & energy"
+    ]
   },
   {
     "id": "improving-real-world-execution-of-optimised-trading-schedules-for-large-scale-battery-storage",
     "name": "Improving Real-World Execution of Optimised Trading Schedules for Large-Scale Battery Storage",
-    "category": "Electrochemical Characterisation",
+    "category": "Charging & Energy Management",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -1975,7 +2184,10 @@
       "status": "not_checked",
       "url": "https://publications.rwth-aachen.de/record/1015732",
       "note": "Not yet checked: the record could not be read."
-    }
+    },
+    "research_tags": [
+      "Charging & energy"
+    ]
   },
   {
     "id": "a-dataset-of-over-1-000-computed-tomography-scans-of-battery-cells",
@@ -2003,7 +2215,10 @@
       "status": "not_stated",
       "url": "https://plus.figshare.com/articles/dataset/A_dataset_of_over_one_thousand_computed_tomography_scans_of_battery_cells/25330501",
       "note": "Checked: only 50 of the 1,015 cells are identified (sodium-ion); the rest are not described by chemistry."
-    }
+    },
+    "research_tags": [
+      "Imaging"
+    ]
   },
   {
     "id": "battery-imaging-library-bil",
@@ -2030,7 +2245,11 @@
       "status": "not_checked",
       "url": "https://batteryimaginglibrary.com/",
       "note": "Not yet checked: the library's site could not be read."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Imaging"
+    ]
   },
   {
     "id": "source-data-reuse-and-recycling-pathway-of-retired-batteries",
@@ -2064,7 +2283,10 @@
       "status": "source_verified",
       "url": "https://github.com/RuifeiMa/Reuse-and-recycling-pathway-of-retired-batteries",
       "note": "Repository scenarios cover LFP and NMC batteries. This is model data, not cell measurements."
-    }
+    },
+    "research_tags": [
+      "Second life & recycling"
+    ]
   },
   {
     "id": "long-term-sweat-testing-data-for-second-life-batteries",
@@ -2102,12 +2324,15 @@
       "status": "source_verified",
       "url": "https://www.nature.com/articles/s41597-025-05360-7",
       "note": "Scientific Data descriptor: lithium manganese oxide and lithium nickel oxide cathodes."
-    }
+    },
+    "research_tags": [
+      "Second life & recycling"
+    ]
   },
   {
     "id": "nasa-battery-data-set",
     "name": "NASA Battery Data Set",
-    "category": "Aerospace & Specialised",
+    "category": "Lab Aging & Degradation",
     "chemistry": "Not stated by source",
     "tasks": [
       "Other research"
@@ -2133,12 +2358,16 @@
       "status": "not_stated",
       "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
       "note": "Checked: NASA's repository page does not state the chemistry. Later papers disagree about it (one describes the cells as NCA), so it is not filled in."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "randomized-battery-usage-data-set-nasa",
     "name": "Randomized Battery Usage Data Set (NASA)",
-    "category": "Aerospace & Specialised",
+    "category": "Lab Aging & Degradation",
     "chemistry": "Not stated by source",
     "tasks": [
       "SOH estimation"
@@ -2164,7 +2393,11 @@
       "status": "not_stated",
       "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
       "note": "Checked: NASA's repository page and the 2014 paper abstract do not state the cell model or chemistry."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "hirf-battery-data-set-nasa",
@@ -2193,7 +2426,10 @@
       "status": "not_stated",
       "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
       "note": "Checked: NASA's repository page does not state the battery chemistry."
-    }
+    },
+    "research_tags": [
+      "Specialised applications"
+    ]
   },
   {
     "id": "small-satellite-power-simulation-nasa",
@@ -2224,7 +2460,12 @@
       "status": "not_stated",
       "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
       "note": "Checked: NASA's repository page names the BP930 batteries but not their chemistry."
-    }
+    },
+    "research_tags": [
+      "Modelling & simulation",
+      "Specialised applications",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "accelerated-battery-life-testing-nasa",
@@ -2251,7 +2492,11 @@
       "status": "not_stated",
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
       "note": "Checked: the NASA page describes two-cell 18650 packs but not the cell model or chemistry."
-    }
+    },
+    "research_tags": [
+      "Second life & recycling",
+      "Specialised applications"
+    ]
   },
   {
     "id": "magbridge-battery-v1",
@@ -2292,7 +2537,12 @@
       "status": "source_verified",
       "url": "https://zenodo.org/records/20260147",
       "note": "Zenodo record: LFP cells; magnetometry signatures conditioned on PulseBat state-of-health labels."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Second life & recycling",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "calce-battery-data",
@@ -2336,7 +2586,11 @@
       "status": "source_verified",
       "url": "https://calce.umd.edu/battery-data",
       "note": "Data page: CS2, CX2 and pouch cells have LiCoO2 cathodes; INR 18650-20R is NMC/graphite; A123 cells are LiFePO4."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "oxford-battery-degradation-dataset-1",
@@ -2377,7 +2631,11 @@
       "status": "inferred_related_source",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "The Oxford data record only says lithium-ion; Battery Archive, which hosts a copy, lists the cells as LCO."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "oxford-path-dependent-degradation",
@@ -2417,7 +2675,12 @@
       "status": "source_verified",
       "url": "https://ora.ox.ac.uk/objects/uuid:de62b5d2-6154-426d-bcbb-30253ddb7d1e",
       "note": "Data record: commercial 18650 cells with NCA positive and graphite negative electrodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Materials discovery"
+    ]
   },
   {
     "id": "sandia-commercial-cell-degradation",
@@ -2463,7 +2726,10 @@
       "status": "source_verified",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "Battery Archive study summary: NCA, NMC and LFP 18650 cells."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "hnei-lg-icr18650c2-variability",
@@ -2506,12 +2772,15 @@
       "status": "source_verified",
       "url": "https://www.mdpi.com/1996-1073/11/5/1031",
       "note": "Paper: graphite negative electrode; positive electrode is a blend of LiCoO2 and NMC."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "closed-loop-fast-charging-optimisation",
     "name": "Closed-Loop Fast-Charging Optimisation Dataset",
-    "category": "Lab Aging & Degradation",
+    "category": "Charging & Energy Management",
     "chemistry": "LFP",
     "tasks": [
       "Cycle life",
@@ -2549,7 +2818,11 @@
       "status": "inferred_related_source",
       "url": "https://www.nature.com/articles/s41560-019-0356-8",
       "note": "The paper names A123 18650M1A cells but not the chemistry; the companion Severson et al. study describes the same cell type as LFP/graphite."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Charging & energy"
+    ]
   },
   {
     "id": "cmu-evtol-battery-dataset",
@@ -2591,7 +2864,13 @@
       "status": "not_stated",
       "url": "https://www.nature.com/articles/s41597-023-02180-5",
       "note": "Checked: the data descriptor names the Sony-Murata VTC6 cell but not its chemistry."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Charging & energy",
+      "Specialised applications",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "evbattery-large-scale-ev-dataset",
@@ -2633,12 +2912,16 @@
       "status": "not_stated",
       "url": "https://arxiv.org/abs/2201.12358",
       "note": "Checked: the paper does not state the battery chemistry of the vehicles."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Real-world data"
+    ]
   },
   {
     "id": "osf-battery-magnetometry-archive",
     "name": "Battery Magnetometry Data 2019–2020 (OSF)",
-    "category": "Aerospace & Specialised",
+    "category": "State Estimation & Health Monitoring",
     "chemistry": "Not stated by source",
     "tasks": [
       "Health monitoring",
@@ -2669,7 +2952,10 @@
       "status": "not_stated",
       "url": "https://arxiv.org/abs/1905.12507",
       "note": "Checked: the paper names a Powerstream pouch cell and reports a cobalt-rich cathode by X-ray analysis, but gives no chemistry label."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "lg-18650hg2-mcmaster",
@@ -2707,7 +2993,10 @@
       "status": "not_stated",
       "url": "https://data.mendeley.com/datasets/cp3473x7xv/3",
       "note": "Checked: the data record says Li-ion only."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "panasonic-18650pf-data",
@@ -2745,7 +3034,10 @@
       "status": "not_stated",
       "url": "https://data.mendeley.com/datasets/wykht8y7tg/1",
       "note": "Checked: the data record says lithium-ion only."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "unibo-powertools-dataset",
@@ -2786,7 +3078,11 @@
       "status": "not_stated",
       "url": "https://data.mendeley.com/datasets/n6xg5fzsbv/1",
       "note": "Checked: the data record does not give cell models or chemistry."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "umich-battery-expansion",
@@ -2826,12 +3122,15 @@
       "status": "source_verified",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "Battery Archive study summary: graphite negative and NMC111 positive electrodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "umich-formation-protocols",
     "name": "Michigan Formation Protocol Dataset",
-    "category": "Lab Aging & Degradation",
+    "category": "Battery Manufacturing",
     "chemistry": "NMC",
     "tasks": [
       "Cycle life",
@@ -2865,7 +3164,11 @@
       "status": "source_verified",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "Battery Archive study summary: graphite negative and NMC positive electrodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Manufacturing"
+    ]
   },
   {
     "id": "rwth-48-cell-cycle-ageing",
@@ -2906,12 +3209,15 @@
       "status": "source_verified",
       "url": "https://publications.rwth-aachen.de/record/818642",
       "note": "Data record: carbon anode and NMC cathode."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "bmw-i3-real-driving-battery-heating",
     "name": "Battery and Heating Data in Real Driving Cycles (BMW i3)",
-    "category": "Field & Real-World",
+    "category": "Charging & Energy Management",
     "chemistry": "Not stated by source",
     "tasks": [
       "Energy management",
@@ -2946,7 +3252,11 @@
       "status": "not_stated",
       "url": "https://ieee-dataport.org/open-access/battery-and-heating-data-real-driving-cycles",
       "note": "Checked: the data page gives the 60 Ah capacity but not the chemistry."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Charging & energy"
+    ]
   },
   {
     "id": "argonne-camp-2023",
@@ -2985,7 +3295,10 @@
       "status": "source_verified",
       "url": "https://doi.org/10.18126/fdxq-7yul",
       "note": "Data record title: 'Dataset of NMC battery Tests from CAMP'. Argonne says the study covered six chemistries; the others are not named on the record."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "ul-purdue-degradation-safety",
@@ -3024,7 +3337,11 @@
       "status": "source_verified",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "Battery Archive study summary: graphite negative and NCA positive electrodes."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Safety"
+    ]
   },
   {
     "id": "batterylife-benchmark",
@@ -3069,7 +3386,12 @@
       "url": "https://arxiv.org/html/2502.18807v7",
       "note": "Paper covers Li-ion, zinc-ion and sodium-ion cells; the Li-ion cathodes come from the source datasets' own pages."
     },
-    "code_url": "https://github.com/Ruifeng-Tan/BatteryLife"
+    "code_url": "https://github.com/Ruifeng-Tan/BatteryLife",
+    "research_tags": [
+      "Ageing & degradation",
+      "Emerging technology",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "battery-archive",
@@ -3114,7 +3436,10 @@
       "status": "source_verified",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "Study summaries list LCO, LFP, LMO, NCA and NMC cells across the hosted studies."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "mechanical-thermal-runaway-ornl-snl",
@@ -3154,7 +3479,10 @@
       "status": "inferred_related_source",
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "note": "The data record lists chemistry as a recorded field without values; Battery Archive's summary of the same tests lists NMC, LCO, LFP and LMO-based blends."
-    }
+    },
+    "research_tags": [
+      "Safety"
+    ]
   },
   {
     "id": "vito-ni-rich-18650-lifecycle-ageing",
@@ -3194,7 +3522,11 @@
       "status": "not_stated",
       "url": "https://data.4tu.nl/datasets/e19fe272-4f46-450c-9125-6545c4c1a98b",
       "note": "Data record: nickel-rich positive and silicon/graphite negative electrodes, without saying whether NMC or NCA."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "vito-module-driving-profile-ageing",
@@ -3233,12 +3565,15 @@
       "status": "not_stated",
       "url": "https://data.4tu.nl/datasets/3b2f7917-0448-4860-8ab9-579e8874429d",
       "note": "Data record: Ni-rich cathode and silicon/graphite anode, without saying whether NMC or NCA."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "liiondb-parameter-database",
     "name": "LiionDB: Parameter Database for Li-ion Battery Models",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Modelling & Simulation",
     "chemistry": "Not applicable",
     "tasks": [
       "Other research"
@@ -3264,12 +3599,15 @@
       "status": "not_applicable",
       "url": "https://doi.org/10.1088/2516-1083/ac692c",
       "note": "Literature parameter database covering many electrode materials, not test data from particular cells."
-    }
+    },
+    "research_tags": [
+      "Modelling & simulation"
+    ]
   },
   {
     "id": "battery-materials-database-chemdataextractor",
     "name": "Battery Materials Database (auto-generated with ChemDataExtractor)",
-    "category": "Synthetic & Derived Battery Datasets",
+    "category": "Materials Discovery",
     "chemistry": "Not applicable",
     "tasks": [
       "Other research"
@@ -3299,7 +3637,10 @@
       "status": "not_applicable",
       "url": "https://www.nature.com/articles/s41597-020-00602-2",
       "note": "Materials database extracted from papers; not measurements on particular cells."
-    }
+    },
+    "research_tags": [
+      "Materials discovery"
+    ]
   },
   {
     "id": "turnigy-graphene-5ah-data",
@@ -3336,7 +3677,10 @@
       "status": "not_stated",
       "url": "https://data.mendeley.com/datasets/4fx8cjprxm/1",
       "note": "Checked: the data record says lithium-ion only."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "hnei-lfp-synthetic-diagnosis-prognosis",
@@ -3375,12 +3719,17 @@
       "url": "https://data.mendeley.com/datasets/bs2j56pn7y/3",
       "note": "Data record title: graphite//LFP."
     },
-    "dataset_kind": "Synthetic"
+    "dataset_kind": "Synthetic",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "lg-m50-parameterisation-data",
     "name": "LG M50 Parameterisation Data (Chen et al.)",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Modelling & Simulation",
     "chemistry": "NMC",
     "tasks": [
       "Other research"
@@ -3412,7 +3761,11 @@
       "status": "source_verified",
       "url": "https://wrap.warwick.ac.uk/id/eprint/149527",
       "note": "Data record: NMC 811 positive and graphite–SiOx negative electrodes."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Modelling & simulation"
+    ]
   },
   {
     "id": "samsung-50e-second-life-hppc",
@@ -3453,7 +3806,11 @@
       "status": "inferred_related_source",
       "url": "https://wrap.warwick.ac.uk/183745/1/1-s2.0-S2352340924001987-main.pdf",
       "note": "The Zenodo record says lithium-ion only; a separate Data in Brief article on the same Samsung INR21700-50E cell describes it as NCA."
-    }
+    },
+    "research_tags": [
+      "Battery diagnostics",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "hnei-blended-electrode-synthetic",
@@ -3494,7 +3851,12 @@
       "url": "https://data.mendeley.com/datasets/w48j7rn4x3/1",
       "note": "Data record: LFP/LMO, NMC/LMO and NCM/NCA blended electrodes against graphite."
     },
-    "dataset_kind": "Synthetic"
+    "dataset_kind": "Synthetic",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "samsung-inr18650-30q-knee-point-aging",
@@ -3542,7 +3904,13 @@
       "url": "https://data.mendeley.com/datasets/zn82y35zr8/4",
       "note": "Mendeley Data v4 and the associated PNAS publication specify Samsung INR18650-30Q NCA/graphite–silicon cells."
     },
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics",
+      "Emerging technology",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "chalmers-pybamm-nmc811-cracking-knees",
@@ -3581,7 +3949,11 @@
       "url": "https://data.mendeley.com/datasets/ry6g9cc5bw/1",
       "note": "Source states 5 synthetic NMC811/graphite-SiOx battery trajectories, modeled with DFN/PyBaMM and cracking-induced knees."
     },
-    "dataset_kind": "Synthetic"
+    "dataset_kind": "Synthetic",
+    "research_tags": [
+      "Ageing & degradation",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "snu-dynamic-charging-rul-130cells",
@@ -3625,7 +3997,10 @@
       "url": "https://data.mendeley.com/datasets/npjy7vdgky/1",
       "note": "Repository describes 90+12 NCA/Gr-Si Sony VTC6 and 28 mixed NCA+NCM/Gr-Si Samsung INR18650-25R cells."
     },
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "snu-lg-mj1-spatial-degradation-81cells",
@@ -3667,7 +4042,11 @@
       "url": "https://data.mendeley.com/datasets/p5vbbytz3x/1",
       "note": "Source explicitly identifies 81 LG Chem INR18650-MJ1 NMC811/graphite–SiOx cells."
     },
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "icformer-two-real-lfp-knee-cells",
@@ -3706,7 +4085,10 @@
       "url": "https://github.com/nahuelcostac/ICFormer",
       "note": "Authors' README explicitly identifies real A123 graphite/LFP cells ANR26650M1a and ANR26650M1b and experimental knee cases."
     },
-    "dataset_kind": "Experimental + synthetic"
+    "dataset_kind": "Experimental + synthetic",
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "stanford-aging-matrix-nca-363",
@@ -3749,7 +4131,11 @@
     },
     "application_domains": [],
     "license": "CC BY-NC 4.0",
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "birmingham-lfp-crate-cycle-ageing-2026",
@@ -3788,7 +4174,10 @@
     "application_domains": [],
     "license": "CC BY 4.0",
     "doi": "10.5281/zenodo.22286449",
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "bath-tempest-lfp-280ah-700cycle",
@@ -3830,7 +4219,11 @@
     "application_domains": [],
     "license": null,
     "doi": "10.5281/zenodo.20813753",
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "bayreuth-three-electrode-degradation-modes-2026",
@@ -3872,7 +4265,11 @@
     },
     "application_domains": [],
     "license": "CC BY-SA 4.0",
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "rwth-nmc622-eis-soh-aging-2026",
@@ -3914,7 +4311,11 @@
     },
     "application_domains": [],
     "license": "CC BY 4.0",
-    "dataset_kind": "Experimental"
+    "dataset_kind": "Experimental",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "symmetric-bipolar-pulse-capacity-2026",
@@ -3944,7 +4345,11 @@
     "chemistry_review_status": "needs_source_verification",
     "application_domains": [],
     "license": "CC BY 4.0",
-    "doi": "10.5281/zenodo.23634967"
+    "doi": "10.5281/zenodo.23634967",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "nasa-rw9-rw11-processed-soh-2026",
@@ -3974,7 +4379,11 @@
     "chemistry_review_status": "needs_source_verification",
     "application_domains": [],
     "license": "CC BY 4.0",
-    "doi": "10.5281/zenodo.23180066"
+    "doi": "10.5281/zenodo.23180066",
+    "research_tags": [
+      "Battery diagnostics",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "offenburg-large-format-lfp-aging-2026",
@@ -4015,7 +4424,10 @@
       "status": "source_verified",
       "url": "https://zenodo.org/records/22939281",
       "note": "Publisher states commercial 180 Ah stationary-storage lithium iron phosphate cells."
-    }
+    },
+    "research_tags": [
+      "Ageing & degradation"
+    ]
   },
   {
     "id": "na-ion-hierarchical-soc",
@@ -4041,12 +4453,16 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Battery diagnostics",
+      "Emerging technology"
+    ]
   },
   {
     "id": "na-ion-cold-start",
     "name": "Sodium-Ion and Lead-Acid Cold-Start Comparison",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Multiple / mixed",
     "tasks": [
       "Other research"
@@ -4064,12 +4480,15 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Emerging technology"
+    ]
   },
   {
     "id": "na-ion-high-throughput-formation",
     "name": "High-Throughput Sodium-Ion Formation and Cycling",
-    "category": "Lab Aging & Degradation",
+    "category": "Self-Driving Laboratories",
     "chemistry": "Sodium-ion",
     "tasks": [
       "Degradation analysis"
@@ -4090,12 +4509,18 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Ageing & degradation",
+      "Autonomous experimentation",
+      "Emerging technology",
+      "Manufacturing"
+    ]
   },
   {
     "id": "na-electrolyte-active-learning",
     "name": "Sodium Electrolyte Active Learning",
-    "category": "Electrochemical Characterisation",
+    "category": "Self-Driving Laboratories",
     "chemistry": "Multiple / mixed",
     "tasks": [
       "Other research"
@@ -4114,7 +4539,12 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Autonomous experimentation",
+      "Materials discovery",
+      "Synthetic & derived"
+    ]
   },
   {
     "id": "silicon-burnout-60cells",
@@ -4140,12 +4570,16 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Ageing & degradation",
+      "Emerging technology"
+    ]
   },
   {
     "id": "na-ion-reference-pouch",
     "name": "Sodium-Ion Reference System — Powder to Pouch Cell",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Sodium-ion",
     "tasks": [
       "Other research"
@@ -4163,12 +4597,15 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Emerging technology"
+    ]
   },
   {
     "id": "semisolid-module-normal-operation",
     "name": "Semi-Solid-State Module Thermal and Electrical Measurements",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4187,7 +4624,10 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Emerging technology"
+    ]
   },
   {
     "id": "aspilsan-eight-cell-eis-ici",
@@ -4214,7 +4654,11 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Ageing & degradation",
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "reused-battery-deep-sorting",
@@ -4239,7 +4683,11 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Ageing & degradation",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "rapid-impedance-relaxation",
@@ -4263,12 +4711,15 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Battery diagnostics"
+    ]
   },
   {
     "id": "ptma-organic-cells",
     "name": "PTMA Organic Battery Cell Design Dataset",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4287,12 +4738,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Battery diagnostics",
+      "Emerging technology"
+    ]
   },
   {
     "id": "na-electrolyte-additives",
     "name": "Sodium Battery Electrolyte Additive Dataset",
-    "category": "Electrochemical Characterisation",
+    "category": "Materials Discovery",
     "chemistry": "Sodium-ion",
     "tasks": [
       "Other research"
@@ -4313,12 +4768,16 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Emerging technology",
+      "Materials discovery"
+    ]
   },
   {
     "id": "na-metal-chloride-cycling",
     "name": "Sodium-Metal Chloride Cell and Module Cycling",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4336,7 +4795,10 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Emerging technology"
+    ]
   },
   {
     "id": "electroacoustic-impedance-deformation",
@@ -4360,12 +4822,17 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Battery diagnostics",
+      "Electrochemical characterisation",
+      "Manufacturing"
+    ]
   },
   {
     "id": "kit-electrolyte-5035",
     "name": "KIT/Jülich Electrolyte Conductivity — 5,035 Experiments",
-    "category": "Electrochemical Characterisation",
+    "category": "Materials Discovery",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4384,12 +4851,15 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Materials discovery"
+    ]
   },
   {
     "id": "mit-polymer-electrolyte-discovery",
     "name": "MIT Autonomous Polymer Electrolyte Discovery",
-    "category": "Electrochemical Characterisation",
+    "category": "Self-Driving Laboratories",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4408,12 +4878,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Autonomous experimentation",
+      "Materials discovery"
+    ]
   },
   {
     "id": "digibat-discovery-benchmark",
     "name": "DIGIBAT Discovery Benchmark",
-    "category": "Lab Aging & Degradation",
+    "category": "Self-Driving Laboratories",
     "chemistry": "Multiple / mixed",
     "tasks": [
       "Other research"
@@ -4429,12 +4903,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Autonomous experimentation",
+      "Materials discovery"
+    ]
   },
   {
     "id": "aurora-robotic-battery-data",
     "name": "Aurora Autonomous Robotic Battery Materials Platform",
-    "category": "Lab Aging & Degradation",
+    "category": "Self-Driving Laboratories",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4452,12 +4930,15 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Autonomous experimentation"
+    ]
   },
   {
     "id": "printed-electrode-quality-images",
     "name": "Printed Electrode Surface Quality Images",
-    "category": "Battery Imaging",
+    "category": "Battery Manufacturing",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4476,12 +4957,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Imaging",
+      "Manufacturing"
+    ]
   },
   {
     "id": "sulfide-solid-state-regulators",
     "name": "Sulfide Solid-State Electrolyte Interfacial Regulators",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4497,12 +4982,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Emerging technology",
+      "Materials discovery"
+    ]
   },
   {
     "id": "sodium-solid-state-interlayers",
     "name": "Anode-Free Sodium Solid-State Interlayer Measurements",
-    "category": "Electrochemical Characterisation",
+    "category": "Emerging Battery Technologies",
     "chemistry": "Sodium-ion",
     "tasks": [
       "Other research"
@@ -4524,12 +5013,17 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Battery diagnostics",
+      "Emerging technology",
+      "Imaging"
+    ]
   },
   {
     "id": "thermal-electrochemical-parameterisation",
     "name": "Thermal–Electrochemical Battery Parameterisation",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Modelling & Simulation",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4549,12 +5043,15 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Modelling & simulation"
+    ]
   },
   {
     "id": "dry-coating-nmc-extrusion",
     "name": "Industrial Dry Coating of NMC Electrodes",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Manufacturing",
     "chemistry": "NMC",
     "tasks": [
       "Other research"
@@ -4574,12 +5071,16 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Battery diagnostics",
+      "Manufacturing"
+    ]
   },
   {
     "id": "ev-weld-quality-images",
     "name": "EV Battery Weld Surface Defect Images",
-    "category": "Battery Imaging",
+    "category": "Battery Manufacturing",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4598,12 +5099,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Imaging",
+      "Manufacturing"
+    ]
   },
   {
     "id": "separator-quality-control-data",
     "name": "Battery Separator Quality Control — Example Data",
-    "category": "Electrochemical Characterisation",
+    "category": "Battery Manufacturing",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4619,7 +5124,11 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Ageing & degradation",
+      "Manufacturing"
+    ]
   },
   {
     "id": "futuram-battery-compositions",
@@ -4642,12 +5151,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Materials discovery",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "na-storage-solvent-cointercalation",
     "name": "Sodium Storage and Solvent Co-Intercalation",
-    "category": "Electrochemical Characterisation",
+    "category": "Materials Discovery",
     "chemistry": "Sodium-ion",
     "tasks": [
       "Other research"
@@ -4665,12 +5178,15 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Materials discovery"
+    ]
   },
   {
     "id": "alkali-metal-electrolyte-response",
     "name": "Alkali Metal Electrochemical Response in Liquid Electrolytes",
-    "category": "Electrochemical Characterisation",
+    "category": "Materials Discovery",
     "chemistry": "Unspecified",
     "tasks": [
       "Other research"
@@ -4686,7 +5202,10 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Materials discovery"
+    ]
   },
   {
     "id": "dielectrophoretic-electrode-sorting",
@@ -4707,12 +5226,16 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Materials discovery",
+      "Second life & recycling"
+    ]
   },
   {
     "id": "lco-available-power-measurements",
     "name": "LCO Pouch Cell Available Power Measurements",
-    "category": "Electrochemical Characterisation",
+    "category": "Charging & Energy Management",
     "chemistry": "LCO",
     "tasks": [
       "Other research"
@@ -4730,6 +5253,9 @@
     "chemistries": [
       "LCO"
     ],
-    "chemistry_review_status": "not_checked"
+    "chemistry_review_status": "not_checked",
+    "research_tags": [
+      "Charging & energy"
+    ]
   }
 ]
