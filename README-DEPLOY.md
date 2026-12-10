@@ -15,7 +15,7 @@ python3 -m http.server 8000
 
 Open `http://localhost:8000/docs/` and verify:
 
-- The README banner reads **106** indexed research resources and **9** research categories, consistent with the 106-entry catalogue.
+- The README banner reads **139** indexed research resources and **15** research categories, consistent with the current catalogue.
 - The catalogue loads 106 indexed resources and filters by application domain, category, chemistry, research task and measurements.
 - Field datasets do not all appear as EV records; check Home Storage, Tsinghua EV and NASA satellite examples.
 - Cards, Table, Coverage, Dataset Comparison (up to 3 entries), dark/light mode and copyable comparison URLs still work.
@@ -31,7 +31,7 @@ Open `http://localhost:8000/docs/` and verify:
 Commit only the files you intentionally edited. For a future branding/domain pass:
 
 ```bash
-git add README.md README-DEPLOY.md battery_banner_106.svg docs/index.html docs/datasets.json
+git add README.md README-DEPLOY.md battery_banner.svg docs/index.html docs/datasets.json
 git diff --cached --check
 git diff --cached --stat
 git commit -m "Update IonSense website and documentation"
