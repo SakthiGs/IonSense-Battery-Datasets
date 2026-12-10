@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/github/1166513583.svg)](https://doi.org/10.5281/zenodo.24902449)
 
-![IonSense — Battery Research Dataset Finder: 109 indexed resources in 9 categories](battery_banner_106.svg)
+![IonSense — Battery Research Dataset Finder: 139 indexed resources in 15 categories](battery_banner.svg)
 
 **Discover battery research resources across electric mobility, stationary energy storage, laboratory testing, diagnostics, safety, recycling, and specialised applications.**
 
@@ -12,7 +12,7 @@
 
 IonSense is a **curated discovery catalogue**, not an EV-only dataset collection and not a host of third-party data. It helps researchers locate and compare links to battery datasets and associated research resources, then navigate to the original publishers and authors.
 
-The current index contains **109 entries in 9 research categories**. It covers real-world battery telemetry, experimental cell testing, electrochemical characterisation, imaging, second-life studies, synthetic data and certain related code or model resources. **An indexed record does not automatically mean a downloadable or independently verified dataset.**
+The current index contains **139 entries in 15 research categories**. It covers real-world battery telemetry, experimental cell testing, electrochemical characterisation, imaging, second-life studies, synthetic data and certain related code or model resources. **An indexed record does not automatically mean a downloadable or independently verified dataset.**
 
 ## What you can do
 
@@ -21,8 +21,8 @@ The current index contains **109 entries in 9 research categories**. It covers r
 - **Explore coverage** by research task and catalogue category; switch among cards, table, and coverage views.
 - **Export a research manifest** for all matching records as timestamped JSON, including the applied search and filters, original source URLs, citation references, licence fields, and known cohort-relationship cautions. The export is a *metadata snapshot*, not an independent dataset or a reproducibility certificate.
 - **Inspect related datasets** when source records share a portal, one collection hosts another, or a study reports reusing aged cells. Curated relationships appear in dataset detail panels and as warnings when comparing linked records; unlisted relationships have not been audited.
-- **See Phase 2 audit status on all 109 entries**, including source-review evidence, local-file inspection status, historical landing-page checks and original-provider authentication. Fifteen records have source-level reviews; only three have locally inspected file subsets. **None has a complete original-publisher-authenticated audit.**
-- **Inspect a Data Readiness Passport** for every indexed resource. Eight dimensions separate source-reviewed evidence, desk audits, catalogue-only claims, known cautions and unassessed fields. Export any passport as JSON; research-manifest exports include the relevant passports.
+- **See Phase 2 audit status for the 109-entry audit snapshot**, including source-review evidence, local-file inspection status, historical landing-page checks and original-provider authentication. Fifteen records have source-level reviews; only three have locally inspected file subsets. **None has a complete original-publisher-authenticated audit.**
+- **Inspect a Data Readiness Passport** for the 109 resources covered by the initial snapshot. Eight dimensions separate source-reviewed evidence, desk audits, catalogue-only claims, known cautions and unassessed fields. Export any passport as JSON; research-manifest exports include the relevant passports.
 - **Inspect metadata coverage** for each search or filter result: chemistry labels reviewed against sources, records with licence metadata, and resources with an identified application domain. These counts describe catalogue documentation, not independently verified data access.
 - **Review pending candidates** using the open GitHub Issues queue; discovered suggestions are not included in the catalogue until curated.
 - **Visit original sources** and linked publications. Source owners retain control of their data and licensing terms.
@@ -34,7 +34,7 @@ Open the [Research Gaps explorer](https://sakthigs.github.io/IonSense-Battery-Da
 
 ## Data Readiness Passports (initial metadata-only snapshot)
 
-Each of the **109 indexed resources** has a passport in its detail view. Each passport covers identity/provenance, data-file accessibility, measurements, chemistry, ground-truth labels/tasks, cohort independence, licensing and reproducibility. Individual passports and filtered research manifests can be downloaded as JSON.
+Each of the **109 resources in the initial passport snapshot** has a passport in its detail view. The current 139-record catalogue is larger than this snapshot. Each passport covers identity/provenance, data-file accessibility, measurements, chemistry, ground-truth labels/tasks, cohort independence, licensing and reproducibility. Individual passports and filtered research manifests can be downloaded as JSON.
 
 **Do not interpret the 109 passports as fully verified datasets.** The initial passports were generated from existing catalogue fields, 58 previously source-reviewed chemistry annotations, 13 existing knee desk audits, and three documented relationships affecting six records. None of the 109 data access records has been marked as file-downloaded or verified; the code/model/paper/portal entries are not automatically raw datasets. Missing checks are deliberately shown as **Not assessed**, not as failures or implicit approvals.
 
@@ -50,16 +50,22 @@ See the [readiness assessment rubric and future verification protocol](docs/READ
 
 | Category | Entries |
 |---|---:|
-| Field & Real-World | 12 |
-| Safety & Failure | 7 |
-| Lab Aging & Degradation | 46 |
-| State Estimation & Health Monitoring | 17 |
-| Electrochemical Characterisation | 8 |
-| Battery Imaging | 2 |
-| Second-Life & Recycling | 3 |
-| Aerospace & Specialised | 7 |
+| Field & Real-World | 11 |
+| Safety & Failure | 6 |
+| Second-Life & Recycling | 9 |
+| Battery Manufacturing | 6 |
+| Lab Aging & Degradation | 42 |
+| Electrochemical Characterisation | 3 |
+| State Estimation & Health Monitoring | 20 |
+| Charging & Energy Management | 6 |
 | Synthetic & Derived Battery Datasets | 7 |
-| **Total** | **109** |
+| Battery Modelling & Simulation | 5 |
+| Emerging Battery Technologies | 8 |
+| Battery Imaging | 2 |
+| Aerospace & Specialised | 4 |
+| Materials Discovery | 5 |
+| Self-Driving Laboratories | 5 |
+| **Total** | **139** |
 
 **Catalogue additions (28 November 2026):** Three publisher-sourced records were added: [symmetric bipolar-pulse battery capacity diagnostics](https://zenodo.org/records/23634967) (709 candidate cells), [NASA RW9–RW11 derived event-level SOH features](https://zenodo.org/records/23180066) (141,455 events; not a new independent source cohort), and [Offenburg 180 Ah LFP stationary-storage ageing](https://zenodo.org/records/22939281) (12 cells). Their publisher landing pages were inspected; original files and cohort independence have not been independently validated. **The Phase 2 audit register and readiness passports were extended to all 109 records on 5 December 2026; the three additions remain pending formal source and file audits.**
 
@@ -124,11 +130,11 @@ Category counts are for indexed **records**, not confirmed independent datasets 
 
 ## Phase 2 — evidence tracking across all 109 resources
 
-The [complete Phase 2 register](docs/phase2_all_resources.json) now covers **109/109** IonSense records. This is **complete tracking coverage, not completed scientific verification**. Each entry has a landing-page monitor snapshot, evidence-backed source-review state, local-file inspection state, original-provider authentication state, and a resource-specific next verification action.
+The [Phase 2 register](docs/phase2_all_resources.json) covers **109 of the current 139** IonSense records. The remaining 30 catalogue records are outside this audit snapshot. This is **tracking coverage, not completed scientific verification**. Each entry has a landing-page monitor snapshot, evidence-backed source-review state, local-file inspection state, original-provider authentication state, and a resource-specific next verification action.
 
 | Audit milestone | Completed | Important interpretation |
 |---|---:|---|
-| Resources with explicit Phase 2 audit status | **109 / 109** | Every resource is accounted for; missing evidence is marked pending |
+| Resources with explicit Phase 2 audit status | **109 / 109** | Every resource in the 109-entry audit snapshot is accounted for; missing evidence is marked pending |
 | Original-source documentation reviews | **15 / 109** | Primary publications/repository descriptions were inspected, not the raw files |
 | Records with locally inspected file subsets | **3 / 109** | NASA, OSF magnetometry and MagBridge staging/source inputs, from connected Drive copies |
 | Locally inspected resources among the original 15-resource pilot | **2 / 15** | NASA and MagBridge; OSF was outside that initial pilot |
@@ -156,9 +162,9 @@ These validators check **audit consistency only**; they are not substitutes for 
 - [`docs/relationships.json`](docs/relationships.json) — source-reviewed relationships between catalogue records; they do not establish cell-level duplicates or guarantee independent cohorts.
 - [`docs/phase2_source_audit_2026-11-15.json`](docs/phase2_source_audit_2026-11-15.json) — findings for the 15-record Phase 2 documentation pilot; raw archive inspections remain pending.
 - [`docs/phase2_file_evidence_2026-11-15.json`](docs/phase2_file_evidence_2026-11-15.json) — subsequent locally inspected source-copy evidence for NASA, OSF and MagBridge staging; publisher archive matching remains pending.
-- [`docs/phase2_all_resources.json`](docs/phase2_all_resources.json) — complete 109-resource Phase 2 audit tracking register; missing checks remain explicitly unverified.
+- [`docs/phase2_all_resources.json`](docs/phase2_all_resources.json) — 109-resource Phase 2 audit tracking snapshot; missing checks remain explicitly unverified.
 - [`scripts/validate_phase2_all_resources.py`](scripts/validate_phase2_all_resources.py) — cross-check the 109-record register with the catalogue and recorded source/file evidence.
-- [`docs/readiness_passports.json`](docs/readiness_passports.json) — all 109 resource passports (eight evidence-graded dimensions each; metadata-only initial assessment).
+- [`docs/readiness_passports.json`](docs/readiness_passports.json) — initial 109 resource passports (eight evidence-graded dimensions each; metadata-only initial assessment).
 - [`docs/READINESS_METHOD.md`](docs/READINESS_METHOD.md) — assessment rubric, limitations, verification protocol and maintenance rules.
 - [`scripts/validate_readiness_passports.py`](scripts/validate_readiness_passports.py) — passport coverage and evidence-integrity validator.
 - [`metadata/`](metadata/) — separate research-oriented quantum-readiness metadata and example tables; do not interpret its scores as experimentally proven quantum advantage.
@@ -170,7 +176,7 @@ These validators check **audit consistency only**; they are not substitutes for 
 ## Metadata quality and research cautions
 
 1. **Original sources first.** Read the dataset owner's description, licence, documentation, and associated papers before using or redistributing data. Cite **the original dataset creators**.
-2. **Application labels are provisional.** The new application filter is based on information already present in the catalogue; it has **not** been independently verified for all 109 records. Uncertain end-uses are marked **Not specified**.
+2. **Application labels are provisional.** The new application filter is based on information already present in the catalogue; it has **not** been independently verified for all 139 records. Uncertain end-uses are marked **Not specified**.
 3. **Chemistry is not guessed.** An unknown cathode chemistry is not inferred merely from lithium-ion or from a battery product name.
 4. **Access is not guaranteed.** Links may lead to a paper, software repository or landing page rather than raw measurements. An accessible URL is not proof that a dataset can be downloaded or reused.
 5. **Synthetic data is identified as such.** For example, MagBridge-Battery is a synthetic research resource, not an experimental magnetometry recording.
