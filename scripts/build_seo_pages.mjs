@@ -45,6 +45,29 @@ function generate(records,knee,uses){
  const list=v=>Array.isArray(v)?v.join(", "):v;
  const page=d=>BASE+"datasets/"+d.id+"/";
  const json=v=>JSON.stringify(v).replace(/</g,"\\u003c");
+ // Canonical licence URLs: schema.org accepts a URL or a name, and search engines match URLs reliably.
+ const LICENCE_URLS={"CC0 1.0":"https://creativecommons.org/publicdomain/zero/1.0/","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC BY-NC 4.0":"https://creativecommons.org/licenses/by-nc/4.0/","CC BY-NC-SA 4.0":"https://creativecommons.org/licenses/by-nc-sa/4.0/","CC BY-ND 4.0":"https://creativecommons.org/licenses/by-nd/4.0/","MIT":"https://opensource.org/license/mit","Apache-2.0":"https://www.apache.org/licenses/LICENSE-2.0","BSD-3-Clause":"https://opensource.org/license/bsd-3-clause","GPL-2.0":"https://www.gnu.org/licenses/old-licenses/gpl-2.0.html","GPL-3.0":"https://www.gnu.org/licenses/gpl-3.0.html","ODC-ODbL":"https://opendatacommons.org/licenses/odbl/1-0/","ODC-By":"https://opendatacommons.org/licenses/by/1-0/","US Government Works":"https://www.usa.gov/government-works"};
+ const licenceOf=d=>d.license?(LICENCE_URLS[d.license]||d.license):"";
+ // The catalogue's "source" usually names the group that produced the resource, but for some
+ // records it names the repository that hosts it or carries provenance wording. Only a value
+ // that names a producer becomes a creator; naming a repository as the creator would be wrong.
+ const PLACEHOLDER=/^(see original|original research authors|various|multiple|unknown|not stated|n\/a)/i;
+ const HOSTED=/^(zenodo|mendeley|figshare|dataverse|borealis|ieee dataport|osf|kaggle|github|gitlab|dryad|data\.gov|datacite|openml|hugging ?face|papers ?with ?code)\b/i;
+ const PROVENANCE=/(hosted by|original dataset record|\brepository\b|\bdata portal\b|\brecord\b|\bportal\b)/i;
+ const creatorOf=d=>{const v=(d.source||"").trim();
+  return v&&!PLACEHOLDER.test(v)&&!HOSTED.test(v)&&!PROVENANCE.test(v)?{"@type":"Organization",name:v}:null;};
+ const NOT_A_KEYWORD=/^(unspecified|not stated|not applicable|not specified)/i;
+ const keywordsOf=d=>[...new Set([...(d.tasks||[]),...(d.chemistries||[]),d.category].filter(k=>k&&!NOT_A_KEYWORD.test(k)))];
+ // A record's "doi" is usually the resource's own DOI, but for some records it repeats the DOI
+ // of the paper. Only a DOI that is not the paper's is the resource's identifier; the paper is
+ // recorded separately as the citation, which is what links a dataset to the study that made it.
+ const DOI=/10\.\d{4,9}\/\S+/;
+ const doiOf=v=>{const m=DOI.exec(String(v||""));return m?m[0].replace(/[.,;]+$/,""):"";};
+ const paperDoiOf=d=>doiOf(d.paper_url||d.paper);
+ const ownDoiOf=d=>{const own=doiOf(d.doi),paper=paperDoiOf(d);return own&&own.toLowerCase()!==paper.toLowerCase()?own:"";};
+ const citationOf=d=>{const p=paperDoiOf(d);
+  if(p)return{"@type":"ScholarlyArticle",identifier:"https://doi.org/"+p,url:"https://doi.org/"+p};
+  const u=safe(d.paper_url||d.paper);return u?{"@type":"ScholarlyArticle",url:u}:null;};
  const label=d=>d.resource_type==="model_weights"?"Model weights":({data_repository:"Dataset repository",data_portal:"Data portal",source_data:"Source data",direct_download:"Data download",code_repository:"Code repository",code_only:"Code resource",publication_source:"Publication"}[d.source_type]||"Research resource");
  const link=(url,title)=>safe(url)?`<a href="${esc(url)}">${esc(title)}</a>`:"";
  const row=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`:"";
@@ -60,7 +83,29 @@ function generate(records,knee,uses){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)||seen.has(d.id)||!d.name||!d.description||!safe(d.url))throw Error("Invalid or duplicate record: "+d.id); seen.add(d.id);
   const title=d.name+" | IonSense", desc=d.description, url=page(d), type=label(d);
   const structured={"@context":"https://schema.org","@type":"WebPage",name:d.name,description:desc,url,isPartOf:{"@type":"WebSite",name:"IonSense",url:BASE},about:{"@type":"Thing",name:type},breadcrumb:{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"IonSense",item:BASE},{"@type":"ListItem",position:2,name:"Resource directory",item:BASE+"datasets/"},{"@type":"ListItem",position:3,name:d.name,item:url}]}};
-  if(["data_repository","source_data","direct_download"].includes(d.source_type)&&!d.resource_type){structured.mainEntity={"@type":"Dataset",name:d.name,description:desc,url:d.url,subjectOf:{"@type":"WebPage",url},...(d.doi?{identifier:d.doi}:{}),...(d.tasks?.length?{keywords:d.tasks}:{}),...(safe(d.license)?{license:d.license}:{})};}
+  // Describe the resource itself, with only what the catalogue records. Nothing is inferred:
+  // no file list, no access claim, and no date, because none of those are verified here.
+  const common={name:d.name,description:desc,url:d.url,subjectOf:{"@type":"WebPage",url},
+   ...(ownDoiOf(d)?{identifier:"https://doi.org/"+ownDoiOf(d)}:{}),
+   ...(keywordsOf(d).length?{keywords:keywordsOf(d)}:{}),
+   ...(licenceOf(d)?{license:licenceOf(d)}:{})};
+  const creator=creatorOf(d), citation=citationOf(d);
+  if(["data_repository","source_data","direct_download"].includes(d.source_type)&&!d.resource_type){
+   structured.mainEntity={"@type":"Dataset",...common,
+    ...(creator?{creator}:{}),
+    ...(citation?{citation}:{}),
+    ...(d.signals?.length?{variableMeasured:d.signals}:{}),
+    includedInDataCatalog:{"@type":"DataCatalog",name:"IonSense",url:BASE}};
+  } else if(d.source_type==="data_portal"){
+   structured.mainEntity={"@type":"DataCatalog",...common,...(creator?{creator}:{})};
+  } else if(["code_repository","code_only"].includes(d.source_type)){
+   structured.mainEntity={"@type":"SoftwareSourceCode",...common,codeRepository:d.url,...(creator?{creator}:{}),...(citation?{citation}:{})};
+  } else if(d.source_type==="publication_source"){
+   // The resource is the article, so its own DOI is the identifier and there is nothing to cite.
+   const articleDoi=ownDoiOf(d)||doiOf(d.doi)||paperDoiOf(d);
+   structured.mainEntity={"@type":"ScholarlyArticle",...common,headline:d.name,
+    ...(articleDoi?{identifier:"https://doi.org/"+articleDoi}:{}),...(creator?{author:creator}:{})};
+  }
   const related=records.filter(x=>x.id!==d.id&&x.category===d.category).slice(0,5);
   const paper=link(d.paper_url||d.paper,"Associated publication"), code=link(d.code_url,"Associated code"), doi=d.doi?link("https://doi.org/"+d.doi,"DOI: "+d.doi):"";
   const body=`<nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Resources</a> / ${esc(type)}</nav><article><p class="eyebrow">${esc(type)} · ${esc(d.category)}</p><h1>${esc(d.name)}</h1><p class="lead">${esc(desc)}</p><p><a class="primary" href="${esc(d.url)}">Visit original source</a></p><section><h2>Research metadata</h2><dl>${row("Source",d.source)}${row("Category",d.category)}${row("Chemistry",list(d.chemistries)||d.chemistry)}${row("Chemistry review status",d.chemistry_review_status?.replace(/_/g," "))}${row("Research tasks",list(d.tasks))}${row("Measured signals",list(d.signals))}${row("Application domains",list(d.application_domains))}${row("Scale",d.scale)}${row("Access description",d.access)}${row("Access verification",d.access_status?.replace(/_/g," ")||"Not recorded")}${row("Licence",d.license||"Check original source")}</dl></section>${d.notes?`<section><h2>Catalogue notes</h2><p>${esc(d.notes)}</p></section>`:""}<section><h2>Original sources and citation</h2><ul><li>${link(d.url,d.source||"Original resource")}</li>${[paper,code,doi].filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul><p>Metadata is curated by IonSense and may be incomplete. Cite the original research and verify suitability, access and licensing before reuse.</p></section>${related.length?`<section><h2>More resources in ${esc(d.category)}</h2><ul>${related.map(x=>`<li><a href="../${x.id}/">${esc(x.name)}</a></li>`).join("")}</ul></section>`:""}</article>`;
