@@ -2,8 +2,8 @@
   "updated": "2026-12-20",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the site blocks automated checks; 'broken' means it failed two checks in a row.",
   "summary": {
-    "ok": 124,
-    "unverified": 7,
+    "ok": 120,
+    "unverified": 11,
     "broken": 8
   },
   "datasets": {
@@ -41,8 +41,8 @@
     },
     "predicting-battery-end-of-life-from-solar-off-grid-field-data": {
       "url": "https://ora.ox.ac.uk/objects/uuid:e41d3d4c-f74e-4d76-81fd-0caa77ec6cec",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
@@ -138,8 +138,8 @@
     },
     "tum-commercial-aging": {
       "url": "https://mediatum.ub.tum.de/1713382",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
@@ -226,8 +226,8 @@
     },
     "cycle-aging-data-of-automotive-grade-li-ion-cells-under-realistic-conditions-vw-id-3": {
       "url": "https://mediatum.ub.tum.de/1748915",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
@@ -284,7 +284,7 @@
       "url": "https://www.nrel.gov/transportation/battery-failure.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 22,
+      "consecutive_failures": 23,
       "checked": "2026-12-20",
       "last_ok": null
     },
@@ -306,11 +306,11 @@
     },
     "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles": {
       "url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/data2395",
-      "status": "unverified",
-      "http": null,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-20",
-      "last_ok": "2026-12-13"
+      "last_ok": "2026-12-20"
     },
     "attention-towards-chemistry-agnostic-and-explainable-battery-lifetime-prediction-arcana": {
       "url": "https://zenodo.org/records/10293072",
@@ -375,7 +375,7 @@
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20",
-      "redirects_to": "https://www.nature.com/articles/s41467-024-54454-0?error=cookies_not_supported&code=79590e96-528e-4cf9-b6e8-e538e85dc4b6"
+      "redirects_to": "https://www.nature.com/articles/s41467-024-54454-0?error=cookies_not_supported&code=1dc1cf73-a390-4d8b-ac32-9fcb8e466019"
     },
     "wmg-dib-dataset-rapid-soh-estimation-via-eis-and-ml": {
       "url": "https://data.mendeley.com/datasets/mn9fb7xdx6/3",
@@ -424,21 +424,20 @@
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20",
-      "redirects_to": "https://www.nature.com/articles/s41467-024-54656-6?error=cookies_not_supported&code=dd88014e-f973-48af-b22c-a21598d5f2fb"
+      "redirects_to": "https://www.nature.com/articles/s41467-024-54656-6?error=cookies_not_supported&code=da6569d6-8b37-4d1c-9122-fd07d8befc6e"
     },
     "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries": {
       "url": "https://doi.org/10.14459/2024mp1762675",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
-      "last_ok": "2026-12-20",
-      "redirects_to": "https://mediatum.ub.tum.de/1762675"
+      "last_ok": "2026-12-20"
     },
     "data-repository-for-electrochemical-thermal-modelling-of-high-power-li-ion-pouch-cells": {
       "url": "https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
@@ -525,11 +524,11 @@
     },
     "accelerated-battery-life-testing-nasa": {
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
-      "status": "unverified",
-      "http": null,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-20",
-      "last_ok": "2026-12-13"
+      "last_ok": "2026-12-20"
     },
     "magbridge-battery-v1": {
       "url": "https://zenodo.org/records/20260147",
@@ -549,16 +548,16 @@
     },
     "oxford-battery-degradation-dataset-1": {
       "url": "https://ora.ox.ac.uk/objects/uuid:03ba4b01-cfed-46d3-9b1a-7d4a7bdf6fac",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
     },
     "oxford-path-dependent-degradation": {
       "url": "https://ora.ox.ac.uk/objects/uuid:de62b5d2-6154-426d-bcbb-30253ddb7d1e",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
@@ -567,7 +566,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "checked": "2026-12-20",
       "last_ok": "2026-11-15"
     },
@@ -575,7 +574,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "checked": "2026-12-20",
       "last_ok": "2026-11-15"
     },
@@ -640,7 +639,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "checked": "2026-12-20",
       "last_ok": "2026-11-15"
     },
@@ -648,7 +647,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "checked": "2026-12-20",
       "last_ok": "2026-11-15"
     },
@@ -681,7 +680,7 @@
       "url": "https://www.batteryarchive.org/study_summaries.html",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "checked": "2026-12-20",
       "last_ok": "2026-11-15"
     },
@@ -697,7 +696,7 @@
       "url": "https://www.batteryarchive.org/",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "checked": "2026-12-20",
       "last_ok": "2026-11-15"
     },
@@ -761,11 +760,12 @@
     },
     "lg-m50-parameterisation-data": {
       "url": "https://wrap.warwick.ac.uk/id/eprint/149527",
-      "status": "unverified",
-      "http": null,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-20",
-      "last_ok": "2026-12-13"
+      "last_ok": "2026-12-20",
+      "redirects_to": "https://wrap.warwick.ac.uk/id/eprint/149527/"
     },
     "samsung-50e-second-life-hppc": {
       "url": "https://zenodo.org/records/10891871",
@@ -852,7 +852,7 @@
       "url": "https://rdspace.uni-bayreuth.de/entities/researchdata/0bb95cc2-8ce9-4dcb-b7c0-4eda5949f9ed",
       "status": "broken",
       "http": null,
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "checked": "2026-12-20",
       "last_ok": null
     },
