@@ -949,17 +949,129 @@ const ICON_CHECK = () => svg('<path d="m3.5 8.5 3 3 6-7" fill="none" stroke="cur
 const extLink = (href, label, cls) => href ? h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, label, ICON_EXT()) : null;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 
+/* ---------- Query terms ----------
+   Two rules decide what a search matches.
+
+   1. A term must start at a word, not inside one. Plain substring matching made "ICA"
+      (incremental capacity analysis) match duplICAte, electrifICAtion and typICAl: 65
+      records, none of them about ICA. A letter-to-digit change counts as a word start, so
+      "18650" still finds ICR18650 and "nmc" still finds NMC811.
+
+   2. Terms researchers use interchangeably find each other. The catalogue writes LFP;
+      people type LiFePO4. Each group below is one meaning, and a record matches the term
+      if any member of its group appears. */
+/* Hyphens, underscores and slashes are spelling, not meaning: the catalogue writes
+   "incremental-capacity-based" and "fast-charging" where people type them with spaces.
+   Both the catalogue text and the query are flattened the same way before matching. */
+const normTerm = t => String(t).toLowerCase().replace(/[-_/\u2010-\u2015]+/g, ' ').replace(/\s+/g, ' ').trim();
+const SYNONYM_GROUPS = [
+  ['lfp', 'lifepo4', 'lithium iron phosphate'],
+  ['nmc', 'ncm', 'lithium nickel manganese cobalt', 'nickel manganese cobalt'],
+  ['nca', 'lithium nickel cobalt aluminium', 'lithium nickel cobalt aluminum'],
+  ['lco', 'lithium cobalt oxide'],
+  ['lmo', 'lithium manganese oxide'],
+  ['lto', 'lithium titanate'],
+  ['li-ion', 'lithium-ion', 'lithium ion', 'li ion'],
+  ['na-ion', 'sodium-ion', 'sodium ion', 'na ion', 'sodium'],
+  ['lead-acid', 'lead acid'],
+  ['solid-state', 'solid state', 'all-solid-state'],
+  ['soh', 'state of health', 'state-of-health'],
+  ['soc', 'state of charge', 'state-of-charge'],
+  ['rul', 'remaining useful life'],
+  ['eol', 'end of life', 'end-of-life'],
+  ['dod', 'depth of discharge'],
+  ['ocv', 'open circuit voltage', 'open-circuit voltage'],
+  ['eis', 'impedance spectroscopy', 'electrochemical impedance', 'impedance'],
+  ['ica', 'incremental capacity'],
+  ['dva', 'differential voltage'],
+  ['hppc', 'hybrid pulse power'],
+  ['dcir', 'internal resistance', 'dc resistance'],
+  ['knee', 'knee point', 'knee-point', 'knee onset'],
+  ['ageing', 'aging'],
+  ['degradation', 'capacity fade', 'capacity loss'],
+  ['fast charging', 'fast-charging', 'fast charge', 'fast-charge', 'xfc'],
+  ['second life', 'second-life', 'repurposing', 'reuse'],
+  ['thermal runaway', 'safety'],
+  ['bms', 'battery management'],
+  ['ev', 'electric vehicle'],
+  ['ess', 'energy storage system', 'grid storage', 'stationary storage'],
+  ['cycling', 'cycle life', 'cycle ageing', 'cycle aging'],
+  ['calendar ageing', 'calendar aging', 'storage ageing'],
+  ['formation', 'formation cycling'],
+  ['pouch', 'pouch cell'],
+  ['cylindrical', '18650', '21700'],
+  ['pack', 'module', 'battery pack'],
+  ['field data', 'real-world', 'real world', 'operational data']
+];
+const SYNONYM_OF = (() => {
+  const m = new Map();
+  for (const group of SYNONYM_GROUPS) {
+    const terms = [...new Set(group.map(normTerm))];
+    for (const term of terms) m.set(term, terms);
+  }
+  return m;
+})();
+/* Longest first, so "state of health" is read before "state". */
+const SYNONYM_PHRASES = [...SYNONYM_OF.keys()].filter(t => t.includes(' ')).sort((a, b) => b.length - a.length);
+const rxEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/* A word start: the beginning, a non-alphanumeric character, or a letter-digit change. */
+const WORD_START = '(?:^|[^a-z0-9]|[a-z](?=[0-9])|[0-9](?=[a-z]))';
+const startsWord = t => new RegExp(WORD_START + rxEsc(t), 'i');
+/* A term matches as a phrase. A term the visitor typed as several words also matches when
+   all of its words are present separately, so "calendar ageing" still finds a record that
+   says "calendar and cycle ageing". Synonyms we added stay strict: only what was typed is
+   loosened. */
+const phraseAlt = t => { const re = startsWord(t); return { t, test: hay => re.test(hay) }; };
+const wordsAlt = t => { const res = t.split(' ').map(startsWord); return { t, test: hay => res.every(re => re.test(hay)) }; };
+
+const queryCache = { q: null, groups: [] };
+/* One group per term the visitor typed, each holding the terms that count as that term. */
+function queryGroups() {
+  const q = normTerm(state.q);
+  if (queryCache.q === q) return queryCache.groups;
+  const groups = [];
+  let rest = ' ' + q + ' ';
+  for (const phrase of SYNONYM_PHRASES) {
+    const needle = ' ' + phrase + ' ';
+    let i;
+    while ((i = rest.indexOf(needle)) !== -1) {
+      groups.push({ typed: phrase, terms: SYNONYM_OF.get(phrase) });
+      rest = rest.slice(0, i) + ' ' + rest.slice(i + needle.length);
+    }
+  }
+  for (const t of rest.split(' ').filter(Boolean)) groups.push({ typed: t, terms: SYNONYM_OF.get(t) || [t] });
+  if (!groups.length) { queryCache.q = q; queryCache.groups = []; return queryCache.groups; }
+  queryCache.q = q;
+  queryCache.groups = groups.map(g => {
+    const alts = g.terms.map(phraseAlt);
+    if (g.typed.includes(' ')) alts.push(wordsAlt(g.typed));
+    return alts;
+  });
+  return queryCache.groups;
+}
+/* Every term the visitor typed, with its synonyms: what to mark in the results. */
+const queryTokens = () => queryGroups().flat().map(x => x.t);
+
 function highlight(text) {
   const tokens = queryTokens();
   if (!tokens.length || !text) return [text || ''];
-  const re = new RegExp('(' + tokens.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
-  return String(text).split(re).map((part, i) => i % 2 ? h('mark', {}, part) : part);
+  const re = new RegExp(WORD_START + '(' + tokens.map(t => rxEsc(t).replace(/ /g, '[\\s_/-]+')).join('|') + ')', 'gi');
+  const str = String(text), out = [];
+  let last = 0, m;
+  while ((m = re.exec(str))) {
+    const start = m.index + m[0].length - m[1].length;
+    if (start > last) out.push(str.slice(last, start));
+    out.push(h('mark', {}, m[1]));
+    last = start + m[1].length;
+    re.lastIndex = last;
+  }
+  if (last < str.length) out.push(str.slice(last));
+  return out;
 }
 
 /* ---------- Filtering ---------- */
-const queryTokens = () => state.q.toLowerCase().split(/\s+/).filter(Boolean);
 const modeOf = f => f.fixed || state.mode[f.key] || 'any';
-function matchesQuery(d, tokens) { return tokens.every(t => d._hay.includes(t)); }
+function matchesQuery(d, groups) { return groups.every(g => g.some(alt => alt.test(d._hay))); }
 function facetOk(d, f) {
   const sel = state.sel[f.key];
   if (!sel.size) return true;
@@ -1190,7 +1302,7 @@ function clearAll() {
 
 /* ---------- Rendering ---------- */
 function update(syncUrl = true) {
-  const tokens = queryTokens();
+  const tokens = queryGroups();
   results = sortResults(data.filter(d => passes(d, null, tokens)));
   renderFacets(tokens);
   renderOverview();
@@ -6370,7 +6482,7 @@ fetch('./datasets.json', { cache: 'no-cache' })
         ...((kneeOf(d) ? [kneeOf(d).evidence, kneeOf(d).label_status, kneeOf(d).research_use, kneeOf(d).warning] : [])),
         ...(d.application_domains || []), ...(d.research_tags || []),
         ...(d.chemistries || []), ...(d.chemistry_families || []), ...(d.tasks || []), ...(d.signals || []),
-        ...usesOf(d).flatMap(p => p.methods || [])].filter(Boolean).join(' ').toLowerCase();
+        ...usesOf(d).flatMap(p => p.methods || [])].filter(Boolean).join(' ').toLowerCase().replace(/[-_/]+/g, ' ');
       d._score = scoreOf(d);
       return d;
     });
