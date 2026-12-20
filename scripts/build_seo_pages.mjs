@@ -38,7 +38,7 @@ function researchCollections(records,knee,uses,helpers){
  files["docs/research/index.html"]=shell(title+" | IonSense",desc,dir,`<p class="eyebrow">Research-guided discovery</p><h1>${title}</h1><p class="lead">${desc}</p><p>Collections overlap and are derived from the catalogue; they are not independent dataset counts.</p><section><h2>Explore by research task</h2><ul class="directory">${indexItems.join("")}</ul></section><p><a href="../datasets/">Browse all resources</a> · <a href="../">Interactive dashboard</a></p>`,{"@context":"https://schema.org","@type":"CollectionPage",name:title,description:desc,url:dir,mainEntity:{"@type":"ItemList",numberOfItems:configs.length,itemListElement:configs.map((c,i)=>({"@type":"ListItem",position:i+1,name:c.title,url:dir+c.id+"/"}))}},"../");
  return {files,urls,counts};
 }
-function generate(records,knee,uses){
+function generate(records,knee,uses,releases){
  const BASE="https://sakthigs.github.io/IonSense-Battery-Datasets/", files={};
  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const safe=v=>typeof v==="string"&&/^https?:\/\/[^\s]+$/i.test(v)?v:"";
@@ -61,6 +61,12 @@ function generate(records,knee,uses){
  // A record's "doi" is usually the resource's own DOI, but for some records it repeats the DOI
  // of the paper. Only a DOI that is not the paper's is the resource's identifier; the paper is
  // recorded separately as the citation, which is what links a dataset to the study that made it.
+ // When the catalogue records that a resource was first made public, say so. Only a date the
+ // catalogue calls a release is a publication date; a repository or project being created is
+ // not the same claim, so that is reported as dateCreated on a code resource and left off a
+ // dataset entirely.
+ const released=d=>{const r=releases[d.id];return r&&/^(Released|Listed on)/.test(r.kind||"")?r.date:"";};
+ const created=d=>{const r=releases[d.id];return r&&/created$/i.test(r.kind||"")?r.date:"";};
  const DOI=/10\.\d{4,9}\/\S+/;
  const doiOf=v=>{const m=DOI.exec(String(v||""));return m?m[0].replace(/[.,;]+$/,""):"";};
  const paperDoiOf=d=>doiOf(d.paper_url||d.paper);
@@ -93,18 +99,21 @@ function generate(records,knee,uses){
   if(["data_repository","source_data","direct_download"].includes(d.source_type)&&!d.resource_type){
    structured.mainEntity={"@type":"Dataset",...common,
     ...(creator?{creator}:{}),
+    ...(released(d)?{datePublished:released(d)}:{}),
     ...(citation?{citation}:{}),
     ...(d.signals?.length?{variableMeasured:d.signals}:{}),
     includedInDataCatalog:{"@type":"DataCatalog",name:"IonSense",url:BASE}};
   } else if(d.source_type==="data_portal"){
-   structured.mainEntity={"@type":"DataCatalog",...common,...(creator?{creator}:{})};
+   structured.mainEntity={"@type":"DataCatalog",...common,...(creator?{creator}:{}),...(released(d)?{datePublished:released(d)}:{})};
   } else if(["code_repository","code_only"].includes(d.source_type)){
-   structured.mainEntity={"@type":"SoftwareSourceCode",...common,codeRepository:d.url,...(creator?{creator}:{}),...(citation?{citation}:{})};
+   structured.mainEntity={"@type":"SoftwareSourceCode",...common,codeRepository:d.url,...(creator?{creator}:{}),...(citation?{citation}:{}),
+    ...(released(d)?{datePublished:released(d)}:{}),...(created(d)?{dateCreated:created(d)}:{})};
   } else if(d.source_type==="publication_source"){
    // The resource is the article, so its own DOI is the identifier and there is nothing to cite.
    const articleDoi=ownDoiOf(d)||doiOf(d.doi)||paperDoiOf(d);
    structured.mainEntity={"@type":"ScholarlyArticle",...common,headline:d.name,
-    ...(articleDoi?{identifier:"https://doi.org/"+articleDoi}:{}),...(creator?{author:creator}:{})};
+    ...(articleDoi?{identifier:"https://doi.org/"+articleDoi}:{}),...(creator?{author:creator}:{}),
+    ...(released(d)?{datePublished:released(d)}:{})};
   }
   const related=records.filter(x=>x.id!==d.id&&x.category===d.category).slice(0,5);
   const paper=link(d.paper_url||d.paper,"Associated publication"), code=link(d.code_url,"Associated code"), doi=d.doi?link("https://doi.org/"+d.doi,"DOI: "+d.doi):"";
@@ -122,7 +131,10 @@ function generate(records,knee,uses){
 const records=JSON.parse(fs.readFileSync(path.join(root,'docs/datasets.json'),'utf8'));
 const knee=JSON.parse(fs.readFileSync(path.join(root,"docs/knee_quality.json"),"utf8"));
 const uses=JSON.parse(fs.readFileSync(path.join(root,"docs/research_uses.json"),"utf8"));
-const files=generate(records,knee,uses); const check=process.argv.includes('--check');
+// Release dates are maintained by a weekly bot; that workflow regenerates these pages in the
+// same commit, so the pages and the dates cannot drift apart on main.
+const releases=JSON.parse(fs.readFileSync(path.join(root,"docs/release_dates.json"),"utf8")).datasets||{};
+const files=generate(records,knee,uses,releases); const check=process.argv.includes('--check');
 const dir=path.join(root,'docs/datasets');
 const stale=fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!Object.hasOwn(files,'docs/datasets/'+x.name+'/index.html')):[];
 if(stale.length){throw Error('Remove obsolete generated resource directories explicitly: '+stale.map(x=>x.name).join(', '));}

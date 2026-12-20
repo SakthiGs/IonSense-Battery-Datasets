@@ -28,15 +28,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - name: Look up release dates
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/update_release_dates.py | tee -a "$GITHUB_STEP_SUMMARY"
+      # The resource pages carry each release date in their structured data, so they are
+      # rebuilt here and published in the same commit. Pages that disagree with the data
+      # they were built from would otherwise sit on main until a later PR went red.
+      - name: Rebuild the resource pages from the new dates
+        run: node scripts/build_seo_pages.mjs
       - name: Publish metadata (safe retry after concurrent commits)
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           python scripts/publish_generated_metadata.py \
-            docs/release_dates.json \
             "Update dataset release dates" \
-            scripts/update_release_dates.py
+            --output docs/release_dates.json \
+            --output docs/datasets \
+            --output docs/research \
+            --output docs/sitemap.xml \
+            --rerun scripts/update_release_dates.py \
+            --rerun scripts/build_seo_pages.mjs
