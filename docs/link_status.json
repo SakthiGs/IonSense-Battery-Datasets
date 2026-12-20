@@ -1,10 +1,10 @@
 {
   "updated": "2026-12-20",
-  "note": "Weekly automated check of each dataset's data link. 'unverified' means the site blocks automated checks; 'broken' means it failed two checks in a row.",
+  "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
     "ok": 120,
-    "unverified": 11,
-    "broken": 8
+    "unverified": 17,
+    "broken": 2
   },
   "datasets": {
     "home-storage-rwth": {
@@ -564,7 +564,9 @@
     },
     "sandia-commercial-cell-degradation": {
       "url": "https://www.batteryarchive.org/study_summaries.html",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://www.batteryarchive.org",
       "http": null,
       "consecutive_failures": 9,
       "checked": "2026-12-20",
@@ -572,7 +574,9 @@
     },
     "hnei-lg-icr18650c2-variability": {
       "url": "https://www.batteryarchive.org/study_summaries.html",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://www.batteryarchive.org",
       "http": null,
       "consecutive_failures": 9,
       "checked": "2026-12-20",
@@ -637,7 +641,9 @@
     },
     "umich-battery-expansion": {
       "url": "https://www.batteryarchive.org/study_summaries.html",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://www.batteryarchive.org",
       "http": null,
       "consecutive_failures": 9,
       "checked": "2026-12-20",
@@ -645,7 +651,9 @@
     },
     "umich-formation-protocols": {
       "url": "https://www.batteryarchive.org/study_summaries.html",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://www.batteryarchive.org",
       "http": null,
       "consecutive_failures": 9,
       "checked": "2026-12-20",
@@ -678,7 +686,9 @@
     },
     "ul-purdue-degradation-safety": {
       "url": "https://www.batteryarchive.org/study_summaries.html",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://www.batteryarchive.org",
       "http": null,
       "consecutive_failures": 9,
       "checked": "2026-12-20",
@@ -694,7 +704,9 @@
     },
     "battery-archive": {
       "url": "https://www.batteryarchive.org/",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://www.batteryarchive.org",
       "http": null,
       "consecutive_failures": 9,
       "checked": "2026-12-20",
@@ -1128,5 +1140,8 @@
       "checked": "2026-12-20",
       "last_ok": "2026-12-20"
     }
+  },
+  "unreachable_hosts": {
+    "https://www.batteryarchive.org": "2026-12-20"
   }
 }

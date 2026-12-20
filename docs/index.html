@@ -5966,7 +5966,9 @@ function openDetail(d, jump) {
   const lk = linkOf(d);
   if (lk) add('Data link', lk.status === 'ok' ? h('span', { class: 'status ok', style: 'margin-left:0' }, ICON_CHECK(), 'Working')
       : lk.status === 'broken' ? h('span', { class: 'status', style: 'margin-left:0' }, 'May be broken')
-      : h('span', { style: 'color:var(--ink-2)' }, 'Site blocks automated checks'),
+      : h('span', { style: 'color:var(--ink-2)' }, lk.reason === 'host_unreachable'
+          ? 'Not confirmed: the host did not answer our checker'
+          : 'Site blocks automated checks'),
     h('span', { style: 'color:var(--muted);font-size:13px;margin-left:6px' }, `checked ${fmtDay(lk.checked)}`));
   add('Licence', d.license || '');
   add('Samples', typeof d.samples === 'number' ? d.samples.toLocaleString() : '');
