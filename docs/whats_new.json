@@ -1,11 +1,10 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "note": "Datasets and studies added to IonSense, by the day they first appeared in the catalogue.",
   "new_datasets": {
     "alkali-metal-electrolyte-response": "2026-12-06",
     "aspilsan-eight-cell-eis-ici": "2026-12-06",
     "aurora-robotic-battery-data": "2026-12-06",
-    "bayreuth-three-electrode-degradation-modes-2026": "2026-11-14",
     "dielectrophoretic-electrode-sorting": "2026-12-06",
     "digibat-discovery-benchmark": "2026-12-06",
     "dry-coating-nmc-extrusion": "2026-12-06",
@@ -29,7 +28,6 @@
     "ptma-organic-cells": "2026-12-06",
     "rapid-impedance-relaxation": "2026-12-06",
     "reused-battery-deep-sorting": "2026-12-06",
-    "rwth-nmc622-eis-soh-aging-2026": "2026-11-14",
     "semisolid-module-normal-operation": "2026-12-06",
     "separator-quality-control-data": "2026-12-06",
     "silicon-burnout-60cells": "2026-12-06",
@@ -248,12 +246,12 @@
         {
           "datasets": [
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
-            },
-            {
               "id": "sandia-commercial-cell-degradation",
               "name": "Sandia Commercial Cell Degradation Dataset (SNL)"
+            },
+            {
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
               "id": "closed-loop-fast-charging-optimisation",
@@ -284,12 +282,12 @@
         {
           "datasets": [
             {
-              "id": "panasonic-18650pf-data",
-              "name": "Panasonic 18650PF Li-ion Battery Data"
-            },
-            {
               "id": "lg-18650hg2-mcmaster",
               "name": "LG 18650HG2 Li-ion Battery Data (McMaster)"
+            },
+            {
+              "id": "panasonic-18650pf-data",
+              "name": "Panasonic 18650PF Li-ion Battery Data"
             }
           ],
           "title": "Estimating State of Charge for xEV batteries using 1D Convolutional Neural Networks and Transfer Learning",
@@ -610,16 +608,16 @@
         {
           "datasets": [
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
-            },
-            {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
             },
             {
               "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
               "name": "HUST Battery Dataset (77 LFP cells)"
+            },
+            {
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
               "id": "early-cycle-life",
@@ -634,12 +632,12 @@
         {
           "datasets": [
             {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
-            },
-            {
               "id": "data-driven-capacity-estimation-from-voltage-relaxation",
               "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
+            },
+            {
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
               "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
@@ -682,16 +680,16 @@
         {
           "datasets": [
             {
-              "id": "nasa-battery-data-set",
-              "name": "NASA Battery Data Set"
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
               "id": "calce-battery-data",
               "name": "CALCE Battery Data (University of Maryland)"
             },
             {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+              "id": "nasa-battery-data-set",
+              "name": "NASA Battery Data Set"
             }
           ],
           "title": "Multi-dataset battery health prediction model for sustainable electric vehicle systems using quantum machine learning",
@@ -770,12 +768,12 @@
         {
           "datasets": [
             {
-              "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
-              "name": "Second-Life Lithium-Ion Battery Aging Dataset Based on Grid Storage Cycling"
-            },
-            {
               "id": "lithium-ion-battery-aging-dataset-based-on-ev-real-driving-profiles",
               "name": "Lithium-Ion Battery Aging Dataset Based on EV Real-Driving Profiles"
+            },
+            {
+              "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
+              "name": "Second-Life Lithium-Ion Battery Aging Dataset Based on Grid Storage Cycling"
             }
           ],
           "title": "Second-life lithium-ion battery aging dataset based on grid storage cycling",
