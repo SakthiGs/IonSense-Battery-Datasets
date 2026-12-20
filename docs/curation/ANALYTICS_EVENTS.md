@@ -1,6 +1,6 @@
 # Usage signals sent to Google Analytics
 
-The dashboard sends five events beyond the standard page view. They answer the questions a
+The dashboard sends six events beyond the standard page view. They answer the questions a
 catalogue owner actually has: what are people looking for, what are we missing, and which
 sources do they follow.
 
@@ -11,8 +11,9 @@ sources do they follow.
 | `filter_select` | a facet value is ticked (not when unticked) | `filter_name`, `filter_value` |
 | `dataset_open` | a record's detail panel is opened | `dataset_id`, `dataset_category` |
 | `outbound_click` | a link to another site is clicked, from a card or a panel | `link_domain`, `link_url`, `dataset_id`, `link_text` |
+| `suggest_click` | the suggestion form is opened from a search that found nothing | `search_term`, `result_count` |
 
-`search_no_results` is the most useful of the five: every one is a researcher who expected
+`search_no_results` is the most useful of them: every one is a researcher who expected
 something the catalogue does not have yet.
 
 ## Seeing them in GA4

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the catalogue
+    url: https://sakthigs.github.io/IonSense-Battery-Datasets/
+    about: Search the indexed resources before suggesting a new one.
+  - name: How records are assessed
+    url: https://github.com/SakthiGs/IonSense-Battery-Datasets/blob/main/docs/READINESS_METHOD.md
+    about: What the readiness passports claim, and what they deliberately do not.

@@ -1,0 +1,45 @@
+name: Report a correction
+description: Tell us about a record whose metadata, link or licence is wrong.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every correction needs the link that supports it. IonSense does not change a record on
+        inference alone, so the evidence matters as much as the fix.
+  - type: input
+    id: record
+    attributes:
+      label: Which record?
+      description: Its name, or the dashboard link to it.
+      placeholder: https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/...
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: What is wrong?
+      options:
+        - The source link
+        - The licence
+        - The chemistry
+        - The measurements or research tasks
+        - The description
+        - It duplicates another record
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say instead?
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Link that supports the correction
+      description: The page on the original source that states the correct value.
+    validations:
+      required: true
