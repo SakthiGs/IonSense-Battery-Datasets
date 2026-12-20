@@ -111,6 +111,36 @@
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/symmetric-bipolar-pulse-capacity-2026/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasa-rw9-rw11-processed-soh-2026/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/offenburg-large-format-lfp-aging-2026/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-hierarchical-soc/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-cold-start/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-high-throughput-formation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-electrolyte-active-learning/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/silicon-burnout-60cells/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-reference-pouch/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/semisolid-module-normal-operation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/aspilsan-eight-cell-eis-ici/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/reused-battery-deep-sorting/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/rapid-impedance-relaxation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ptma-organic-cells/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-electrolyte-additives/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-metal-chloride-cycling/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/electroacoustic-impedance-deformation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/kit-electrolyte-5035/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mit-polymer-electrolyte-discovery/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/digibat-discovery-benchmark/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/aurora-robotic-battery-data/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/printed-electrode-quality-images/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sulfide-solid-state-regulators/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sodium-solid-state-interlayers/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/thermal-electrochemical-parameterisation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/dry-coating-nmc-extrusion/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ev-weld-quality-images/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/separator-quality-control-data/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/futuram-battery-compositions/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-storage-solvent-cointercalation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/alkali-metal-electrolyte-response/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/dielectrophoretic-electrode-sorting/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lco-available-power-measurements/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/soh-estimation/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/rul-prediction/</loc></url>
