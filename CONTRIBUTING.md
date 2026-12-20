@@ -4,7 +4,14 @@ Thank you for helping improve this cross-domain battery research catalogue. It c
 
 ## Propose a record or correction
 
-[Open an issue](https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new) and include:
+Two forms collect what a record needs, so nothing has to be chased up afterwards:
+
+- [Suggest a dataset or resource](https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=suggest-a-dataset.yml)
+- [Report a correction](https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=report-a-correction.yml) — a correction needs the link that supports it.
+
+The dashboard also offers the first form whenever a search finds nothing, carrying the words that found nothing.
+
+Either way, what a record needs is:
 
 - Record title and **original source URL** (ideally a DOI or publisher/repository page).
 - Link to the relevant paper or documentation, if available.

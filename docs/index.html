@@ -609,7 +609,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
       <span class="brand-sub">Battery research dataset finder</span>
     </a>
     <nav aria-label="Project links">
-      <a class="navlink wide" href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new" target="_blank" rel="noopener noreferrer">Suggest a dataset</a>
+      <a class="navlink wide" href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=suggest-a-dataset.yml" target="_blank" rel="noopener noreferrer">Suggest a dataset</a>
       <a class="navlink gap-nav" href="?view=gaps#results">Research Gaps</a>
       <a class="navlink" href="#cite">Cite</a>
       <a class="navlink" href="https://github.com/SakthiGs/IonSense-Battery-Datasets" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -723,7 +723,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
   </section>
   <div class="foot-in">
     <p>IonSense is a cross-domain battery research directory, not a dataset host. Entries may link to datasets, source data, papers, code or models. Check original access terms and cite the creators. Application labels and other metadata are provisional until verified at source.</p>
-    <p><a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues" target="_blank" rel="noopener noreferrer">Report a correction</a></p>
+    <p><a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=report-a-correction.yml" target="_blank" rel="noopener noreferrer">Report a correction</a></p>
   </div>
 </footer>
 
@@ -2393,16 +2393,28 @@ function drill(cat, task, pinned) {
   if (!pinned) $('#results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
+/* A search that finds nothing is the clearest signal of what the catalogue is missing, so
+   offer the suggestion form from here, carrying the words that found nothing. */
+function suggestUrl(q) {
+  const u = new URL('https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new');
+  u.searchParams.set('template', 'suggest-a-dataset.yml');
+  if (q) { u.searchParams.set('title', 'Suggest: ' + q); u.searchParams.set('searched', q); }
+  return u.toString();
+}
 function emptyState() {
   const actions = [];
   const q = state.q.trim();
   if (q) actions.push(h('button', { type: 'button', class: 'btn', onclick: () => { state.q = ''; $('#q').value = ''; update(); } }, `Clear search “${q}”`));
   const last = state.lastAdded;
   if (last && state.sel[last.key].has(last.value)) actions.push(h('button', { type: 'button', class: 'btn', onclick: () => toggle(last.key, last.value, false) }, `Remove “${last.value}”`));
-  if (selectionCount()) actions.push(h('button', { type: 'button', class: 'btn primary', onclick: clearAll }, 'Clear all filters'));
+  if (selectionCount()) actions.push(h('button', { type: 'button', class: 'btn', onclick: clearAll }, 'Clear all filters'));
+  actions.push(h('a', {
+    class: 'btn primary', href: suggestUrl(q), target: '_blank', rel: 'noopener noreferrer',
+    onclick: () => track('suggest_click', { search_term: trackable(q), result_count: results.length })
+  }, q ? 'Tell us about a dataset we are missing' : 'Suggest a dataset'));
   return h('div', { class: 'empty' },
     h('h3', {}, 'No datasets match'),
-    h('p', {}, q ? 'Nothing in the catalogue matches this search with the filters you have on. Try a broader word, or loosen a filter.' : 'This combination of filters has no datasets. Remove one to widen the results.'),
+    h('p', {}, q ? 'Nothing in the catalogue matches this search with the filters you have on. Try a broader word, loosen a filter, or tell us what you were looking for.' : 'This combination of filters has no datasets. Remove one to widen the results.'),
     actions.length ? h('div', { class: 'row' }, actions) : null);
 }
 

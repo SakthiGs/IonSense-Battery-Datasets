@@ -1,0 +1,101 @@
+name: Suggest a dataset or resource
+description: Propose a battery research dataset, data portal, publication, code repository or model that IonSense should index.
+title: "Suggest: "
+labels: ["dataset candidate"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping the catalogue grow. Fill in what the source actually states and
+        leave the rest blank. IonSense records what a source says, so a blank field is better
+        than a guess, and "no licence found" is not the same as "unlicensed".
+  - type: input
+    id: name
+    attributes:
+      label: Name of the resource
+      placeholder: Oxford Battery Degradation Dataset 1
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Original source URL
+      description: The page where the resource lives. A DOI, repository record or publisher page is best.
+      placeholder: https://doi.org/10.5287/...
+    validations:
+      required: true
+  - type: input
+    id: paper
+    attributes:
+      label: Paper or documentation
+      description: The study the resource came from, if there is one.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of resource is it?
+      options:
+        - Raw dataset
+        - Data portal or archive
+        - Publication with source data
+        - Code repository
+        - Model weights
+        - Synthetic or simulated data
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it contain?
+      description: Cells, conditions, what was recorded, how long it ran. A few sentences from the source is plenty.
+    validations:
+      required: true
+  - type: input
+    id: tasks
+    attributes:
+      label: Research tasks
+      description: What the data supports, for example SOH estimation, RUL prediction, knee onset, fault detection.
+  - type: input
+    id: signals
+    attributes:
+      label: Measurements recorded
+      placeholder: Voltage, current, temperature, EIS
+  - type: input
+    id: chemistry
+    attributes:
+      label: Chemistry
+      description: Only if the source states it. Leave blank if it does not.
+  - type: input
+    id: scale
+    attributes:
+      label: Cell or system scale
+      placeholder: 8 cells, pack level, fleet of 21 systems
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Application domain
+      description: Only if the source supports it. Pick "Not established" rather than inferring from the title.
+      options:
+        - Not established
+        - Electric vehicles
+        - Stationary storage
+        - Industrial or portable
+        - Aerospace
+        - Recycling and second life
+  - type: input
+    id: license
+    attributes:
+      label: Licence
+      description: Copy what the page states, and paste the URL of the page that states it.
+  - type: input
+    id: searched
+    attributes:
+      label: What were you searching for?
+      description: If you looked for this on the dashboard and did not find it, the words you used help us see what the catalogue is missing.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the catalogue and this resource does not appear to be indexed yet.
+        - label: The details above come from the source itself, not from my own inference.
