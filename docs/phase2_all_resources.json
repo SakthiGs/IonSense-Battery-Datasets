@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "register_id": "ionsense-phase2-all-resources-2026-12-05",
-  "generated_on": "2026-12-05",
+  "generated_on": "2026-12-20",
   "purpose": "Conservative, catalogue-wide Phase 2 verification queue; provides explicit, evidence-linked states for every indexed resource without inventing validations.",
   "provenance": [
     "docs/datasets.json",
@@ -9,7 +9,7 @@
     "docs/phase2_source_audit_2026-11-15.json",
     "docs/phase2_file_evidence_2026-11-15.json"
   ],
-  "scope_note": "109 indexed research resources include portals, code, papers and direct data deposits. They are not 109 independent or necessarily downloadable experimental datasets.",
+  "scope_note": "139 indexed research resources include portals, code, papers and direct data deposits. They are not 139 independent or necessarily downloadable experimental datasets.",
   "metadata_suppression_note": "Existing IonSense chemistry and knee assessments remain separate. This file does not automatically promote passport readiness evidence.",
   "status_definitions": {
     "original_source_described": "A specific primary publication or source record was desk-reviewed in the initial pilot. No original raw-file validation implied.",
@@ -22,18 +22,18 @@
     "landing_broken": "Link monitor flagged the source; requires original URL correction or manual verification."
   },
   "summary": {
-    "indexed_resources": 109,
-    "full_record_status_coverage": 109,
+    "indexed_resources": 139,
+    "full_record_status_coverage": 139,
     "independently_reviewed_original_source_records": 15,
-    "documentation_review_pending": 94,
+    "documentation_review_pending": 124,
     "resources_with_subsets_of_local_file_bytes_inspected": 3,
     "locally_inspected_members_of_initial_15": 2,
-    "local_file_inspection_pending": 106,
+    "local_file_inspection_pending": 136,
     "publisher_authenticated_complete_resources": 0,
     "scientifically_validated_for_task": 0,
     "landing_page_monitor": {
       "as_of": "2026-11-29",
-      "reachable": 93,
+      "reachable": 123,
       "unverified": 8,
       "broken": 8
     },
@@ -4137,6 +4137,1176 @@
         "runnable_reference_benchmark": "not_verified"
       },
       "recommended_next_check": "Inspect the original checkup and MATLAB cycling files, cell IDs, ageing protocols and capacity references before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-ion-hierarchical-soc": {
+      "resource_name": "Sodium-Ion Hierarchical SOC Estimation",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/13836819",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-ion-cold-start": {
+      "resource_name": "Sodium-Ion and Lead-Acid Cold-Start Comparison",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/17459188",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-ion-high-throughput-formation": {
+      "resource_name": "High-Throughput Sodium-Ion Formation and Cycling",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/7981011",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-electrolyte-active-learning": {
+      "resource_name": "Sodium Electrolyte Active Learning",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18429013",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "silicon-burnout-60cells": {
+      "resource_name": "Silicon Burn-Out Diagnostics — 60 Pouch Cells",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/20259651",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-ion-reference-pouch": {
+      "resource_name": "Sodium-Ion Reference System — Powder to Pouch Cell",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/12165686",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "semisolid-module-normal-operation": {
+      "resource_name": "Semi-Solid-State Module Thermal and Electrical Measurements",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/17802637",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "aspilsan-eight-cell-eis-ici": {
+      "resource_name": "Aspilsan NMC622 Ageing — EIS and ICI",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/14606633",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "reused-battery-deep-sorting": {
+      "resource_name": "Deep Sorting of Reused Batteries — 86 Cells",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/14859405",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "rapid-impedance-relaxation": {
+      "resource_name": "Rapid Impedance Extraction from Relaxation Signals",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18494770",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "ptma-organic-cells": {
+      "resource_name": "PTMA Organic Battery Cell Design Dataset",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/8348590",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-electrolyte-additives": {
+      "resource_name": "Sodium Battery Electrolyte Additive Dataset",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/14556036",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-metal-chloride-cycling": {
+      "resource_name": "Sodium-Metal Chloride Cell and Module Cycling",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18258593",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "electroacoustic-impedance-deformation": {
+      "resource_name": "Electrical and Acoustic Impedance with Cell Deformation",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/19608839",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "kit-electrolyte-5035": {
+      "resource_name": "KIT/Jülich Electrolyte Conductivity — 5,035 Experiments",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/7244939",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "mit-polymer-electrolyte-discovery": {
+      "resource_name": "MIT Autonomous Polymer Electrolyte Discovery",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/16741235",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "digibat-discovery-benchmark": {
+      "resource_name": "DIGIBAT Discovery Benchmark",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/20532539",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "aurora-robotic-battery-data": {
+      "resource_name": "Aurora Autonomous Robotic Battery Materials Platform",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/15481956",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "printed-electrode-quality-images": {
+      "resource_name": "Printed Electrode Surface Quality Images",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18500397",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "sulfide-solid-state-regulators": {
+      "resource_name": "Sulfide Solid-State Electrolyte Interfacial Regulators",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/20680739",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "sodium-solid-state-interlayers": {
+      "resource_name": "Anode-Free Sodium Solid-State Interlayer Measurements",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18786491",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "thermal-electrochemical-parameterisation": {
+      "resource_name": "Thermal–Electrochemical Battery Parameterisation",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/5171874",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "dry-coating-nmc-extrusion": {
+      "resource_name": "Industrial Dry Coating of NMC Electrodes",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18154015",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "ev-weld-quality-images": {
+      "resource_name": "EV Battery Weld Surface Defect Images",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/14025630",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "separator-quality-control-data": {
+      "resource_name": "Battery Separator Quality Control — Example Data",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/5665584",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "futuram-battery-compositions": {
+      "resource_name": "FutuRaM Battery Material Composition Data",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/19957568",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "na-storage-solvent-cointercalation": {
+      "resource_name": "Sodium Storage and Solvent Co-Intercalation",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/20728620",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "alkali-metal-electrolyte-response": {
+      "resource_name": "Alkali Metal Electrochemical Response in Liquid Electrolytes",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/17737547",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "dielectrophoretic-electrode-sorting": {
+      "resource_name": "Electrode Material Sorting by Dielectrophoresis",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/7593873",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
+      "blockers": [
+        "Original release files and task-specific labels have not been independently inspected."
+      ]
+    },
+    "lco-available-power-measurements": {
+      "resource_name": "LCO Pouch Cell Available Power Measurements",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/12543440",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-20",
+        "reachability": "ok",
+        "http_status": 200,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue addition reviewed at landing-page level; not included in the formal Phase 2 primary-source audit register."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Inspect the original source files, cell or sample identifiers, measurement protocols and task labels listed on the landing page before any task-specific validation.",
       "blockers": [
         "Original release files and task-specific labels have not been independently inspected."
       ]
