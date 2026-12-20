@@ -12,7 +12,7 @@
     "url": { "type": "string", "pattern": "^https?://[^\\s]+$" },
     "record": {
       "type": "object",
-      "required": ["id", "name", "category", "chemistry", "tasks", "source", "description", "url", "signals", "source_type", "application_domains", "chemistries", "chemistry_review_status"],
+      "required": ["id", "name", "category", "chemistry", "tasks", "source", "description", "url", "signals", "source_type", "chemistries", "chemistry_review_status"],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
         "name": { "$ref": "#/$defs/nonEmpty" },
@@ -37,7 +37,7 @@
         },
         "access_status": { "type": "string" },
         "chemistry_review_status": {
-          "enum": ["source_verified", "not_stated", "inferred_related_source", "needs_source_verification", "not_applicable", "catalogue_label_not_independently_verified", "confirmed_by_users"]
+          "enum": ["not_checked", "source_verified", "not_stated", "inferred_related_source", "needs_source_verification", "not_applicable", "catalogue_label_not_independently_verified", "confirmed_by_users"]
         }
       },
       "additionalProperties": true
