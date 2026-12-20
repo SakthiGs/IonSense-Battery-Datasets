@@ -1,6 +1,6 @@
 # Usage signals sent to Google Analytics
 
-The dashboard sends six events beyond the standard page view. They answer the questions a
+The dashboard sends seven events beyond the standard page view. They answer the questions a
 catalogue owner actually has: what are people looking for, what are we missing, and which
 sources do they follow.
 
@@ -12,6 +12,7 @@ sources do they follow.
 | `dataset_open` | a record's detail panel is opened | `dataset_id`, `dataset_category` |
 | `outbound_click` | a link to another site is clicked, from a card or a panel | `link_domain`, `link_url`, `dataset_id`, `link_text` |
 | `suggest_click` | the suggestion form is opened from a search that found nothing | `search_term`, `result_count` |
+| `citation_copy` | a record's BibTeX entry is copied | `dataset_id`, `has_doi` |
 
 `search_no_results` is the most useful of them: every one is a researcher who expected
 something the catalogue does not have yet.
