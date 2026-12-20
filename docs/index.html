@@ -1014,7 +1014,10 @@ function buildFacets() {
     f.rows = f.options.map((v, i) => {
       const id = `opt-${f.key}-${i}`;
       const input = h('input', { type: 'checkbox', id });
-      input.addEventListener('change', () => toggle(f.key, v, input.checked));
+      input.addEventListener('change', () => {
+        toggle(f.key, v, input.checked);
+        if (input.checked) track('filter_select', { filter_name: trackable(f.key), filter_value: trackable(v) });
+      });
       const n = h('span', { class: 'n' });
       const bar = h('i');
       const row = h('label', { class: 'opt', for: id }, input, h('span', { class: 'opt-label' }, v), n, h('span', { class: 'bar', 'aria-hidden': 'true' }, bar));
@@ -2037,7 +2040,13 @@ function renderResults() {
   const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk : null;
   const view = $('#view');
   view.removeAttribute('aria-busy');
-  if (state.view === 'gaps') view.replaceChildren(researchGapsView());
+  if (state.view === 'gaps' && !EVIDENCE_READY) {
+    ensureEvidence().then(() => { if (state.view === 'gaps') renderResults(); });
+    view.setAttribute('aria-busy', 'true');
+    view.replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'Reading the evidence record\u2026'),
+      h('p', {}, 'Research Gaps compares the readiness passports with the published studies.')));
+  }
+  else if (state.view === 'gaps') view.replaceChildren(researchGapsView());
   else if (!n) view.replaceChildren(emptyState());
   else if (state.view === 'table') view.replaceChildren(tableView());
   else if (state.view === 'coverage') view.replaceChildren(coverageView());
@@ -2049,8 +2058,9 @@ function renderResults() {
 }
 
 /* A research manifest is a metadata snapshot, not a redistribution of source data or a verified benchmark. */
-function exportResearchManifest() {
+async function exportResearchManifest() {
   if (!results.length) return;
+  await ensureEvidence();
   const selected = new Set(results.map(d => d.id));
   const payload = {
     schema_version: 1,
@@ -5636,7 +5646,8 @@ function openMetrics(d) {
   writeUrl();
 }
 
-function downloadReadinessPassport(d) {
+async function downloadReadinessPassport(d) {
+  await ensureEvidence();
   const p = passportOf(d);
   if (!p) return;
   const exportData = {
@@ -5665,7 +5676,9 @@ function downloadReadinessPassport(d) {
 
 function phase2CoverageLine(d) {
   const entry = phase2AuditOf(d);
-  if (!entry) return h('p', { class: 'passport-sub' }, 'Phase 2 audit registry unavailable; no certification implied.');
+  if (!entry) return h('p', { class: 'passport-sub' }, EVIDENCE_READY
+    ? 'Phase 2 audit registry unavailable; no certification implied.'
+    : 'Reading the Phase 2 audit registry\u2026');
   const docReviewed = entry.documentation.state === 'original_source_described';
   const inspected = entry.local_file_inspection.state === 'connected_drive_copy_inspected';
   const linkState = entry.landing_page_monitor.reachability;
@@ -5680,6 +5693,12 @@ function phase2CoverageLine(d) {
 }
 
 function readinessPassportSection(d) {
+  if (!EVIDENCE_READY) {
+    ensureEvidence().then(() => { if (dlg.open && state.open === d.id && !state.metrics) openDetail(d); });
+    return h('section', { class: 'readiness-passport', 'aria-label': 'Data Readiness Passport', 'aria-busy': 'true' },
+      h('h3', {}, 'Data Readiness Passport'),
+      h('p', { class: 'passport-sub' }, 'Reading the evidence record\u2026'));
+  }
   const passport = passportOf(d);
   if (!passport) return h('section', { class: 'readiness-passport', 'aria-label': 'Data Readiness Passport' },
     h('h3', {}, 'Data Readiness Passport'),
@@ -5801,6 +5820,7 @@ function compatibilitySection(a){
 
 function openDetail(d, jump) {
   hideTip();
+  if (state.open !== d.id) track('dataset_open', { dataset_id: trackable(d.id), dataset_category: trackable(d.category) });
   const focusKey = dlg.open && dlg.contains(document.activeElement) ? document.activeElement.dataset.fk : null;
   const keepScroll = dlg.open && state.open === d.id ? $('#detail-body').scrollTop : 0;
   state.open = d.id; state.metrics = false;
@@ -6189,7 +6209,19 @@ try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', pain
 paintThemeBtn();
 
 /* ---------- Controls ---------- */
-$('#q').addEventListener('input', e => { state.q = e.target.value; update(); });
+let searchTimer = null, lastTracked = '';
+$('#q').addEventListener('input', e => {
+  state.q = e.target.value; update();
+  /* One event per settled query, not one per keystroke. */
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const q = state.q.trim().toLowerCase();
+    if (q.length < 3 || q === lastTracked) return;
+    lastTracked = q;
+    track('search', { search_term: trackable(q), result_count: results.length });
+    if (!results.length) track('search_no_results', { search_term: trackable(q) });
+  }, 1200);
+});
 const wideQuery = matchMedia('(min-width: 641px)');
 const setPlaceholder = () => { $('#q').placeholder = wideQuery.matches ? 'Search by name, institution, measurement or keyword' : 'Search datasets'; };
 try { wideQuery.addEventListener('change', setPlaceholder); } catch (e) {}
@@ -6197,6 +6229,24 @@ setPlaceholder();
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; update(); });
 $('#export-manifest').addEventListener('click', exportResearchManifest);
 document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => { state.view = b.dataset.view; update(); }));
+document.addEventListener('click', e => {
+  const a = e.target && typeof e.target.closest === 'function' ? e.target.closest('a[href^="http"]') : null;
+  if (!a) return;
+  let host = '';
+  try { host = new URL(a.href).hostname; } catch (err) { return; }
+  if (!host || host === window.location.hostname) return;
+  const card = a.closest('[data-card]');
+  track('outbound_click', {
+    link_domain: trackable(host),
+    link_url: trackable(a.href),
+    dataset_id: trackable(card ? card.dataset.card : (dlg.open ? state.open : '')),
+    link_text: trackable((a.textContent || '').trim())
+  });
+}, { capture: true });
+$('#view').addEventListener('pointerover', warmEvidence, { passive: true });
+$('#view').addEventListener('focusin', warmEvidence);
+$('#view').addEventListener('touchstart', warmEvidence, { passive: true });
+document.querySelectorAll('.views button').forEach(b => b.addEventListener('pointerover', () => ensureEvidence(), { passive: true, once: true }));
 document.addEventListener('keydown', e => {
   if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
   const t = e.target;
@@ -6234,10 +6284,6 @@ const lineageReady = fetch('./relationships.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
   .then(j => { if (j && Array.isArray(j.relationships)) RELATIONS = j.relationships.filter(r => r && r.a && r.b && r.label && r.description); })
   .catch(() => {});
-const allPhase2Ready = fetch('./phase2_all_resources.json', { cache: 'no-cache' })
-  .then(r => r.ok ? r.json() : null)
-  .then(j => { if (j && j.resources && typeof j.resources === 'object') ALL_PHASE2 = j.resources; })
-  .catch(() => {});
 const fileAuditReady = fetch('./phase2_file_evidence_2026-11-15.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
   .then(j => { if (j && j.cohort_records && typeof j.cohort_records === 'object') FILE_EVIDENCE = j.cohort_records; })
@@ -6246,10 +6292,63 @@ const phase2Ready = fetch('./phase2_source_audit_2026-11-15.json', { cache: 'no-
   .then(r => r.ok ? r.json() : null)
   .then(j => { if (j && Array.isArray(j.entries)) PHASE2 = Object.fromEntries(j.entries.filter(e => e.dataset_id).map(e => [e.dataset_id, e])); })
   .catch(() => {});
-const passportReady = fetch('./readiness_passports.json', { cache: 'no-cache' })
-  .then(r => { if (!r.ok) throw new Error('Passport data not available: ' + r.status); return r.json(); })
-  .then(j => { if (!j || !j.passports || !j.dimensions) throw new Error('Invalid readiness passports'); PASSPORTS = j.passports; PASSPORT_META = j; })
-  .catch(err => { console.warn('Data readiness passport file could not be loaded.', err); });
+/* The readiness passports and the Phase 2 audit registry are the two largest files in the
+   catalogue and nothing on the first screen reads them, so they are fetched the moment a
+   panel, the Research Gaps view or an export actually needs them. ensureEvidence() runs
+   its fetches once; everything that needs the data awaits the same promise. */
+/* ---------- Usage signals ----------
+   What is sent: the words people search for, searches that find nothing, which filters are
+   used, which records are opened and which original sources are followed. No identifiers of
+   our own, nothing typed outside the search box, and nothing at all when this browser has
+   opted out through the same switch that controls the page analytics. */
+const ANALYTICS_OPTOUT_KEY = 'ionsense_analytics_optout_v1';
+function analyticsOff() {
+  try {
+    if (new URLSearchParams(window.location.search).get('ionsense_analytics') === 'off') return true;
+    return window.localStorage.getItem(ANALYTICS_OPTOUT_KEY) === '1';
+  } catch (e) { return false; }
+}
+function track(name, params) {
+  try {
+    if (analyticsOff() || typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  } catch (e) { /* analytics must never break the catalogue */ }
+}
+const trackable = v => String(v == null ? '' : v).slice(0, 100);
+
+let EVIDENCE_READY = false, evidencePromise = null;
+function ensureEvidence() {
+  if (evidencePromise) return evidencePromise;
+  evidencePromise = Promise.all([
+    fetch('./readiness_passports.json', { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('Passport data not available: ' + r.status); return r.json(); })
+      .then(j => { if (!j || !j.passports || !j.dimensions) throw new Error('Invalid readiness passports'); PASSPORTS = j.passports; PASSPORT_META = j; })
+      .catch(err => { console.warn('Data readiness passport file could not be loaded.', err); }),
+    fetch('./phase2_all_resources.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : null)
+      .then(j => { if (j && j.resources && typeof j.resources === 'object') ALL_PHASE2 = j.resources; })
+      .catch(() => {})
+  ]).then(() => { EVIDENCE_READY = true; });
+  return evidencePromise;
+}
+/* Once the catalogue is on screen and the browser is idle, pull the evidence files in the
+   background so a panel opens filled. Skipped on metered or very slow connections, where
+   they stay strictly on demand. */
+function prefetchEvidence() {
+  try {
+    const c = navigator.connection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+  } catch (e) {}
+  const go = () => ensureEvidence();
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go, { timeout: 4000 });
+  else setTimeout(go, 1200);
+}
+/* Warm the evidence files on the first sign that someone is heading for a panel, so the
+   panel is already filled when it opens. No effect for visitors who only browse the list. */
+function warmEvidence(e) {
+  const t = e && e.target;
+  if (!t || typeof t.closest !== 'function' || t.closest('button, a')) ensureEvidence();
+}
 const kneeReady = fetch('./knee_quality.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
   .then(j => { if (j && j.records && typeof j.records === 'object') KNEE = j.records; })
@@ -6260,7 +6359,7 @@ const usesReady = fetch('./research_uses.json', { cache: 'no-cache' })
   .catch(() => {});
 fetch('./datasets.json', { cache: 'no-cache' })
   .then(r => { if (!r.ok) throw new Error('The catalogue file returned HTTP ' + r.status + '.'); return r.json(); })
-  .then(json => Promise.all([usesReady, citesReady, linksReady, relReady, wnReady, kneeReady, lineageReady, passportReady, phase2Ready, fileAuditReady, allPhase2Ready]).then(() => json))
+  .then(json => Promise.all([usesReady, citesReady, linksReady, relReady, wnReady, kneeReady, lineageReady, phase2Ready, fileAuditReady]).then(() => json))
   .then(json => {
     if (!Array.isArray(json)) throw new Error('datasets.json should contain a list of datasets.');
     data = json.filter(d => d && d.name).map((d, i) => {
@@ -6283,6 +6382,7 @@ fetch('./datasets.json', { cache: 'no-cache' })
     buildNews();
     const fromUrl = readUrl();
     update(false);
+    prefetchEvidence();
     syncCompare();
     if (fromUrl.panel === 'compare' && state.compare.length) openCompare();
     const d = fromUrl.dataset && data.find(x => x.id === fromUrl.dataset);
