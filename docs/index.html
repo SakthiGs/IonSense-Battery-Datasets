@@ -527,6 +527,11 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
 .cite-ref a,.cite-us a{color:var(--accent-ink)}
 .cite-note{font-size:13px;color:var(--muted)}
 .cite-bib summary{cursor:pointer;color:var(--accent-ink);font-weight:600;font-size:13.5px;width:max-content}
+.cite-ds{margin:14px 0;border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;background:var(--panel)}
+.cite-ds>summary{cursor:pointer;font-weight:600;font-size:14px}
+.cite-ds .passport-sub{margin:8px 0}
+.cite-ds .row{margin-top:8px}
+.cite-block{margin:8px 0;padding:12px;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-s);font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;max-width:100%}
 .cite-bib pre{margin:8px 0;padding:12px;background:var(--sunken);border:1px solid var(--line);border-radius:var(--r-s);font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;max-width:100%}
 @media (max-width:640px){.cite-us{padding-inline:16px}}
 .foot-in a{color:var(--accent-ink)}
@@ -2416,6 +2421,68 @@ function emptyState() {
     h('h3', {}, 'No datasets match'),
     h('p', {}, q ? 'Nothing in the catalogue matches this search with the filters you have on. Try a broader word, loosen a filter, or tell us what you were looking for.' : 'This combination of filters has no datasets. Remove one to widen the results.'),
     actions.length ? h('div', { class: 'row' }, actions) : null);
+}
+
+/* ---------- Citing a record ----------
+   A BibTeX entry built from the catalogue: title, the group that produced the resource,
+   the first release year, the DOI and the link. Where a publisher offers its own citation,
+   that one is the authority; this is a convenience for the common case where a researcher
+   has chosen a dataset and needs an entry now. Nothing is inferred: a field the catalogue
+   does not hold is left out rather than guessed. */
+const TEX_ESCAPES = { '\\': '\\textbackslash{}', '&': '\\&', '%': '\\%', '$': '\\$', '#': '\\#',
+  '_': '\\_', '{': '\\{', '}': '\\}', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' };
+const tex = v => String(v == null ? '' : v).replace(/[\\&%$#_{}~^]/g, c => TEX_ESCAPES[c]);
+/* The catalogue's source names a producer on most records, and the hosting repository on the
+   rest. Only a producer is an author; a repository is not. */
+const CITE_NOT_AUTHOR = [
+  /^(see original|original research authors|various|multiple|unknown|not stated|n\/a)/i,
+  /^(zenodo|mendeley|figshare|dataverse|borealis|ieee dataport|osf|kaggle|github|gitlab|dryad|data\.gov|datacite|openml|hugging ?face|papers ?with ?code)\b/i,
+  /(hosted by|original dataset record|\brepository\b|\bdata portal\b|\brecord\b|\bportal\b)/i
+];
+const citeAuthorOf = d => {
+  const v = (d.source || '').trim();
+  return v && !CITE_NOT_AUTHOR.some(re => re.test(v)) ? v : '';
+};
+function bibtexFor(d) {
+  const rel = relOf(d), author = citeAuthorOf(d);
+  const year = rel && /^\d{4}/.test(rel.date || '') ? rel.date.slice(0, 4) : '';
+  const rows = [];
+  const add = (key, value) => { if (value) rows.push('  ' + key.padEnd(8) + ' = {' + value + '}'); };
+  /* Double braces keep BibTeX from lower-casing NMC, SOH and the rest, and mark a group as
+     one corporate author rather than a list of people. */
+  add('title', '{' + tex(d.name) + '}');
+  add('author', author ? '{' + tex(author) + '}' : '');
+  add('year', year);
+  add('doi', tex((d.doi || '').trim()));
+  add('url', http(d.url));
+  add('urldate', new Date().toISOString().slice(0, 10));
+  return '@misc{' + d.id + ',\n' + rows.join(',\n') + '\n}';
+}
+function citationSection(d) {
+  const text = bibtexFor(d);
+  const pre = h('pre', { class: 'cite-block' }, text);
+  const btn = h('button', { type: 'button', class: 'btn' }, 'Copy BibTeX');
+  btn.addEventListener('click', () => {
+    track('citation_copy', { dataset_id: trackable(d.id), has_doi: !!(d.doi || '').trim() });
+    const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy BibTeX'; }, 2000); };
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = 'Press Ctrl+C to copy';
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+  const missing = [];
+  if (!citeAuthorOf(d)) missing.push('the creator');
+  if (!relOf(d)) missing.push('the year');
+  if (!(d.doi || '').trim()) missing.push('a DOI');
+  const kind = ['data_repository', 'source_data', 'direct_download'].includes(d.source_type) && !d.resource_type ? 'dataset' : 'resource';
+  return h('details', { class: 'cite-ds' },
+    h('summary', {}, 'Cite this ' + kind),
+    h('p', { class: 'passport-sub' },
+      'Built from the catalogue record. Where the original publisher offers its own citation, use that one.',
+      missing.length ? ' The catalogue does not record ' + missing.join(', ') + ' for this resource, so those fields are left out.' : ''),
+    pre, h('div', { class: 'row' }, btn));
 }
 
 /* ---------- Detail sheet ---------- */
@@ -6013,6 +6080,7 @@ function openDetail(d, jump) {
     h('p', {}, d.description || 'No description yet.'),
     links,
     facts,
+    citationSection(d),
     readinessPassportSection(d),
     localRawEvidenceSection(d),
     phase2AuditSection(d),
