@@ -560,6 +560,9 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
 .cite-ref a,.cite-us a{color:var(--accent-ink)}
 .cite-note{font-size:13px;color:var(--muted)}
 .cite-bib summary{cursor:pointer;color:var(--accent-ink);font-weight:600;font-size:13.5px;width:max-content}
+.visitors{max-width:1360px;margin:0 auto 10px;padding-inline:24px;font-size:12.5px;color:var(--muted);display:flex;align-items:baseline;gap:8px}
+.visitors b{font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.visitors{padding-inline:16px}}
 .cite-ds{margin:14px 0;border:1px solid var(--line);border-radius:var(--r-s);padding:10px 12px;background:var(--panel)}
 .cite-ds>summary{cursor:pointer;font-weight:600;font-size:14px}
 .cite-ds .passport-sub{margin:8px 0}
@@ -746,6 +749,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
 </main>
 
 <footer class="foot">
+  <p class="visitors" id="visitors" hidden></p>
   <nav class="foot-in" aria-label="Resource directory"><p><a href="./datasets/">Browse all battery research datasets and resources (static directory)</a> · <a href="./research/">Explore research collections by task</a></p></nav>
   <section class="cite-us" id="cite" aria-labelledby="cite-h">
     <h2 id="cite-h">Cite IonSense</h2>
@@ -6682,6 +6686,26 @@ function ensureEvidence() {
 /* Once the catalogue is on screen and the browser is idle, pull the evidence files in the
    background so a panel opens filled. Skipped on metered or very slow connections, where
    they stay strictly on demand. */
+/* The visitor count comes from the site's own analytics property, written to visitors.json
+   by a scheduled job. Until that job has credentials the file holds nulls and nothing is
+   shown: a counter that invents a number is worse than no counter. */
+function showVisitors() {
+  fetch('./visitors.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : null)
+    .then(v => {
+      if (!v || typeof v.visitors !== 'number' || v.visitors < 1) return;
+      const el = $('#visitors');
+      if (!el) return;
+      const days = Number(v.window_days) || 28;
+      el.replaceChildren(
+        h('b', {}, v.visitors.toLocaleString()),
+        h('span', {}, `researchers visited in the last ${days} days` +
+          (typeof v.views === 'number' && v.views > 0 ? `, reading ${v.views.toLocaleString()} pages` : '') +
+          (v.updated ? ` · counted ${v.updated}` : '')));
+      el.hidden = false;
+    })
+    .catch(() => {});
+}
 function prefetchEvidence() {
   try {
     const c = navigator.connection;
@@ -6731,6 +6755,7 @@ fetch('./datasets.json', { cache: 'no-cache' })
     const fromUrl = readUrl();
     update(false);
     prefetchEvidence();
+    showVisitors();
     syncCompare();
     if (fromUrl.panel === 'compare' && state.compare.length) openCompare();
     const d = fromUrl.dataset && data.find(x => x.id === fromUrl.dataset);

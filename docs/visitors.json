@@ -1,0 +1,8 @@
+{
+  "updated": null,
+  "window_days": 28,
+  "since": null,
+  "visitors": null,
+  "views": null,
+  "note": "Filled by scripts/fetch_ga_visitors.py once the GA4 secrets are set. Until then the dashboard shows no counter."
+}

@@ -38,11 +38,11 @@ def run(*args, check=True):
 
 
 ALLOWED_OUTPUTS = (
-    "docs/whats_new.json", "docs/release_dates.json",
+    "docs/whats_new.json", "docs/release_dates.json", "docs/visitors.json",
     "docs/datasets", "docs/research", "docs/sitemap.xml", "docs/catalogue.css",
 )
 ALLOWED_GENERATORS = (
-    "scripts/build_whats_new.py", "scripts/update_release_dates.py",
+    "scripts/build_whats_new.py", "scripts/update_release_dates.py", "scripts/fetch_ga_visitors.py",
     "scripts/build_seo_pages.mjs",
 )
 

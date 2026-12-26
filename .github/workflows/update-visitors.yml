@@ -1,0 +1,42 @@
+name: Update visitor count
+
+# The dashboard's visitor figure comes from the site's own Google Analytics property,
+# so no third-party counter service is given a record of who reads the catalogue.
+# Until GA4_PROPERTY_ID and GA4_SERVICE_ACCOUNT exist, every run is a no-op and the
+# dashboard shows no counter at all.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-visitors
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the Analytics Data client
+        run: pip install --quiet google-analytics-data
+      - name: Read the visitor count
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT: ${{ secrets.GA4_SERVICE_ACCOUNT }}
+        run: python scripts/fetch_ga_visitors.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish metadata (safe retry after concurrent commits)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_generated_metadata.py \
+            "Update visitor count" \
+            --output docs/visitors.json \
+            --rerun scripts/fetch_ga_visitors.py
