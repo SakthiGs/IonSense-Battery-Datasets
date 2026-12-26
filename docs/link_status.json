@@ -2,9 +2,9 @@
   "updated": "2026-12-26",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
-    "ok": 118,
-    "unverified": 21,
-    "broken": 0
+    "ok": 117,
+    "unverified": 20,
+    "broken": 2
   },
   "unreachable_hosts": {
     "https://rdspace.uni-bayreuth.de": "2026-12-26",
@@ -145,11 +145,12 @@
     },
     "tum-commercial-aging": {
       "url": "https://mediatum.ub.tum.de/1713382",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "last_ok": "2026-12-26",
+      "reason": "blocked"
     },
     "underlying-dataset-for-battery-pack-degradation-under-thermal-gradients": {
       "url": "https://zenodo.org/records/10207731",
@@ -233,11 +234,12 @@
     },
     "cycle-aging-data-of-automotive-grade-li-ion-cells-under-realistic-conditions-vw-id-3": {
       "url": "https://mediatum.ub.tum.de/1748915",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "last_ok": "2026-12-26",
+      "reason": "blocked"
     },
     "comprehensive-cycle-aging-data-and-analysis-for-commercial-21700-cells": {
       "url": "https://zenodo.org/records/10637534",
@@ -380,9 +382,9 @@
     },
     "generative-learning-assisted-state-of-health-estimation-for-battery-recycling": {
       "url": "https://www.nature.com/articles/s41467-024-54454-0#Sec19",
-      "status": "unverified",
+      "status": "broken",
       "http": 503,
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "checked": "2026-12-26",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -429,21 +431,21 @@
     },
     "source-data-internal-sensors-in-a-smart-battery-impact-on-local-graphite-lithiation": {
       "url": "https://www.nature.com/articles/s41467-024-54656-6#Sec14",
-      "status": "unverified",
+      "status": "broken",
       "http": 503,
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "checked": "2026-12-26",
       "last_ok": "2026-12-20",
       "reason": "http_503"
     },
     "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries": {
       "url": "https://doi.org/10.14459/2024mp1762675",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-26",
       "last_ok": "2026-12-26",
-      "redirects_to": "https://mediatum.ub.tum.de/1762675"
+      "reason": "blocked"
     },
     "data-repository-for-electrochemical-thermal-modelling-of-high-power-li-ion-pouch-cells": {
       "url": "https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758",
@@ -739,21 +741,19 @@
     },
     "vito-ni-rich-18650-lifecycle-ageing": {
       "url": "https://data.4tu.nl/datasets/e19fe272-4f46-450c-9125-6545c4c1a98b",
-      "status": "unverified",
-      "http": 502,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-26",
-      "last_ok": "2026-12-20",
-      "reason": "http_502"
+      "last_ok": "2026-12-26"
     },
     "vito-module-driving-profile-ageing": {
       "url": "https://data.4tu.nl/datasets/3b2f7917-0448-4860-8ab9-579e8874429d",
-      "status": "unverified",
-      "http": 502,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-26",
-      "last_ok": "2026-12-20",
-      "reason": "http_502"
+      "last_ok": "2026-12-26"
     },
     "liiondb-parameter-database": {
       "url": "https://www.liiondb.com/",
