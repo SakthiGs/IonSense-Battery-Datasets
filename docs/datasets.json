@@ -4550,7 +4550,7 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Battery diagnostics",
       "Emerging technology"
@@ -4559,7 +4559,19 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.13836819",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.13836819",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.13836819",
+      "note": "Registered description: 3.2 Ah and 10 Ah sodium-ion cells under pulse and driving-cycle tests."
+    },
+    "application_domains": [
+      "Electric mobility"
+    ],
+    "application_source": "stated_in_registered_metadata",
+    "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.13836819"
   },
   {
     "id": "na-ion-cold-start",
@@ -4581,8 +4593,11 @@
     "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion",
+      "Lead-acid"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Emerging technology"
     ],
@@ -4590,7 +4605,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17459188",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17459188",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.17459188",
+      "note": "Registered title and description: a sodium-ion pack compared with a 12V lead-acid starter battery."
+    }
   },
   {
     "id": "na-ion-high-throughput-formation",
@@ -4616,7 +4638,7 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Ageing & degradation",
       "Autonomous experimentation",
@@ -4627,13 +4649,20 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7981011",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7981011",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.7981011",
+      "note": "Registered description: Na-ion cells with a Na0.9[Cu0.22Fe0.30Mn0.48]O2 cathode and hard carbon anode."
+    }
   },
   {
     "id": "na-electrolyte-active-learning",
     "name": "Sodium Electrolyte Active Learning",
     "category": "Self-Driving Laboratories",
-    "chemistry": "Multiple / mixed",
+    "chemistry": "Sodium-ion",
     "tasks": [
       "Other research"
     ],
@@ -4650,8 +4679,10 @@
     "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "Sodium-ion"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Autonomous experimentation",
       "Materials discovery",
@@ -4661,7 +4692,14 @@
     "doi_source": "derived_from_url",
     "license": "MIT",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18429013",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18429013",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18429013",
+      "note": "Registered title: electrolyte development for sodium-based batteries, with cycling of optimised sodium electrolytes."
+    }
   },
   {
     "id": "silicon-burnout-60cells",
@@ -4687,7 +4725,7 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Ageing & degradation",
       "Emerging technology"
@@ -4696,7 +4734,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20259651",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20259651",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20259651",
+      "note": "Registered description: 60 NMC622/SiO-graphite pouch cells."
+    }
   },
   {
     "id": "na-ion-reference-pouch",
@@ -4719,7 +4764,7 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Emerging technology"
     ],
@@ -4727,7 +4772,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12165686",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12165686",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.12165686",
+      "note": "Registered title: a sodium-ion reference system based on Na3V2(PO4)3/C and hard carbon."
+    }
   },
   {
     "id": "semisolid-module-normal-operation",
@@ -4751,7 +4803,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Emerging technology"
     ],
@@ -4760,10 +4812,18 @@
     "application_domains": [
       "Electric mobility"
     ],
-    "application_source": "stated_in_catalogue_description",
+    "application_source": "stated_in_registered_metadata",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.17802637",
+      "note": "Registered description names semi-solid-state cells in a 3s1p module; no cathode chemistry is given."
+    },
+    "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637"
   },
   {
     "id": "aspilsan-eight-cell-eis-ici",
@@ -4790,7 +4850,7 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Ageing & degradation",
       "Battery diagnostics"
@@ -4799,7 +4859,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14606633",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14606633",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.14606633",
+      "note": "Registered description: 8 Aspilsan INR18650 cells with an NMC 622 cathode and graphite anode."
+    }
   },
   {
     "id": "reused-battery-deep-sorting",
@@ -4824,7 +4891,7 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Ageing & degradation",
       "Second life & recycling"
@@ -4833,7 +4900,19 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14859405",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14859405",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.14859405",
+      "note": "Registered description: 86 NMC(532)/graphite cells (Lishen LR1865SZ, 2.4 Ah)."
+    },
+    "application_domains": [
+      "Second-life & recycling"
+    ],
+    "application_source": "stated_in_registered_metadata",
+    "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14859405"
   },
   {
     "id": "rapid-impedance-relaxation",
@@ -4856,8 +4935,12 @@
     "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "NMC",
+      "LFP",
+      "NCA"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Battery diagnostics"
     ],
@@ -4865,13 +4948,20 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18494770",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18494770",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18494770",
+      "note": "Registered description: three cathode chemistries, NCM, LFP and NCA."
+    }
   },
   {
     "id": "ptma-organic-cells",
     "name": "PTMA Organic Battery Cell Design Dataset",
     "category": "Emerging Battery Technologies",
-    "chemistry": "Unspecified",
+    "chemistry": "Organic",
     "tasks": [
       "Other research"
     ],
@@ -4888,8 +4978,10 @@
     "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "Organic"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Battery diagnostics",
       "Emerging technology"
@@ -4898,7 +4990,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.8348590",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.8348590",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.8348590",
+      "note": "Registered title and subject: PTMA-based organic batteries."
+    }
   },
   {
     "id": "na-electrolyte-additives",
@@ -4924,7 +5023,7 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Emerging technology",
       "Materials discovery"
@@ -4933,13 +5032,20 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14556036",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14556036",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.14556036",
+      "note": "Registered title: electrolyte additives for sodium metal and sodium-ion batteries."
+    }
   },
   {
     "id": "na-metal-chloride-cycling",
     "name": "Sodium-Metal Chloride Cell and Module Cycling",
     "category": "Emerging Battery Technologies",
-    "chemistry": "Unspecified",
+    "chemistry": "Sodium-metal chloride",
     "tasks": [
       "Other research"
     ],
@@ -4955,8 +5061,10 @@
     "notes": "Repository search metadata checked; file downloads, license and detailed schema not yet audited. Publication DOI not yet linked.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "Sodium-metal chloride"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Emerging technology"
     ],
@@ -4964,7 +5072,19 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18258593",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18258593",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18258593",
+      "note": "Registered title and description: sodium-metal chloride (ZEBRA) cells and modules based on iron and zinc."
+    },
+    "application_domains": [
+      "Stationary energy storage"
+    ],
+    "application_source": "stated_in_registered_metadata",
+    "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18258593"
   },
   {
     "id": "electroacoustic-impedance-deformation",
@@ -4988,7 +5108,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Battery diagnostics",
       "Electrochemical characterisation",
@@ -4998,7 +5118,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19608839",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19608839",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.19608839",
+      "note": "Registered description names a lithium-polymer pouch cell; no cathode chemistry is given."
+    }
   },
   {
     "id": "kit-electrolyte-5035",
@@ -5022,7 +5149,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Materials discovery"
     ],
@@ -5030,7 +5157,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7244939",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7244939",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.7244939",
+      "note": "Registered description covers lithium-ion electrolyte formulations; no cell chemistry is named."
+    }
   },
   {
     "id": "mit-polymer-electrolyte-discovery",
@@ -5054,7 +5188,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Autonomous experimentation",
       "Materials discovery"
@@ -5063,7 +5197,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.16741235",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.16741235",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.16741235",
+      "note": "Registered description covers polymer electrolyte conductivity; no battery chemistry or cell type is named."
+    }
   },
   {
     "id": "digibat-discovery-benchmark",
@@ -5084,7 +5225,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Autonomous experimentation",
       "Materials discovery"
@@ -5093,13 +5234,20 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20532539",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20532539",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20532539",
+      "note": "Registered description: about 250 lithium-ion coin cells spanning common cathode, anode and electrolyte chemistries; specific materials are not named."
+    }
   },
   {
     "id": "aurora-robotic-battery-data",
     "name": "Aurora Autonomous Robotic Battery Materials Platform",
     "category": "Self-Driving Laboratories",
-    "chemistry": "Unspecified",
+    "chemistry": "Multiple / mixed",
     "tasks": [
       "Other research"
     ],
@@ -5115,8 +5263,11 @@
     "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "NMC",
+      "LFP"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Autonomous experimentation"
     ],
@@ -5124,7 +5275,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.15481956",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.15481956",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.15481956",
+      "note": "Registered description: 199 coin cells using NMC//graphite or LFP//graphite."
+    }
   },
   {
     "id": "printed-electrode-quality-images",
@@ -5148,7 +5306,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Imaging",
       "Manufacturing"
@@ -5157,13 +5315,20 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18500397",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18500397",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18500397",
+      "note": "Registered description covers screen-printed tin, zinc and titanium electrodes; no cell chemistry is named."
+    }
   },
   {
     "id": "sulfide-solid-state-regulators",
     "name": "Sulfide Solid-State Electrolyte Interfacial Regulators",
     "category": "Emerging Battery Technologies",
-    "chemistry": "Unspecified",
+    "chemistry": "Solid-state",
     "tasks": [
       "Other research"
     ],
@@ -5177,8 +5342,10 @@
     "notes": "Original repository search metadata inspected. File access, licenses, publication mapping and dataset lineage require detailed audit. No independent download test.",
     "source_type": "data_repository",
     "access_status": "not_checked",
-    "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistries": [
+      "Solid-state"
+    ],
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Emerging technology",
       "Materials discovery"
@@ -5187,13 +5354,20 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20680739",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20680739",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20680739",
+      "note": "Registered title and description: sulfide electrolyte Li6PS5Cl0.5Br0.5 in all-solid-state cells."
+    }
   },
   {
     "id": "sodium-solid-state-interlayers",
     "name": "Anode-Free Sodium Solid-State Interlayer Measurements",
     "category": "Emerging Battery Technologies",
-    "chemistry": "Sodium-ion",
+    "chemistry": "Solid-state",
     "tasks": [
       "Other research"
     ],
@@ -5212,9 +5386,9 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [
-      "Sodium-ion"
+      "Solid-state"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Battery diagnostics",
       "Emerging technology",
@@ -5224,7 +5398,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY-NC 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18786491",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18786491",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18786491",
+      "note": "Registered title: sodium electrodeposition in anode-free solid-state batteries."
+    }
   },
   {
     "id": "thermal-electrochemical-parameterisation",
@@ -5249,7 +5430,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Modelling & simulation"
     ],
@@ -5257,7 +5438,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5171874",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5171874",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.5171874",
+      "note": "Registered description covers parametrisation of a lithium-ion battery; no cathode chemistry is named."
+    }
   },
   {
     "id": "dry-coating-nmc-extrusion",
@@ -5282,7 +5470,7 @@
     "chemistries": [
       "NMC"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Battery diagnostics",
       "Manufacturing"
@@ -5291,7 +5479,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18154015",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18154015",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.18154015",
+      "note": "Registered title and description: dry coating of NMC battery electrodes."
+    }
   },
   {
     "id": "ev-weld-quality-images",
@@ -5315,7 +5510,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Imaging",
       "Manufacturing"
@@ -5325,10 +5520,18 @@
     "application_domains": [
       "Electric mobility"
     ],
-    "application_source": "stated_in_catalogue_description",
+    "application_source": "stated_in_registered_metadata",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.14025630",
+      "note": "Registered description covers weld images on EV battery packs; no cell chemistry is named."
+    },
+    "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630"
   },
   {
     "id": "separator-quality-control-data",
@@ -5349,7 +5552,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Ageing & degradation",
       "Manufacturing"
@@ -5358,7 +5561,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5665584",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5665584",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.5665584",
+      "note": "Registered description covers separator defect testing in cell production; no cell chemistry is named."
+    }
   },
   {
     "id": "futuram-battery-compositions",
@@ -5381,7 +5591,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Materials discovery",
       "Second life & recycling"
@@ -5390,7 +5600,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19957568",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19957568",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.19957568",
+      "note": "Registered description: composition data across battery types, chemistries and sub-chemistries; no single chemistry is named."
+    }
   },
   {
     "id": "na-storage-solvent-cointercalation",
@@ -5413,7 +5630,7 @@
     "chemistries": [
       "Sodium-ion"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Materials discovery"
     ],
@@ -5421,7 +5638,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20728620",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20728620",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20728620",
+      "note": "Registered title: sodium-ion storage through solvent co-intercalation."
+    }
   },
   {
     "id": "alkali-metal-electrolyte-response",
@@ -5442,7 +5666,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Materials discovery"
     ],
@@ -5450,7 +5674,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17737547",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17737547",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.17737547",
+      "note": "Registered description covers alkali metals in contact with liquid electrolytes; no cell chemistry is named."
+    }
   },
   {
     "id": "dielectrophoretic-electrode-sorting",
@@ -5471,7 +5702,7 @@
     "source_type": "data_repository",
     "access_status": "not_checked",
     "chemistries": [],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "not_stated",
     "research_tags": [
       "Materials discovery",
       "Second life & recycling"
@@ -5480,7 +5711,14 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7593873",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "not_stated_by_source",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7593873",
+    "chemistry_evidence": {
+      "status": "not_stated_by_source",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.7593873",
+      "note": "Registered description names no battery chemistry or cell type."
+    }
   },
   {
     "id": "lco-available-power-measurements",
@@ -5503,7 +5741,7 @@
     "chemistries": [
       "LCO"
     ],
-    "chemistry_review_status": "not_checked",
+    "chemistry_review_status": "source_verified",
     "research_tags": [
       "Charging & energy"
     ],
@@ -5511,6 +5749,13 @@
     "doi_source": "derived_from_url",
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12543440",
-    "license_source": "datacite_registered_metadata"
+    "license_source": "datacite_registered_metadata",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12543440",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.12543440",
+      "note": "Registered description: a Melasta LCO (lithium cobalt oxide) 6.8 Ah pouch cell."
+    }
   }
 ]
