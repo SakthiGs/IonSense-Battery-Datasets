@@ -179,7 +179,7 @@ a svg{width:.9em;height:.9em;flex:none}
 .pack-head h2{font-size:15px;font-weight:650}
 .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:6px}
-.legend i{width:8px;height:14px;border-radius:2px;background:var(--accent);display:inline-block}
+.legend i{width:8px;height:14px;border-radius:2px;background:linear-gradient(160deg,#6366f1,#0d7a60 55%,#f59e0b);display:inline-block}
 .legend i.off{background:var(--cell-off);box-shadow:inset 0 0 0 1px var(--line-strong)}
 .pack{display:flex;flex-wrap:wrap;gap:18px 16px;align-items:flex-start}
 .module{display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -194,7 +194,7 @@ a svg{width:.9em;height:.9em;flex:none}
 .cells::after{right:9px}
 .module.is-empty .module-head{color:var(--muted)}
 .cell{position:relative;display:block;padding:0;border:0;border-radius:3px;background:var(--cell-off);overflow:hidden;cursor:pointer}
-.cell::after{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+.cell::after{content:"";position:absolute;inset:0;background:var(--cell-on,var(--accent));transform:scaleY(0);transform-origin:50% 100%;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
 .cell.on::after{transform:scaleY(1)}
 .cell:hover{outline:2px solid var(--ink);outline-offset:1px}
 .tip{position:fixed;z-index:60;max-width:280px;padding:8px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;pointer-events:none;box-shadow:var(--shadow)}
@@ -251,6 +251,33 @@ a svg{width:.9em;height:.9em;flex:none}
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
 .ds{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 18px 16px;min-width:0}
+.chip svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;opacity:.75}
+.chip.sig{display:inline-flex;align-items:center}
+.scale-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:2px}
+.scale-badge small{color:var(--muted)}
+.scale-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.scale-bars i{width:3px;border-radius:1px;background:var(--cell-off)}
+.scale-bars i:nth-child(1){height:4px}.scale-bars i:nth-child(2){height:7px}
+.scale-bars i:nth-child(3){height:10px}.scale-bars i:nth-child(4){height:13px}
+.scale-bars i.on{background:var(--accent)}
+.meta-health dl .ring-stat{flex-direction:row;align-items:center;gap:12px}
+.ring-stat{display:flex;align-items:center;gap:12px}
+.cov-ring-wrap{position:relative;flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center}
+.cov-ring{width:44px;height:44px;position:absolute;inset:0}
+.cov-pct{position:relative;font-size:11px;font-weight:700;color:var(--ink-2)}
+.ds-head{display:flex;gap:12px;align-items:flex-start}
+.ds-headtext{min-width:0;display:flex;flex-direction:column;gap:6px;flex:1}
+.chem-tile{flex:0 0 auto;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.22);
+  box-shadow:0 2px 7px rgba(15,29,26,.18),inset 0 1px 0 rgba(255,255,255,.34);position:relative;overflow:hidden}
+.chem-tile::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(22px 16px at 26% 16%,rgba(255,255,255,.4),transparent 70%);}
+.chem-tile::after{content:"";position:absolute;left:50%;top:7px;width:13px;height:5px;margin-left:-6.5px;
+  border-radius:2px 2px 0 0;background:rgba(255,255,255,.5)}
+.chem-tile>span{position:relative;z-index:1;margin-top:7px}
+.list .chem-tile{width:34px;height:34px;border-radius:10px;font-size:10.5px}
+.list .chem-tile::after{top:4px;width:9px;height:3px;margin-left:-4.5px}
+.list .chem-tile>span{margin-top:5px}
 .ds-top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
 .ds-top .res{white-space:nowrap}
 .ds-title button{display:block;border:0;background:none;padding:0;text-align:left;font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.005em;color:var(--ink)}
@@ -1272,7 +1299,7 @@ function buildPack() {
       cells.append(cell);
       return { d, cell, i };
     });
-    const mod = h('div', { class: 'module' }, head, cells);
+    const mod = h('div', { class: 'module', style: `--cell-on:${catColour(cat)}` }, head, cells);
     pack.append(mod);
     mod._parts = { cat, head, cnt, items };
   }
@@ -1371,7 +1398,21 @@ function renderMetaHealth() {
     ['Application tagged', results.filter(d => Array.isArray(d.application_domains) && d.application_domains.length).length]
   ];
   $('#meta-health-stats').replaceChildren(...items.map(([label, value]) =>
-    h('div', {}, h('dt', {}, label), h('dd', {}, String(value), h('small', {}, ' / ' + n)))));
+    h('div', { class: 'ring-stat' }, coverageRing(value, n),
+      h('div', {}, h('dt', {}, label), h('dd', {}, String(value), h('small', {}, ' / ' + n))))));
+}
+
+/* A ring says at a glance what a bare count does not: how much of the catalogue this is. */
+function coverageRing(value, total) {
+  const r = 17, c = 2 * Math.PI * r;
+  const share = total > 0 ? Math.max(0, Math.min(1, value / total)) : 0;
+  const ring = svg(
+    `<circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--cell-off)" stroke-width="5"/>` +
+    `<circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"` +
+    ` stroke-dasharray="${(share * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/>`, '0 0 44 44');
+  ring.setAttribute('class', 'cov-ring');
+  return h('span', { class: 'cov-ring-wrap', title: `${value} of ${total}` }, ring,
+    h('span', { class: 'cov-pct' }, Math.round(share * 100) + '%'));
 }
 
 function renderOverview() {
@@ -2247,8 +2288,104 @@ function chip(key, value, d) {
     'data-fk': `chip|${d.id}|${key}|${value}`,
     title: (on ? 'Remove filter: ' : 'Filter by ') + value,
     onclick: () => toggle(key, value, !on)
-  }, value);
+  }, key === 'signal' ? sigIcon(value) : null, value);
 }
+
+/* ---------- Chemistry tiles ----------
+   Every card carries a tile in its chemistry's colour, so a page of results can be read by
+   chemistry before a single word is. Two colours where the catalogue records two chemistries,
+   and a muted grey where it records none: an unknown chemistry should look unknown, not like
+   a chemistry of its own. */
+const CHEM_COLOUR = {
+  'NMC': ['#6366f1', '#4338ca'], 'LFP': ['#0ea5e9', '#0369a1'], 'NCA': ['#f59e0b', '#b45309'],
+  'LCO': ['#ef4444', '#b91c1c'], 'LMO': ['#8b5cf6', '#6d28d9'], 'LNMO': ['#a855f7', '#7e22ce'],
+  'LNO': ['#d946ef', '#a21caf'], 'Sodium-ion': ['#14b8a6', '#0f766e'], 'Zinc-ion': ['#10b981', '#047857'],
+  'Lead-acid': ['#a8a29e', '#57534e'], 'Lithium-metal': ['#64748b', '#334155']
+};
+const CHEM_UNKNOWN = ['#cbd5e1', '#94a3b8'];
+const CHEM_SHORT = { 'Sodium-ion': 'Na', 'Zinc-ion': 'Zn', 'Lead-acid': 'Pb', 'Lithium-metal': 'Li' };
+const chemShort = v => CHEM_SHORT[v] || String(v || '').slice(0, 4).toUpperCase();
+function chemTile(d) {
+  const list = (d.chemistries || []).filter(c => CHEM_COLOUR[c]);
+  const known = list.length ? list : (CHEM_COLOUR[d.chemistry] ? [d.chemistry] : []);
+  const mixed = String(d.chemistry || '').toLowerCase().startsWith('multiple');
+  let style, label, title;
+  if (known.length >= 2) {
+    const [a, b] = [CHEM_COLOUR[known[0]], CHEM_COLOUR[known[1]]];
+    style = `background:linear-gradient(135deg,${a[0]} 0 48%,${b[1]} 52% 100%)`;
+    label = known.length > 2 ? known.length + '×' : chemShort(known[0]) + '·' + chemShort(known[1]);
+    title = 'Chemistry recorded: ' + known.join(', ');
+  } else if (known.length === 1) {
+    const c = CHEM_COLOUR[known[0]];
+    style = `background:linear-gradient(145deg,${c[0]},${c[1]})`;
+    label = chemShort(known[0]);
+    title = 'Chemistry recorded: ' + known[0];
+  } else {
+    style = `background:linear-gradient(145deg,${CHEM_UNKNOWN[0]},${CHEM_UNKNOWN[1]})`;
+    label = mixed ? 'MIX' : '–';
+    title = mixed ? 'Several chemistries, not enumerated in the catalogue' : 'No chemistry recorded in the catalogue';
+  }
+  return h('span', { class: 'chem-tile', style, title, 'aria-hidden': 'true' }, h('span', {}, label));
+}
+
+/* ---------- Measurement icons ----------
+   A signal chip carries a glyph for what was recorded, so the shape of a dataset is legible
+   before the words are. Anything the catalogue names that is not in this list keeps a neutral
+   mark rather than borrowing another signal's meaning. */
+const SIG_ICON = {
+  voltage: 'M9.5 1.5 3 9h4l-.5 5.5L13 7H9z',
+  current: 'M2 8h9m0 0-3-3m3 3-3 3M13 4v8',
+  temperature: 'M8 2.5a1.8 1.8 0 0 1 1.8 1.8V9a3 3 0 1 1-3.6 0V4.3A1.8 1.8 0 0 1 8 2.5Zm0 2.8v4.4',
+  capacity: 'M2.5 4.5h9v7h-9zM11.5 7h1.6v2h-1.6M4 6.5h3v3H4z',
+  cycling: 'M3 8a5 5 0 0 1 8.6-3.4M13 8a5 5 0 0 1-8.6 3.4M11.6 1.8v2.9h-2.9M4.4 14.2v-2.9h2.9',
+  charging: 'M2.5 4.5h7v7h-7zM9.5 7h1.4v2H9.5M6.6 5.6 4.4 8.6h1.8l-.6 2.2 2.4-3.1H6.1z',
+  eis: 'M1.5 11a4.5 4.5 0 0 1 9 0M10.5 11h4M1.5 11h-.1',
+  gauge: 'M2.5 11.5a5.5 5.5 0 1 1 11 0M8 11.5 11 6',
+  power: 'M8.8 1.8 3.5 9h3.3l-.6 5.2L12.5 7H9z',
+  mechanical: 'M2.5 12.5h11M4 9.5h8M8 1.5v5.5m0 0-2-2m2 2 2-2',
+  optical: 'M1.5 8s2.6-4 6.5-4 6.5 4 6.5 4-2.6 4-6.5 4-6.5-4-6.5-4Zm6.5 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  magnet: 'M4 13V6a4 4 0 0 1 8 0v7M4 9.5h3M9 9.5h3',
+  resistance: 'M1.5 8h2.2l1.4-3.2L7.5 11l1.9-6 1.5 3h3.6'
+};
+const SIG_KEY = [
+  [/\b(eis|impedance|nyquist)\b/i, 'eis'], [/\b(dcir|resistance|conductivity)\b/i, 'resistance'],
+  [/\b(voltage|ocv|pulse)\b/i, 'voltage'], [/\bcurrent\b/i, 'current'],
+  [/\b(temperature|thermal)\b/i, 'temperature'], [/\b(capacity|energy)\b/i, 'capacity'],
+  [/\bchar(ge|ging)\b/i, 'charging'], [/\bcycl/i, 'cycling'],
+  [/\b(soc|soh|state of)\b/i, 'gauge'], [/\bpower\b/i, 'power'],
+  [/\b(mechanical|deformation|expansion|swelling|strain|force)\b/i, 'mechanical'],
+  [/\b(optical|image|imaging|tomograph|radiograph|microscop)\b/i, 'optical'],
+  [/\b(magnet|acoustic|ultrasonic)\b/i, 'magnet']
+];
+const sigIcon = value => {
+  const hit = SIG_KEY.find(([re]) => re.test(value));
+  const d = hit ? SIG_ICON[hit[1]] : null;
+  return d
+    ? svg(`<path d="${d}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`)
+    : svg('<circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/>');
+};
+
+/* How many cells or systems the catalogue says a record covers, when it says so plainly. */
+/* "54 module tests" counts tests, and "3 cell types" counts types, so a qualifier after the
+   noun means the number is not a count of cells and no badge is drawn. */
+const CELL_COUNT = /(\d[\d,]*)\s*(?:×\s*)?(?:commercial\s+|prismatic\s+|pouch\s+|cylindrical\s+|coin\s+)*(cells?|batteries|packs?|modules?|systems?|vehicles?)\b(?!\s*(?:tests?|types?|kinds?|models?|variants?|chemistries|formats?))/i;
+function scaleBadge(d) {
+  const m = CELL_COUNT.exec(d.scale || '');
+  if (!m) return null;
+  const n = Number(m[1].replace(/,/g, ''));
+  if (!Number.isFinite(n) || n < 1) return null;
+  /* Four steps across three orders of magnitude: one, a handful, a cohort, a fleet. */
+  const step = n >= 100 ? 4 : n >= 20 ? 3 : n >= 4 ? 2 : 1;
+  const bars = [1, 2, 3, 4].map(i => h('i', { class: i <= step ? 'on' : '' }));
+  return h('span', { class: 'scale-badge', title: `${n.toLocaleString()} ${m[2].toLowerCase()} recorded in the catalogue` },
+    h('span', { class: 'scale-bars' }, ...bars),
+    h('span', {}, n.toLocaleString()), h('small', {}, ' ' + m[2].toLowerCase()));
+}
+
+/* One hue per category, so the overview reads as a map rather than a single block of green. */
+const CAT_COLOURS = ['#0d7a60', '#6366f1', '#0ea5e9', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6',
+  '#ec4899', '#84cc16', '#f97316', '#06b6d4', '#a855f7', '#eab308', '#10b981', '#64748b'];
+const catColour = cat => CAT_COLOURS[Math.max(0, categoryOrder.indexOf(cat)) % CAT_COLOURS.length];
 
 function card(d) {
   const facts = h('dl', { class: 'facts' });
@@ -2268,8 +2405,10 @@ function card(d) {
   const notes = notesOf(d);
   const lk = linkOf(d);
   return h('article', { class: 'ds' + (isCompared(d) ? ' is-compared' : ''), 'data-card': d.id },
+    h('div', { class: 'ds-head' }, chemTile(d), h('div', { class: 'ds-headtext' },
     h('div', { class: 'ds-top' }, h('span', {}, d.category || 'Uncategorised', isNew(d) ? h('span', { class: 'ds-new', title: 'Added to IonSense on ' + fmtDay(WN.new_datasets[d.id]) }, 'New') : null), h('span', { class: 'res' }, resourceOf(d))),
     h('h3', { class: 'ds-title' }, h('button', { type: 'button', 'data-fk': 'open|' + d.id, onclick: () => openDetail(d) }, highlight(d.name))),
+      scaleBadge(d))),
     h('p', { class: 'ds-desc' }, highlight(d.description || 'No description yet.')),
     facts,
     h('div', { class: 'chips' }, (d.tasks || []).map(t => chip('task', t, d)), (d.signals || []).map(s => chip('signal', s, d))),
