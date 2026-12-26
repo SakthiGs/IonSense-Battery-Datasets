@@ -218,6 +218,7 @@ a svg{width:.9em;height:.9em;flex:none}
 .meta-health dd{font-size:20px;font-weight:680;font-variant-numeric:tabular-nums;margin:0}
 .meta-health dd small{font-size:12px;font-weight:500;color:var(--muted)}
 @media (max-width:640px){.meta-health{padding:14px 16px;gap:14px}.meta-health dl{gap:10px}.meta-health dd{font-size:17px}.meta-health dd small{font-size:11px}}
+@media (max-width:380px){.meta-health dl{grid-template-columns:repeat(2,minmax(0,1fr))}.meta-health .cov-ring-wrap,.meta-health .cov-ring{width:36px;height:36px}}
 
 /* Results */
 .news{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 20px 12px;font-size:13.5px;color:var(--ink-2)}
@@ -588,6 +589,14 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
 }
 @media (max-width:640px){
   .brand-sub{display:none}
+  /* The header's links and the logo together are wider than a phone, which pushed the whole
+     page 22px sideways. The row wraps instead, and the padding tightens. */
+  .top-in{flex-wrap:wrap;padding-inline:14px;gap:8px 10px;padding-block:8px}
+  .top nav{flex-wrap:wrap;gap:4px;row-gap:6px}
+  /* On the narrowest phones the card's category row and the coverage rings were the next
+     things wider than the screen. */
+  .ds-top{flex-wrap:wrap;row-gap:2px}
+  .chem-tile{width:44px;height:44px;border-radius:13px}
   .overview{padding:18px 16px}
   .hero-num strong{font-size:48px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px;width:100%}
