@@ -270,6 +270,9 @@ a svg{width:.9em;height:.9em;flex:none}
 .meta-health dl .ring-stat{flex-direction:row;align-items:center;gap:12px}
 .ring-stat{display:flex;align-items:center;gap:12px}
 .stat-note{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:var(--muted);max-width:30ch}
+.lit-health{margin-top:12px}
+.lit-head{margin-top:8px!important;font-size:13px;color:var(--ink-2)}
+.lit-head strong{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
 .cov-ring-wrap{position:relative;flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center}
 .cov-ring{width:44px;height:44px;position:absolute;inset:0}
 .cov-pct{position:relative;font-size:11px;font-weight:700;color:var(--ink-2)}
@@ -718,6 +721,15 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
         <p><span id="meta-health-scope">Current catalogue</span>. Counts describe documentation, not independently validated access, reuse rights or scientific quality, and each is measured against the records it can apply to. <a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues" target="_blank" rel="noopener noreferrer">Review pending dataset candidates</a>.</p>
       </div>
       <dl id="meta-health-stats" aria-label="Metadata coverage for matching resources"></dl>
+    </section>
+
+    <section class="meta-health lit-health" aria-labelledby="lit-health-heading">
+      <div class="meta-health-copy">
+        <h2 id="lit-health-heading">Literature coverage</h2>
+        <p><span id="lit-health-scope">Current catalogue</span>. Studies recorded as using an indexed resource, each checked against the paper's own text. Every list is a starting point, not a complete citation record, so these are floors rather than totals.</p>
+        <p class="lit-head"><strong id="lit-studies">0</strong> studies recorded<span id="lit-cites"></span></p>
+      </div>
+      <dl id="lit-health-stats" aria-label="Literature coverage for matching resources"></dl>
     </section>
 
     <section class="news" id="news" aria-labelledby="news-h" hidden></section>
@@ -1432,6 +1444,43 @@ function renderMetaHealth() {
         h('dd', {}, String(value), h('small', {}, ' / ' + total))))));
 }
 
+/* What the catalogue knows about the studies behind the data. The study lists are curated
+   starting points, never a census, so every figure here is a floor and the copy says so. */
+function renderLitHealth() {
+  const rows = results, n = rows.length;
+  $('#lit-health-scope').textContent = isFiltered() ? `${n} matching resources` : `All ${n} indexed resources`;
+  const studies = new Map();
+  let independent = 0, withStudy = 0, citations = 0, cited = 0;
+  for (const d of rows) {
+    const papers = usesOf(d);
+    if (papers.length) withStudy++;
+    if (papers.some(p => p.relation === 'Independent group')) independent++;
+    for (const p of papers) {
+      const key = String(p.doi || '').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '') || String(p.title || '').trim().toLowerCase();
+      if (key && !studies.has(key)) studies.set(key, p);
+    }
+    const c = CITES[d.id];
+    if (c && typeof c.count === 'number') { citations += c.count; cited++; }
+  }
+  const withDoi = [...studies.values()].filter(p => String(p.doi || '').trim()).length;
+  $('#lit-studies').textContent = studies.size.toLocaleString();
+  $('#lit-cites').textContent = cited
+    ? ` · ${citations.toLocaleString()} citations counted across ${cited} of them`
+    : '';
+  const items = [
+    ['Resources with a recorded study', withStudy, n,
+      'A resource with none recorded may still have been used; the lists are curated, not exhaustive.'],
+    ['Reused by an independent group', independent, n,
+      'At least one recorded study by a group other than the one that produced the data.'],
+    ['Recorded studies carrying a DOI', withDoi, studies.size || 1,
+      'The rest are identified by title, usually preprints or reports.']
+  ];
+  $('#lit-health-stats').replaceChildren(...items.map(([label, value, total, note]) =>
+    h('div', { class: 'ring-stat', title: note }, coverageRing(value, total),
+      h('div', {}, h('dt', {}, label, h('small', { class: 'stat-note' }, note)),
+        h('dd', {}, String(value), h('small', {}, ' / ' + total))))));
+}
+
 /* A ring says at a glance what a bare count does not: how much of the catalogue this is. */
 function coverageRing(value, total) {
   const r = 17, c = 2 * Math.PI * r;
@@ -1456,6 +1505,7 @@ function renderOverview() {
   ];
   $('#stats').replaceChildren(...stats.map(([v, l]) => h('div', {}, h('dt', {}, l), h('dd', {}, v))));
   renderMetaHealth();
+  renderLitHealth();
   const ids = new Set(results.map(d => d.id));
   for (const mod of document.querySelectorAll('.module')) {
     const { cat, head, cnt, items } = mod._parts;
