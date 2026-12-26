@@ -3,8 +3,9 @@
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
     "ok": 124,
-    "unverified": 13,
-    "broken": 2
+    "unverified": 44,
+    "broken": 2,
+    "total": 170
   },
   "unreachable_hosts": {
     "https://rdspace.uni-bayreuth.de": "2026-12-26",
@@ -1155,6 +1156,285 @@
       "consecutive_failures": 0,
       "checked": "2026-12-26",
       "last_ok": "2026-12-26"
+    },
+    "nmc-pouch-five-ageing-sets": {
+      "url": "https://zenodo.org/records/19387650",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "sit-lfp-50ah-prismatic-degradation": {
+      "url": "https://doi.org/10.57760/sciencedb.34754",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "ubfc-nmc-static-dynamic-ageing": {
+      "url": "https://doi.org/10.25666/dataubfc-2024-11-05",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "lfp-18650-three-discharge-rates": {
+      "url": "https://zenodo.org/records/19380245",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "mining-lfp-228ah-calendar-ageing": {
+      "url": "https://data.mendeley.com/datasets/dhr726bk6z/3",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "18650-prolonged-cycling-degradation-mechanisms": {
+      "url": "https://zenodo.org/records/14833099",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "silicon-graphite-active-silicon-loss": {
+      "url": "https://zenodo.org/records/7235858",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "lboro-vibration-charge-cycling-nmc811": {
+      "url": "https://doi.org/10.17028/rd.lboro.34835787",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "samsung-21700-50e-ageing-characterisation": {
+      "url": "https://doi.org/10.21950/gt4lkx",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "warwick-eis-vs-icdv-degradation-modes": {
+      "url": "https://doi.org/10.82444/warw.33736684",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "libforsecuse-processed-eis-ml": {
+      "url": "https://zenodo.org/records/17792537",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "vanadium-flow-operando-deis": {
+      "url": "https://zenodo.org/records/24680720",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "pybamm-calibration-real-world-driving": {
+      "url": "https://zenodo.org/records/25245943",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "baghdad-solar-ev-outage-simulation": {
+      "url": "https://zenodo.org/records/25394532",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "cross-chemistry-soc-soe-transfer": {
+      "url": "https://zenodo.org/records/25546498",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "conformal-eol-alarms-random-walk": {
+      "url": "https://zenodo.org/records/25569433",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "vrla-rest-free-capacity-learning": {
+      "url": "https://zenodo.org/records/25166485",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "simulated-flight-load-soh": {
+      "url": "https://zenodo.org/records/25154928",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "retired-battery-vision-screening": {
+      "url": "https://zenodo.org/records/25151555",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "real-world-bess-lfp-clusters": {
+      "url": "https://zenodo.org/records/24241342",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "stanford-pack-variability-feedback-control": {
+      "url": "https://doi.org/10.25740/yx490wc6642",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "two-self-describing-pack-datasets": {
+      "url": "https://zenodo.org/records/25230973",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "zinc-ppm-electrolyte-additive": {
+      "url": "https://doi.org/10.57760/sciencedb.18060",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "na-ion-soybean-pod-hard-carbon": {
+      "url": "https://doi.org/10.57760/sciencedb.j00125.00253",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "nasicon-sodium-metal-deposition": {
+      "url": "https://zenodo.org/records/10117406",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "mechanofusion-solid-state-cathode-composites": {
+      "url": "https://zenodo.org/records/18493073",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "wo3-nanostructure-electrodes": {
+      "url": "https://zenodo.org/records/18704170",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "assb-db-electrolyte-formulations": {
+      "url": "https://zenodo.org/records/23085348",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "electrolyte-thermal-degradation-kinetics": {
+      "url": "https://doi.org/10.35097/3x52mcanp9vqb658",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "lg-mj1-direct-characterisation": {
+      "url": "https://zenodo.org/records/15497193",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "cambridge-stack-pressure-expansion": {
+      "url": "https://doi.org/10.17863/cam.129108",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
     }
   }
 }
