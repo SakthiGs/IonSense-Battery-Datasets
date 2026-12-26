@@ -5,8 +5,256 @@
   <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/feed.xml" rel="self"/>
   <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/"/>
   <id>https://sakthigs.github.io/IonSense-Battery-Datasets/</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-26T00:00:00Z</updated>
   <author><name>IonSense</name></author>
+  <entry>
+    <title>A Parts-per-Million Scale Electrolyte Additive for Durable Aqueous Zinc Batteries</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/zinc-ppm-electrolyte-additive/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/zinc-ppm-electrolyte-additive/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Emerging Battery Technologies"/>
+    <summary type="text">Laboratory and simulation files behind a study showing that a parts-per-million additive extends the life of water-based zinc batteries, combining spectroscopy, microscopy, cycling and molecular dynamics.</summary>
+  </entry>
+  <entry>
+    <title>Ageing and Characterisation of Samsung INR21700-50E Cells</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-21700-50e-ageing-characterisation/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-21700-50e-ageing-characterisation/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">A large ageing and diagnostic campaign on Samsung 21700 cells with time-resolved electrical data, a low-rate C/48 reference cycle, static and dynamic impedance spectroscopy, electrochemical noise and current-interruption tests.</summary>
+  </entry>
+  <entry>
+    <title>ASSB-DB: Source-Linked Database of All-Solid-State Battery Electrolyte Formulations</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/assb-db-electrolyte-formulations/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/assb-db-electrolyte-formulations/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Materials Discovery"/>
+    <summary type="text">A curated database of all-solid-state electrolyte recipes paired with reported ionic conductivity, discharge capacity and capacity retention, each entry linked back to the paper it came from.</summary>
+  </entry>
+  <entry>
+    <title>Automated Screening of Large-Scale Retired Batteries with a Pretrained Vision Model</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/retired-battery-vision-screening/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/retired-battery-vision-screening/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Second-Life &amp; Recycling"/>
+    <summary type="text">Cycling series, rendered charge-discharge curve images and capacity-based health classes for retired cells, assembled so a single full cycle is enough to sort cells for reuse.</summary>
+  </entry>
+  <entry>
+    <title>Cell-Level Conformal Uncertainty and End-of-Life Alarms under Random-Walk Duty</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/conformal-eol-alarms-random-walk/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/conformal-eol-alarms-random-walk/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">Derived features, model predictions and analysis code for calibrated end-of-life warnings on cells run under randomised duty, built from NASA randomised-usage cells rather than redistributing the raw data.</summary>
+  </entry>
+  <entry>
+    <title>Concurrent Vibration and Charge Cycling of 21700 NMC811 Cells</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lboro-vibration-charge-cycling-nmc811/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lboro-vibration-charge-cycling-nmc811/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Supporting data for a study of how road-like vibration applied at the same time as charge cycling affects the performance and ageing of commercial 21700 NMC811 cells.</summary>
+  </entry>
+  <entry>
+    <title>Degradation Mechanisms in 18650 Li-Ion Cells under Prolonged Cycling</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/18650-prolonged-cycling-degradation-mechanisms/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/18650-prolonged-cycling-degradation-mechanisms/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Cycling history and post-mortem imaging of a commercial cylindrical lithium-ion cell, covering internal defects and degradation features such as copper deposition and cathode breakdown.</summary>
+  </entry>
+  <entry>
+    <title>Deposition of Sodium Metal at the Copper-NaSICON Interface</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasicon-sodium-metal-deposition/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasicon-sodium-metal-deposition/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Emerging Battery Technologies"/>
+    <summary type="text">Impedance and imaging measurements tracking how sodium metal forms between a copper current collector and a NaSICON solid electrolyte, for reservoir-free solid-state sodium cells.</summary>
+  </entry>
+  <entry>
+    <title>EIS versus Incremental Capacity-Differential Voltage for Degradation-Mode Diagnosis</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/warwick-eis-vs-icdv-degradation-modes/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/warwick-eis-vs-icdv-degradation-modes/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Electrochemical Characterisation"/>
+    <summary type="text">Paired measurements for comparing two battery-management diagnostic routes on the same four differently aged cells: capacity tests and pseudo-OCV alongside impedance spectra taken at three states of charge, with the fitted circuit results.</summary>
+  </entry>
+  <entry>
+    <title>Electrochemical Model Calibration Parameters and Cycle-Level Voltage Errors under Real-World Driving</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/pybamm-calibration-real-world-driving/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/pybamm-calibration-real-world-driving/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Battery Modelling &amp; Simulation"/>
+    <summary type="text">Fitted PyBaMM parameter values and the resulting cycle-level voltage errors for ten cells driven by real-world ageing cycles, giving a reference for how well physics models track field duty.</summary>
+  </entry>
+  <entry>
+    <title>Electrodes Based on WO3 Nanostructures for Li-Ion Batteries</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/wo3-nanostructure-electrodes/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/wo3-nanostructure-electrodes/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Emerging Battery Technologies"/>
+    <summary type="text">Preparation and testing records for three tungsten-oxide-based anode materials, pairing cyclic voltammetry, galvanostatic cycling and impedance with diffraction, Raman and photoelectron spectra.</summary>
+  </entry>
+  <entry>
+    <title>Feedback Control Bounds Variability in Large-Scale Electrochemical Systems</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/stanford-pack-variability-feedback-control/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/stanford-pack-variability-feedback-control/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Field &amp; Real-World"/>
+    <summary type="text">Battery-management records at pack-to-cell resolution covering three and a half years of real driving for one passenger electric-vehicle pack, with two laboratory campaigns used to check how far cells drift apart.</summary>
+  </entry>
+  <entry>
+    <title>Five Ageing Datasets for NMC Lithium-Ion Pouch Cells</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nmc-pouch-five-ageing-sets/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nmc-pouch-five-ageing-sets/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Five ageing runs on NMC pouch cells cycled at different C-rates until swelling, with periodic capacity checks and current-pulse resistance measurements.</summary>
+  </entry>
+  <entry>
+    <title>INR18650-LG-3500-MJ1 Cell Direct Characterisation Data</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-mj1-direct-characterisation/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-mj1-direct-characterisation/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Battery Imaging"/>
+    <summary type="text">Parameter measurements from a disassembled LG MJ1 cell for physics-based modelling, covering pseudo open-circuit voltage, electrolyte conductivity and diffusion against temperature, exchange current density, and electron microscopy and tomography.</summary>
+  </entry>
+  <entry>
+    <title>Joint State-of-Charge and State-of-Energy Estimation with Cross-Chemistry Transfer Learning</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cross-chemistry-soc-soe-transfer/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cross-chemistry-soc-soe-transfer/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">Reference and predicted state-of-charge and state-of-energy values from 260 test runs across 86 cells of three chemistries, assembled to test whether estimators trained on one chemistry carry to another.</summary>
+  </entry>
+  <entry>
+    <title>LiBforSecUse Processed EIS and Capacity Data for Machine Learning</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/libforsecuse-processed-eis-ml/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/libforsecuse-processed-eis-ml/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Electrochemical Characterisation"/>
+    <summary type="text">A cleaned, model-ready rebuild of an earlier public ageing study that pairs impedance resistance and reactance across frequencies with capacity and state-of-health for 26 graphite/NMC cells.</summary>
+  </entry>
+  <entry>
+    <title>Lithium-Ion Battery Cycling Dataset at 1C, 2C and 2.75C Discharge Rates</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lfp-18650-three-discharge-rates/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lfp-18650-three-discharge-rates/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Cycling records from three commercial 18650 LFP cells, each held at a different discharge rate, recorded per step with charge and energy throughput.</summary>
+  </entry>
+  <entry>
+    <title>Lithium-Ion Cell State-of-Health Estimation under Simulated Flight Loads</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/simulated-flight-load-soh/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/simulated-flight-load-soh/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Aerospace &amp; Specialised"/>
+    <summary type="text">Mission-level features, reference capacity tests and health predictions for cells cycled against load profiles representing electric aircraft and eVTOL flight, rather than road driving.</summary>
+  </entry>
+  <entry>
+    <title>Measuring Rapid Loss of Active Silicon in Silicon-Graphite Composite Electrodes</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/silicon-graphite-active-silicon-loss/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/silicon-graphite-active-silicon-loss/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Ageing and reference-test measurements from commercial silicon-graphite cells cycled across temperatures and state-of-charge windows, published with derived loss-of-lithium-inventory and loss-of-active-material estimates.</summary>
+  </entry>
+  <entry>
+    <title>Mechanofusion-Derived Cathode Composites with Mixed Conducting Matrix Coatings for Solid-State Batteries</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mechanofusion-solid-state-cathode-composites/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mechanofusion-solid-state-cathode-composites/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Emerging Battery Technologies"/>
+    <summary type="text">Measurement data behind a study of dry-mixing single-crystal nickel-rich cathode particles with a halide solid electrolyte coating, as a solvent-free route to solid-state cathode composites.</summary>
+  </entry>
+  <entry>
+    <title>Multi-Dimensional Electrical Performance of Large-Capacity Mining Lithium-Ion Batteries under Coupled Temperature and SOC Calendar Ageing</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mining-lfp-228ah-calendar-ageing/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mining-lfp-228ah-calendar-ageing/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Early calendar-ageing measurements on large prismatic iron-phosphate cells stored at several temperatures and states of charge, combining capacity, HPPC pulses, OCV-SOC curves, impedance from 1 mHz to 1 kHz, thickness expansion and cell weight.</summary>
+  </entry>
+  <entry>
+    <title>N,S Co-Doped Carbon from Soybean Pods as a Sodium-Ion Battery Anode</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-soybean-pod-hard-carbon/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-soybean-pod-hard-carbon/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Emerging Battery Technologies"/>
+    <summary type="text">Electrode-material measurements for a low-cost hard carbon made from waste soybean pods and doped with nitrogen and sulfur, tested as a sodium-ion anode with rate, long-cycle, GITT and structural characterisation.</summary>
+  </entry>
+  <entry>
+    <title>Operando Dynamic EIS of Vanadium Redox Flow Batteries</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/vanadium-flow-operando-deis/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/vanadium-flow-operando-deis/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Electrochemical Characterisation"/>
+    <summary type="text">Raw potentiostat logs and dynamic impedance spectra from symmetric vanadium redox flow cells measured during operation, published with Kramers-Kronig validity tests and equivalent-circuit modelling inputs.</summary>
+  </entry>
+  <entry>
+    <title>Real-World Battery Energy Storage System Dataset</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/real-world-bess-lfp-clusters/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/real-world-bess-lfp-clusters/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Field &amp; Real-World"/>
+    <summary type="text">Operating records from two grid-scale LFP storage sites at cell and cluster resolution, captured during everyday duty rather than controlled laboratory cycling.</summary>
+  </entry>
+  <entry>
+    <title>Rest-Free Capacity Learning for State-of-Health Estimation of Degraded VRLA Batteries</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/vrla-rest-free-capacity-learning/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/vrla-rest-free-capacity-learning/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">Discharge logs and analysis scripts for estimating the health of worn valve-regulated lead-acid backup batteries by learning capacity during the discharge itself, with a reference test for comparison.</summary>
+  </entry>
+  <entry>
+    <title>SIT Large-Format LiFePO4 Battery Degradation Dataset (50 Ah Prismatic Cells)</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sit-lfp-50ah-prismatic-degradation/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sit-lfp-50ah-prismatic-degradation/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Around eighteen months of ageing on 22 large-format prismatic LFP cells cycled under varied rates, partial-cycling windows and temperatures, with per-cell surface temperature.</summary>
+  </entry>
+  <entry>
+    <title>Solar EV Charging and Battery Ageing under Rotating Power Outages</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/baghdad-solar-ev-outage-simulation/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/baghdad-solar-ev-outage-simulation/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Battery Modelling &amp; Simulation"/>
+    <summary type="text">Simulation output and code for household electric-vehicle charging from rooftop solar in Baghdad during scheduled grid outages, covering mobility profiles, supply schedules, generation and modelled battery degradation.</summary>
+  </entry>
+  <entry>
+    <title>Stack Pressure, Mechanical Expansion and Degradation Pathways</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cambridge-stack-pressure-expansion/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cambridge-stack-pressure-expansion/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Battery Imaging"/>
+    <summary type="text">Laboratory measurements linking the pressure applied across a pouch cell stack to swelling and to the chemical and structural degradation that follows, combining imaging, spectroscopy and cycling.</summary>
+  </entry>
+  <entry>
+    <title>Static and Dynamic Aging Data for NMC Li-ion Batteries over a Wide Use Range</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ubfc-nmc-static-dynamic-ageing/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ubfc-nmc-static-dynamic-ageing/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Calendar and cycling ageing of NMC cells and a two-cell parallel module, with capacity checks, current-pulse characterisation and impedance spectroscopy repeated over 15 to 30 weeks.</summary>
+  </entry>
+  <entry>
+    <title>Thermal Degradation Kinetics of Li-Ion Battery Electrolytes</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/electrolyte-thermal-degradation-kinetics/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/electrolyte-thermal-degradation-kinetics/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Safety &amp; Failure"/>
+    <summary type="text">Gas-evolution flows measured by online mass spectrometry, NMR spectra of the residues and the fitted kinetic model outputs for how LiPF6-based electrolytes break down when heated.</summary>
+  </entry>
+  <entry>
+    <title>Two Self-Describing Datasets of Lithium-Ion Battery Packs</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/two-self-describing-pack-datasets/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/two-self-describing-pack-datasets/</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <category term="Field &amp; Real-World"/>
+    <summary type="text">Two battery packs described as component trees with linked metadata tables, so assembly hierarchy and measurement series travel together and packs from different applications can be compared.</summary>
+  </entry>
   <entry>
     <title>Alkali Metal Electrochemical Response in Liquid Electrolytes</title>
     <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/alkali-metal-electrolyte-response/"/>
@@ -238,253 +486,5 @@
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="Emerging Battery Technologies"/>
     <summary type="text">Supporting data for a study of molecular interfacial regulators in sulfide solid-state electrolytes.</summary>
-  </entry>
-  <entry>
-    <title>Thermal–Electrochemical Battery Parameterisation</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/thermal-electrochemical-parameterisation/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/thermal-electrochemical-parameterisation/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Battery Modelling &amp; Simulation"/>
-    <summary type="text">Measured or derived transport and thermal parameters as functions of lithium concentration and temperature.</summary>
-  </entry>
-  <entry>
-    <title>NASA RW9–RW11 Processed Event-Level SOH Dataset (2026)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasa-rw9-rw11-processed-soh-2026/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasa-rw9-rw11-processed-soh-2026/</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <category term="Synthetic &amp; Derived Battery Datasets"/>
-    <summary type="text">Event-level derived features and diagnostic SOH/capacity targets extracted from NASA randomized battery usage data; includes 34 columns and associated extraction and quality-control documentation.</summary>
-  </entry>
-  <entry>
-    <title>Offenburg Large-Format LFP Stationary Storage Calendar and Cycle Ageing (2026)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/offenburg-large-format-lfp-aging-2026/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/offenburg-large-format-lfp-aging-2026/</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Large-format lithium iron phosphate stationary-storage cell data from calendar and cycle ageing at 35 and 50 °C, with checkups, cycling records and differential-voltage-based degradation-mode analyses.</summary>
-  </entry>
-  <entry>
-    <title>Symmetric Bipolar Pulse Perturbations for Battery Capacity Loss (2026)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/symmetric-bipolar-pulse-capacity-2026/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/symmetric-bipolar-pulse-capacity-2026/</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <category term="State Estimation &amp; Health Monitoring"/>
-    <summary type="text">Retired lithium-ion cell bipolar-pulse measurements, raw test workbooks, processed electrochemical-reversibility and resistance features, and reference model outputs. The published v2 package includes an additional raw workbook completing the 709-cell source inventory.</summary>
-  </entry>
-  <entry>
-    <title>Bayreuth Three-Electrode Battery Aging — Degradation Modes &amp; Impedance (2026)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bayreuth-three-electrode-degradation-modes-2026/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bayreuth-three-electrode-degradation-modes-2026/</id>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Experimental NMC–graphite lithium-ion battery ageing dataset with three-electrode measurements. Eleven checkups include pseudo-OCV, hybrid pulse power characterization (HPPC), and electrochemical impedance spectroscopy (EIS) across state-of-charge and temperature. Includes raw data, evaluated degradation-mode labels, electrode resistance and impedance, equivalent-circuit-model parameters, and analysis scripts.</summary>
-  </entry>
-  <entry>
-    <title>RWTH Aachen NMC622 EIS and SOH Under Variable Ageing (2026)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/rwth-nmc622-eis-soh-aging-2026/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/rwth-nmc622-eis-soh-aging-2026/</id>
-    <updated>2026-11-14T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Experimental raw EIS and electrical cycling records for a 1 Ah NMC622–graphite lithium-ion cell type subjected to varying temperature, current rate and rest time. Research article evaluates SOH estimation from impedance feature representations under fourteen ageing conditions; original dataset archive and data description are linked by RWTH.</summary>
-  </entry>
-  <entry>
-    <title>Bath TEMPEST 280 Ah LFP Prismatic Cell Aging (700 Cycles)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bath-tempest-lfp-280ah-700cycle/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bath-tempest-lfp-280ah-700cycle/</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Experimental large-format LFP cell dataset with 700 ageing cycles of raw cycling measurements and reference performance tests; separate capacity, HPPC and entropy-characterisation files across 15–35 °C. Relevant to BMS diagnostics and potential retrospective knee screening.</summary>
-  </entry>
-  <entry>
-    <title>Birmingham LFP 18650 Cycling Under Different C-Rates (2026)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/birmingham-lfp-crate-cycle-ageing-2026/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/birmingham-lfp-crate-cycle-ageing-2026/</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Long-term experimental ageing at 25 °C with varying charge and discharge C-rates from 0.5C to 3C. Raw MSTAT Excel test workbooks retain voltage, current, time and protocol details at cycle checkpoints; 50-cycle spacing initially and 100-cycle intervals later.</summary>
-  </entry>
-  <entry>
-    <title>Stanford Battery Aging Matrix — 363 NCA Cells</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/stanford-aging-matrix-nca-363/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/stanford-aging-matrix-nca-363/</id>
-    <updated>2026-10-31T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">A large experimental cycling matrix using Panasonic NCA/graphite–SiOx 21700 cells recovered from a 2019 Tesla Model 3. Includes raw charge/discharge trajectories, diagnostics, 16 mechanistic ageing indicators and processed outputs. Published supplementary methods fit Bacon–Watts piecewise models to capacity trajectories to estimate knee onset and knee severity.</summary>
-  </entry>
-  <entry>
-    <title>Chalmers Synthetic NMC811 Cracking-Induced Knee Trajectories</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/chalmers-pybamm-nmc811-cracking-knees/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/chalmers-pybamm-nmc811-cracking-knees/</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <category term="Synthetic &amp; Derived Battery Datasets"/>
-    <summary type="text">Synthetic knee-forming degradation data generated using a PyBaMM Doyle–Fuller–Newman electrochemical model coupled with SEI growth and negative-electrode particle cracking. Five cracking multipliers (10–50 times standard) yield simulated capacity-fade paths; reference model is an LG Chem INR21700 M50 NMC811/graphite-SiOx cell.</summary>
-  </entry>
-  <entry>
-    <title>ICFormer Knee Detection: Two Real A123 LFP Cells</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/icformer-two-real-lfp-knee-cells/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/icformer-two-real-lfp-knee-cells/</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">The public ICFormer research repository documents two experimentally cycled A123 graphite/LFP cells (ANR26650M1a, 2.3 Ah; ANR26650M1b, 2.5 Ah) with accelerated-fade knees. It contains a data folder and accompanying reproducible notebooks and model code for incremental-capacity-based early knee detection.</summary>
-  </entry>
-  <entry>
-    <title>Samsung INR18650-30Q Knee-Point Aging Dataset</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-inr18650-30q-knee-point-aging/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-inr18650-30q-knee-point-aging/</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Experimental cycling of 60 high-power 3 Ah NCA/graphite–silicon cells under nine temperature, voltage and charge-rate conditions. Periodic reference performance tests track capacity/SOH and DC resistance through 80% SOH; further common-protocol cycling at 25 °C follows cells toward 60% SOH. Developed for studying accelerated degradation knee points and second-life assessment.</summary>
-  </entry>
-  <entry>
-    <title>SNU Dynamic-Usage Battery RUL Dataset (130 Cells)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/snu-dynamic-charging-rul-130cells/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/snu-dynamic-charging-rul-130cells/</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Experimental cell cycling under Markov-sequence fast and slow charging profiles (3C and 0.5C), with controlled 1C discharge and 0.2C capacity checks approximately every 30 cycles. Two Sony VTC6 NCA/graphite–Si cohorts and one Samsung INR18650-25R blended NCA/NCM/graphite–Si cohort. The source provides cell-level cycling traces and protocol metadata.</summary>
-  </entry>
-  <entry>
-    <title>SNU LG MJ1 Dynamic-Usage and Capacity-Retention Dataset</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/snu-lg-mj1-spatial-degradation-81cells/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/snu-lg-mj1-spatial-degradation-81cells/</id>
-    <updated>2026-10-30T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">High-throughput experimental dynamic-usage cycling of 81 commercial NMC811/graphite–SiOx 3.5 Ah cells at 25 °C. The repository includes capacity-retention trajectories and SOC-dependent relaxation/voltage response diagnostics, with reference performance tests every 100 cycles.</summary>
-  </entry>
-  <entry>
-    <title>Argonne CAMP Cycle-Life Dataset (2023 release)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/argonne-camp-2023/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/argonne-camp-2023/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Cycle-life tests of cells made at Argonne&#39;s Cell Analysis, Modeling and Prototyping facility, all with graphite anodes and charged below 1C, stored in HDF5 with raw signals and per-cycle summaries. Includes cells that failed the study&#39;s acceptance criteria.</summary>
-  </entry>
-  <entry>
-    <title>Battery and Heating Data in Real Driving Cycles (BMW i3)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bmw-i3-real-driving-battery-heating/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bmw-i3-real-driving-battery-heating/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Charging &amp; Energy Management"/>
-    <summary type="text">Logged drives of a BMW i3 with battery voltage, current, temperature and state of charge alongside vehicle speed, weather and cabin-heating data. Used for range, thermal and heating-strategy studies.</summary>
-  </entry>
-  <entry>
-    <title>Battery Archive</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/battery-archive/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/battery-archive/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Public portal that hosts, plots and compares cell test data from several labs (CALCE, HNEI, ISU-ILCC, ORNL, Oxford, Sandia, UL-Purdue, Michigan) in one format. Useful as one entry point to many datasets listed here.</summary>
-  </entry>
-  <entry>
-    <title>Battery Magnetometry Data 2019–2020 (OSF)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/osf-battery-magnetometry-archive/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/osf-battery-magnetometry-archive/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="State Estimation &amp; Health Monitoring"/>
-    <summary type="text">Sensitive atomic-magnetometer maps of the weak magnetic field around a lithium-ion pouch cell at several states of charge. The fields reflect how charge is stored inside the cell. Basis for the real magnetic signatures in MagBridge-Battery.</summary>
-  </entry>
-  <entry>
-    <title>Battery Materials Database (auto-generated with ChemDataExtractor)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/battery-materials-database-chemdataextractor/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/battery-materials-database-chemdataextractor/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Materials Discovery"/>
-    <summary type="text">Text-mined database of reported battery-material properties (capacity, voltage, conductivity, Coulombic efficiency, energy) extracted automatically from the literature, for materials screening and data-driven discovery.</summary>
-  </entry>
-  <entry>
-    <title>BatteryLife: Dataset and Benchmark for Battery Life Prediction</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/batterylife-benchmark/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/batterylife-benchmark/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Synthetic &amp; Derived Battery Datasets"/>
-    <summary type="text">Harmonised collection of 13 public ageing datasets (CALCE, HNEI, MATR, UL-PUR, SNL, MICH, RWTH, HUST, Tongji, Stanford, XJTU, ISU-ILCC and others) plus new zinc-ion, sodium-ion and industrial CALB data, with a benchmark for predicting life from the first 100 cycles.</summary>
-  </entry>
-  <entry>
-    <title>CALCE Battery Data (University of Maryland)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/calce-battery-data/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/calce-battery-data/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Long-running collection from the CALCE battery group: cycle ageing of prismatic LCO cells (CS2, CX2) and pouch cells under different currents and state-of-charge windows, dynamic drive-profile tests (DST, FUDS, US06) on NMC and LFP cylindrical cells at several temperatures, and storage tests with periodic capacity and impedance checks.</summary>
-  </entry>
-  <entry>
-    <title>Closed-Loop Fast-Charging Optimisation Dataset</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/closed-loop-fast-charging-optimisation/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/closed-loop-fast-charging-optimisation/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Charging &amp; Energy Management"/>
-    <summary type="text">Cells charged with ten-minute, six-step fast-charging protocols chosen by Bayesian optimisation and early life prediction, plus a validation set run to end of life. Hosted on the same portal as the Severson et al. cycle-life data.</summary>
-  </entry>
-  <entry>
-    <title>EVBattery: Large-Scale EV Charging Dataset</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/evbattery-large-scale-ev-dataset/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/evbattery-large-scale-ev-dataset/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Field &amp; Real-World"/>
-    <summary type="text">Charging records from hundreds of electric vehicles in service, cut into fixed-length snippets of 128 time steps, for estimating capacity and health from real charging data.</summary>
-  </entry>
-  <entry>
-    <title>eVTOL Battery Dataset (Carnegie Mellon)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cmu-evtol-battery-dataset/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cmu-evtol-battery-dataset/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Aerospace &amp; Specialised"/>
-    <summary type="text">Cells cycled with simulated electric-aircraft missions (high-power take-off, cruise, high-power landing), changing one factor at a time: power, duration, charge current, charge voltage or temperature. Capacity and resistance checks every 50 cycles.</summary>
-  </entry>
-  <entry>
-    <title>Graphite//LFP Synthetic Datasets for Diagnosis and Prognosis (HNEI)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/hnei-lfp-synthetic-diagnosis-prognosis/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/hnei-lfp-synthetic-diagnosis-prognosis/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Synthetic &amp; Derived Battery Datasets"/>
-    <summary type="text">Simulated voltage–capacity curves covering more than 5,000 degradation paths (loss of lithium and of active material) for a graphite/LFP cell, plus a companion set of simulated duty cycles, made with a mechanistic model to train diagnosis and prognosis methods.</summary>
-  </entry>
-  <entry>
-    <title>HNEI Cell-to-Cell Variability Dataset (LG ICR18650 C2)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/hnei-lg-icr18650c2-variability/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/hnei-lg-icr18650c2-variability/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">A batch of commercial 2.8 Ah laptop cells cycled under identical conditions (1.5C discharge, 25 °C) to measure how much ageing varies between nominally identical cells, with slow reference tests every 100 cycles.</summary>
-  </entry>
-  <entry>
-    <title>LG 18650HG2 Li-ion Battery Data (McMaster)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-18650hg2-mcmaster/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-18650hg2-mcmaster/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="State Estimation &amp; Health Monitoring"/>
-    <summary type="text">Lab tests of an LG HG2 cell under drive cycles in a thermal chamber, released with an example deep neural network state-of-charge estimator in MATLAB. Widely used for SOC estimation benchmarks.</summary>
-  </entry>
-  <entry>
-    <title>LG M50 Parameterisation Data (Chen et al.)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-m50-parameterisation-data/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-m50-parameterisation-data/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Battery Modelling &amp; Simulation"/>
-    <summary type="text">Measured parameter set for a physics-based model of the LG M50 21700 cell from teardown, GITT and impedance tests, with charge and discharge data at several C-rates for validation. The source of the widely used Chen2020 parameter set in PyBaMM.</summary>
-  </entry>
-  <entry>
-    <title>LiionDB: Parameter Database for Li-ion Battery Models</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/liiondb-parameter-database/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/liiondb-parameter-database/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Battery Modelling &amp; Simulation"/>
-    <summary type="text">Searchable database of measured parameters and functions (diffusivities, conductivities, open-circuit potentials and more) reported in the literature for physics-based lithium-ion cell models, with the review that explains how each is measured.</summary>
-  </entry>
-  <entry>
-    <title>Mechanically Induced Thermal Runaway Dataset (ORNL &amp; Sandia)</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mechanical-thermal-runaway-ornl-snl/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mechanical-thermal-runaway-ornl-snl/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Safety &amp; Failure"/>
-    <summary type="text">Cells pushed into internal short circuit by single-side indentation, with voltage, load, indenter travel and temperature recorded over time, and a 0–100 severity score for each test.</summary>
-  </entry>
-  <entry>
-    <title>Michigan Battery Expansion Dataset</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/umich-battery-expansion/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/umich-battery-expansion/</id>
-    <updated>2026-10-11T00:00:00Z</updated>
-    <category term="Lab Aging &amp; Degradation"/>
-    <summary type="text">Cells built at the UM Battery Lab, aged at different temperatures, depths of discharge and currents while their swelling is measured, to use expansion as an ageing signal.</summary>
   </entry>
 </feed>
