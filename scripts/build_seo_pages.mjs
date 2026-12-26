@@ -3,6 +3,124 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+/* Publish each source-reviewed research direction as its own page.
+
+   The reviewed ledger lives in the dashboard, which is the one place it is edited, so it is
+   read from there rather than copied. Every page states the evidence tier and what that tier
+   does and does not claim: these are directions supported by a reading of the original paper,
+   not verified gaps in the literature, and nothing here has been experimentally validated. */
+function researchDirections(records,uses,helpers){
+ const {BASE,esc,shell,page}=helpers;
+ const src=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
+ const marker='const REVIEWED_RESEARCH_GAPS = ';
+ const start=src.indexOf(marker); if(start<0) throw Error('Reviewed research ledger not found in docs/index.html');
+ let i=src.indexOf('{',start), depth=0, end=i;
+ for(;end<src.length;end++){ if(src[end]==='{')depth++; else if(src[end]==='}'){depth--; if(!depth)break;} }
+ const ledger=JSON.parse(src.slice(i,end+1));
+
+ /* The dashboard keys a paper by its DOI, lowercased and stripped of any doi.org prefix, and
+    falls back to the lowercased title. The same key is used here so the two never disagree. */
+ const keyOf=p=>String(p.doi||'').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'')||String(p.title||'').trim().toLowerCase();
+ const byKey=new Map();
+ for(const d of records){
+  for(const p of (uses.datasets?.[d.id]?.papers||[])){
+   const k=keyOf(p); if(!k) continue;
+   if(!byKey.has(k)) byKey.set(k,{paper:p,datasets:[]});
+   if(!byKey.get(k).datasets.some(x=>x.id===d.id)) byKey.get(k).datasets.push(d);
+  }
+ }
+ const slugify=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+ const shorten=(s,n)=>{const t=String(s).trim(); if(t.length<=n) return t;
+  const cut=t.slice(0,n); return cut.slice(0,cut.lastIndexOf(' ')).replace(/[,;:–-]+$/,'')+'…';};
+
+ const TIER={
+  E1:'an author-documented premise or limitation in the original paper. It is not the authors\u2019 endorsement of this proposal.',
+  E2:'supported by analysis of the original paper\u2019s own methods and results.'
+ };
+ const CAVEAT='Neither tier means the direction is novel. E3 would require a documented systematic search of later literature, and E4 would require experiments; neither has been carried out. Check the original study and later work before pursuing anything here.';
+
+ const entries=Object.entries(ledger).map(([key,r])=>{
+  const join=byKey.get(key)||{paper:null,datasets:[]};
+  const base=slugify(r.category)+'-'+slugify(shorten(r.question,58).replace(/…$/,''));
+  return {key,r,paper:join.paper,datasets:join.datasets,slug:base.slice(0,88).replace(/-+$/,'')};
+ });
+ /* Two directions can share a category and an opening; keep every URL distinct. */
+ const used=new Map();
+ for(const e of entries){ const n=(used.get(e.slug)||0)+1; used.set(e.slug,n); if(n>1) e.slug+='-'+n; }
+ entries.sort((a,b)=>a.r.category.localeCompare(b.r.category)||a.r.question.localeCompare(b.r.question));
+
+ const files={}, urls=[];
+ const dirUrl=e=>`${BASE}research-directions/${e.slug}/`;
+ for(const e of entries){
+  const {r}=e, url=dirUrl(e);
+  const title=shorten(r.question,68)+' | IonSense research direction';
+  const desc=shorten(r.rationale,180);
+  const paperLink=e.paper?.url||(e.key.startsWith('10.')?'https://doi.org/'+e.key:'');
+  const paperName=e.paper?.title||r.category;
+  const sources=(r.sources||[]).filter(s=>s&&s.url);
+  const body=`<nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Research directions</a> / ${esc(r.category)}</nav>
+<article>
+<p class="eyebrow">Research direction · ${esc(r.category)} · Evidence ${esc(r.evidence_level)}</p>
+<h1>${esc(r.question)}</h1>
+<p class="lead">Source-supported research direction — novelty not established.</p>
+<section class="box"><h2>What the evidence tier means</h2>
+<p><strong>${esc(r.evidence_level)}</strong>: ${esc(TIER[r.evidence_level]||'reviewed against the original source.')} ${esc(CAVEAT)}</p>
+<dl><dt>Reviewed on</dt><dd>${esc(r.reviewed_on)}</dd><dt>Review scope</dt><dd>${esc(r.review_scope)}</dd></dl></section>
+<h2>What has already been done</h2><p>${esc(r.already_done)}</p>
+<h2>Why this is worth testing</h2><p>${esc(r.rationale)}</p>
+<h2>A falsifiable experiment</h2><p>${esc(r.experiment)}</p>
+<h2>What it needs first</h2><p>${esc(r.prerequisites)}</p>
+<h2>What would count as success, and as failure</h2><p>${esc(r.success_criterion)}</p>
+${e.datasets.length?`<h2>Catalogue resources linked to this study</h2><ul>${e.datasets.map(d=>`<li><a href="../../datasets/${esc(d.id)}/">${esc(d.name)}</a> — ${esc(d.category)}</li>`).join('')}</ul>
+<p class="note">Listed because the catalogue records this study as using them. Whether a resource carries the measurements and labels this experiment needs has not been verified; check its readiness passport first.</p>`:''}
+${paperLink?`<h2>Original study</h2><p><a href="${esc(paperLink)}">${esc(paperName)}</a></p>`:''}
+${sources.length?`<h2>Sources read for this review</h2><ul>${sources.map(s=>`<li><a href="${esc(s.url)}">${esc(s.locator||s.url)}</a>${s.finding?` — ${esc(s.finding)}`:''}</li>`).join('')}</ul>`:''}
+<p class="note"><a href="../../?view=gaps">Open the Research Gaps explorer</a> to filter all ${entries.length} directions by category, evidence tier and dataset.</p>
+</article>`;
+  const structured={"@context":"https://schema.org","@type":"WebPage",name:shorten(r.question,110),description:desc,url,
+   isPartOf:{"@type":"WebSite",name:"IonSense",url:BASE},
+   inLanguage:"en",datePublished:r.reviewed_on,
+   about:paperLink?{"@type":"ScholarlyArticle",name:paperName,url:paperLink,...(e.key.startsWith('10.')?{identifier:'https://doi.org/'+e.key}:{})}:{"@type":"Thing",name:r.category},
+   ...(e.datasets.length?{mentions:e.datasets.map(d=>({"@type":"Dataset",name:d.name,url:page(d)}))}:{}),
+   breadcrumb:{"@type":"BreadcrumbList",itemListElement:[
+    {"@type":"ListItem",position:1,name:"IonSense",item:BASE},
+    {"@type":"ListItem",position:2,name:"Research directions",item:BASE+"research-directions/"},
+    {"@type":"ListItem",position:3,name:shorten(r.question,70),item:url}]}};
+  files[`docs/research-directions/${e.slug}/index.html`]=shell(title,desc,url,body,structured,"../../");
+  urls.push(url);
+ }
+
+ /* Every direction has a category of its own, so grouping by it would make 127 sections of
+    one. The research area of the resources a direction is built on is the useful grouping. */
+ const areaOf=e=>[...new Set(e.datasets.map(d=>d.category))].sort()[0]||'Other research areas';
+ const cats=[...new Set(entries.map(areaOf))].sort();
+ const counts=cats.map(c=>[c,entries.filter(e=>areaOf(e)===c)]);
+ const tiers=['E1','E2'].map(t=>[t,entries.filter(e=>e.r.evidence_level===t).length]);
+ const indexBody=`<nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Research directions</nav>
+<article>
+<p class="eyebrow">Source-reviewed research directions</p>
+<h1>Open research directions in battery data science</h1>
+<p class="lead">${entries.length} directions, one for each study the catalogue records as using an indexed resource. Each was written after reading the original paper, and states what has already been done, a falsifiable experiment, what it needs first, and what would count as failure.</p>
+<section class="box"><h2>What these are, and are not</h2>
+<p>Each direction is <strong>source-supported, not a verified gap</strong>. ${esc(tiers.map(([t,n])=>`${n} are ${t}`).join(', '))}. ${esc(CAVEAT)}</p></section>
+<nav class="note" aria-label="Research areas">Jump to: ${counts.map(([c,list])=>`<a href="#${esc(slugify(c))}">${esc(c)}</a> (${list.length})`).join(' · ')}</nav>
+${counts.map(([c,list])=>`<h2 id="${esc(slugify(c))}">${esc(c)} <span class="tag">${list.length}</span></h2><ul>${list.map(e=>`<li><a href="${esc(e.slug)}/">${esc(e.r.question)}</a><br><span class="note">${esc(e.r.category)} · evidence ${esc(e.r.evidence_level)}</span></li>`).join('')}</ul>`).join('')}
+<p class="note"><a href="../?view=gaps">Open the Research Gaps explorer</a> to filter these by dataset, or read the <a href="../RESEARCH_GAP_METHOD.md">evidence policy</a>.</p>
+</article>`;
+ const indexStructured={"@context":"https://schema.org","@type":"CollectionPage",
+  name:"Open research directions in battery data science",
+  description:`${entries.length} source-reviewed research directions derived from the studies behind the IonSense catalogue.`,
+  url:BASE+"research-directions/",isPartOf:{"@type":"WebSite",name:"IonSense",url:BASE},
+  mainEntity:{"@type":"ItemList",numberOfItems:entries.length,
+   itemListElement:entries.slice(0,100).map((e,n)=>({"@type":"ListItem",position:n+1,name:shorten(e.r.question,110),url:dirUrl(e)}))}};
+ files["docs/research-directions/index.html"]=shell(
+  "Open research directions in battery data science | IonSense",
+  `${entries.length} source-reviewed research directions, each with a falsifiable experiment, drawn from the studies behind the IonSense catalogue.`,
+  BASE+"research-directions/",indexBody,indexStructured,"../");
+ urls.unshift(BASE+"research-directions/");
+ return {files,urls,entries,byDataset:(id)=>entries.filter(e=>e.datasets.some(d=>d.id===id))};
+}
+
 function researchCollections(records,knee,uses,helpers){
  const {BASE,esc,shell,label,page}=helpers;
  const tags=(d,t)=>d.tasks.includes(t);
@@ -83,7 +201,8 @@ function generate(records,knee,uses,releases){
 <link rel="canonical" href="${esc(url)}"><meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="IonSense"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${BASE}social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${BASE}social-card.png">
 <link rel="stylesheet" href="${prefix}catalogue.css"><script type="application/ld+json">${json(structured)}</script></head>
-<body><header><nav aria-label="Main navigation"><a class="brand" href="${prefix}">IonSense</a><a href="${prefix}datasets/">Resource directory</a><a href="${prefix}#cite">Cite IonSense</a></nav></header><main>${body}</main><footer><p>IonSense is an independent battery research resource catalogue, not a data host. Check original access terms and cite original creators.</p><a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=report-a-correction.yml">Report a correction</a></footer></body></html>\n`;
+<body><header><nav aria-label="Main navigation"><a class="brand" href="${prefix}">IonSense</a><a href="${prefix}datasets/">Resource directory</a><a href="${prefix}research-directions/">Research directions</a><a href="${prefix}#cite">Cite IonSense</a></nav></header><main>${body}</main><footer><p>IonSense is an independent battery research resource catalogue, not a data host. Check original access terms and cite original creators.</p><a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=report-a-correction.yml">Report a correction</a></footer></body></html>\n`;
+ const directions=researchDirections(records,uses,{BASE,esc,shell,page});
  const seen=new Set();
  for(const d of records){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id)||seen.has(d.id)||!d.name||!d.description||!safe(d.url))throw Error("Invalid or duplicate record: "+d.id); seen.add(d.id);
@@ -118,14 +237,16 @@ function generate(records,knee,uses,releases){
   const related=records.filter(x=>x.id!==d.id&&x.category===d.category).slice(0,5);
   const paper=link(d.paper_url||d.paper,"Associated publication"), code=link(d.code_url,"Associated code"), doi=d.doi?link("https://doi.org/"+d.doi,"DOI: "+d.doi):"";
   const body=`<nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Resources</a> / ${esc(type)}</nav><article><p class="eyebrow">${esc(type)} · ${esc(d.category)}</p><h1>${esc(d.name)}</h1><p class="lead">${esc(desc)}</p><p><a class="primary" href="${esc(d.url)}">Visit original source</a></p><section><h2>Research metadata</h2><dl>${row("Source",d.source)}${row("Category",d.category)}${row("Chemistry",list(d.chemistries)||d.chemistry)}${row("Chemistry review status",d.chemistry_review_status?.replace(/_/g," "))}${row("Research tasks",list(d.tasks))}${row("Measured signals",list(d.signals))}${row("Application domains",list(d.application_domains))}${row("Scale",d.scale)}${row("Access description",d.access)}${row("Access verification",d.access_status?.replace(/_/g," ")||"Not recorded")}${row("Licence",d.license||"Check original source")}</dl></section>${d.notes?`<section><h2>Catalogue notes</h2><p>${esc(d.notes)}</p></section>`:""}<section><h2>Original sources and citation</h2><ul><li>${link(d.url,d.source||"Original resource")}</li>${[paper,code,doi].filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul><p>Metadata is curated by IonSense and may be incomplete. Cite the original research and verify suitability, access and licensing before reuse.</p></section>${related.length?`<section><h2>More resources in ${esc(d.category)}</h2><ul>${related.map(x=>`<li><a href="../${x.id}/">${esc(x.name)}</a></li>`).join("")}</ul></section>`:""}</article>`;
-  files[`docs/datasets/${d.id}/index.html`]=shell(title,desc,url,body,structured,"../../");
+  const dirs=directions.byDataset(d.id);
+  const dirBlock=dirs.length?`<h2>Open research directions using this resource</h2><ul>${dirs.map(e=>`<li><a href="../../research-directions/${esc(e.slug)}/">${esc(e.r.question)}</a> <span class="tag">${esc(e.r.evidence_level)}</span></li>`).join('')}</ul><p class="note">Source-supported directions, not verified gaps.</p>`:'';
+  files[`docs/datasets/${d.id}/index.html`]=shell(title,desc,url,body+dirBlock,structured,"../../");
  }
- const research=researchCollections(records,knee,uses,{BASE,esc,shell,label,page}); Object.assign(files,research.files);
+ const research=researchCollections(records,knee,uses,{BASE,esc,shell,label,page}); Object.assign(files,research.files,directions.files);
  const groups=[...new Set(records.map(d=>d.category))].sort();
  const dirBody=`<p class="eyebrow">Open battery research directory</p><h1>Battery research datasets and resources</h1><p class="lead">Browse ${records.length} indexed resources across ${groups.length} research categories. Each listing links to its original source and includes research metadata.</p><p><a class="primary" href="../">Open interactive dashboard</a> · <a href="../research/">Explore research collections</a></p>${groups.map(g=>`<section><h2>${esc(g)}</h2><ul class="directory">${records.filter(d=>d.category===g).sort((a,b)=>a.name.localeCompare(b.name,"en")).map(d=>`<li><a href="${d.id}/">${esc(d.name)}</a><small>${esc(label(d))} · ${esc(d.source)} · ${esc(d.chemistry)}</small></li>`).join("")}</ul></section>`).join("")}`;
  files["docs/datasets/index.html"]=shell("Battery research datasets and resources | IonSense","Explore battery research datasets, data portals, publications and code by research category, chemistry and application.",BASE+"datasets/",dirBody,{"@context":"https://schema.org","@type":"CollectionPage",name:"Battery research datasets and resources",url:BASE+"datasets/",mainEntity:{"@type":"ItemList",numberOfItems:records.length,itemListElement:records.map((d,i)=>({"@type":"ListItem",position:i+1,name:d.name,url:page(d)}))}},"../");
- files["docs/sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[BASE,BASE+"datasets/",...records.map(page),...research.urls].map(u=>`  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;
- files["docs/catalogue.css"]=`:root{color-scheme:light dark;--bg:#f1f4f3;--panel:#fff;--ink:#0f1d1a;--muted:#43534e;--accent:#0d7a60;--line:#dae1de} @media(prefers-color-scheme:dark){:root{--bg:#091214;--panel:#0f1b1e;--ink:#e5eeec;--muted:#a6b5b2;--accent:#63d6b1;--line:#304346}} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif} header,footer{padding:1rem max(1.2rem,calc((100% - 900px)/2));background:var(--panel)} nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center} a{color:var(--accent);overflow-wrap:anywhere} .brand{font-weight:800;font-size:1.35rem;text-decoration:none} main{max-width:900px;margin:auto;padding:2rem 1.2rem} h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;overflow-wrap:anywhere} h2{font-size:1.25rem} .lead{font-size:1.1rem;color:var(--muted)} .eyebrow,.crumb,small{color:var(--muted);font-size:.9rem} section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0} dl{display:grid;grid-template-columns:minmax(125px,1fr) 2fr;gap:.45rem 1rem} dt{font-weight:650} dd{margin:0;overflow-wrap:anywhere} .primary{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:.65rem 1rem;border-radius:6px;text-decoration:none} .directory{list-style:none;padding:0} .directory li{padding:.6rem 0;border-bottom:1px solid var(--line)} .directory small{display:block} footer{font-size:.9rem;color:var(--muted)} @media(max-width:480px){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}} a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}\n`;
+ files["docs/sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[BASE,BASE+"datasets/",...records.map(page),...research.urls,...directions.urls].map(u=>`  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;
+ files["docs/catalogue.css"]=`:root{color-scheme:light dark;--bg:#f1f4f3;--panel:#fff;--ink:#0f1d1a;--muted:#43534e;--accent:#0d7a60;--line:#dae1de} @media(prefers-color-scheme:dark){:root{--bg:#091214;--panel:#0f1b1e;--ink:#e5eeec;--muted:#a6b5b2;--accent:#63d6b1;--line:#304346}} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif} header,footer{padding:1rem max(1.2rem,calc((100% - 900px)/2));background:var(--panel)} nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center} a{color:var(--accent);overflow-wrap:anywhere} .brand{font-weight:800;font-size:1.35rem;text-decoration:none} main{max-width:900px;margin:auto;padding:2rem 1.2rem} h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;overflow-wrap:anywhere} h2{font-size:1.25rem} .lead{font-size:1.1rem;color:var(--muted)} .note{color:var(--muted);font-size:.92rem} .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 .5rem;font-size:.78rem;color:var(--muted);vertical-align:1px} li{margin:.3rem 0} .eyebrow,.crumb,small{color:var(--muted);font-size:.9rem} section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0} dl{display:grid;grid-template-columns:minmax(125px,1fr) 2fr;gap:.45rem 1rem} dt{font-weight:650} dd{margin:0;overflow-wrap:anywhere} .primary{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:.65rem 1rem;border-radius:6px;text-decoration:none} .directory{list-style:none;padding:0} .directory li{padding:.6rem 0;border-bottom:1px solid var(--line)} .directory small{display:block} footer{font-size:.9rem;color:var(--muted)} @media(max-width:480px){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}} a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}\n`;
  return files;
 }
 const records=JSON.parse(fs.readFileSync(path.join(root,'docs/datasets.json'),'utf8'));
@@ -138,5 +259,8 @@ const files=generate(records,knee,uses,releases); const check=process.argv.inclu
 const dir=path.join(root,'docs/datasets');
 const stale=fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!Object.hasOwn(files,'docs/datasets/'+x.name+'/index.html')):[];
 if(stale.length){throw Error('Remove obsolete generated resource directories explicitly: '+stale.map(x=>x.name).join(', '));}
+const ddir=path.join(root,'docs/research-directions');
+const dstale=fs.existsSync(ddir)?fs.readdirSync(ddir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!Object.hasOwn(files,'docs/research-directions/'+x.name+'/index.html')):[];
+if(dstale.length){throw Error('Remove obsolete generated research-direction directories explicitly: '+dstale.map(x=>x.name).join(', '));}
 for(const [name,content] of Object.entries(files)){const target=path.join(root,name);if(check){if(!fs.existsSync(target)||fs.readFileSync(target,'utf8')!==content)throw Error('Outdated generated file: '+name);}else{fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,content);}}
-console.log((check?'Verified ':'Generated ')+records.length+' resource pages; '+(files['docs/sitemap.xml'].match(/<loc>/g)||[]).length+' sitemap URLs.');
+console.log((check?'Verified ':'Generated ')+records.length+' resource pages; '+Object.keys(files).filter(f=>f.startsWith('docs/research-directions/')&&f!=='docs/research-directions/index.html').length+' research directions; '+(files['docs/sitemap.xml'].match(/<loc>/g)||[]).length+' sitemap URLs.');
