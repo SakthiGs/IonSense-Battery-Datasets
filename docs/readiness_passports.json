@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_on": "2026-12-20",
+  "generated_on": "2026-12-26",
   "scope": "All indexed IonSense resources, including data portals, software, papers, and model artifacts; a resource entry is not necessarily a downloadable independent dataset.",
   "limitations": "Derived from existing catalogue and desk-reviewed annotations. No raw data files, experimental labels, training splits, licences, or reproducibility runs were independently checked in this batch. A 'source_reviewed' result means source descriptions were reviewed, NOT that raw files were verified. Not assessed is not failure, and an unflagged source is not necessarily independent.",
   "evidence_levels": {
@@ -5837,10 +5837,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/13836819"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.13836819"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -5890,10 +5890,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/17459188"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17459188"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -5943,10 +5943,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/7981011"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7981011"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -5996,10 +5996,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/18429013"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: MIT. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18429013"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6049,10 +6049,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/20259651"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20259651"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6102,10 +6102,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/12165686"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12165686"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6155,10 +6155,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/17802637"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6208,10 +6208,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/14606633"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14606633"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6261,10 +6261,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/14859405"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14859405"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6314,10 +6314,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/18494770"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18494770"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6367,10 +6367,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/8348590"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.8348590"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6420,10 +6420,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/14556036"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14556036"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6473,10 +6473,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/18258593"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18258593"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6526,10 +6526,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/19608839"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19608839"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6579,10 +6579,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/7244939"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7244939"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6632,10 +6632,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/16741235"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.16741235"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6685,10 +6685,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/20532539"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20532539"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6738,10 +6738,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/15481956"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.15481956"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6791,10 +6791,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/18500397"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18500397"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6844,10 +6844,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/20680739"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20680739"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6897,10 +6897,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/18786491"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY-NC 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18786491"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -6950,10 +6950,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/5171874"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5171874"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7003,10 +7003,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/18154015"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18154015"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7056,10 +7056,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/14025630"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7109,10 +7109,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/5665584"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5665584"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7162,10 +7162,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/19957568"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19957568"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7215,10 +7215,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/20728620"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20728620"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7268,10 +7268,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/17737547"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17737547"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7321,10 +7321,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/7593873"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7593873"
         },
         "reproducibility": {
           "status": "not_assessed",
@@ -7374,10 +7374,10 @@
           "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
         },
         "licensing": {
-          "status": "not_assessed",
-          "finding": "Licence and downstream reuse rights have not been established.",
-          "next_check": "Check the original publisher's licence and any per-file restrictions.",
-          "evidence_url": "https://zenodo.org/records/12543440"
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12543440"
         },
         "reproducibility": {
           "status": "not_assessed",

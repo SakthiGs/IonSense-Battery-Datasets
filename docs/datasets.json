@@ -344,7 +344,9 @@
     "access_status": "not_checked",
     "chemistries": [],
     "chemistry_review_status": "not_stated",
-    "application_domains": [],
+    "application_domains": [
+      "Electric mobility"
+    ],
     "license": "CC BY 4.0",
     "doi": "10.5281/zenodo.10656500",
     "chemistry_evidence": {
@@ -354,7 +356,8 @@
     },
     "research_tags": [
       "Safety"
-    ]
+    ],
+    "application_source": "stated_in_catalogue_description"
   },
   {
     "id": "bev-energy-kuleuven",
@@ -424,7 +427,9 @@
       "NMC"
     ],
     "chemistry_review_status": "inferred_related_source",
-    "application_domains": [],
+    "application_domains": [
+      "Electric mobility"
+    ],
     "license": "CC BY-NC 4.0",
     "chemistry_evidence": {
       "status": "inferred_related_source",
@@ -435,7 +440,8 @@
       "Ageing & degradation",
       "Battery diagnostics",
       "Real-world data"
-    ]
+    ],
+    "application_source": "stated_in_catalogue_description"
   },
   {
     "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
@@ -799,7 +805,9 @@
       "NMC"
     ],
     "chemistry_review_status": "source_verified",
-    "application_domains": [],
+    "application_domains": [
+      "Aerospace"
+    ],
     "license": "CC BY 4.0",
     "doi": "10.5281/zenodo.10963339",
     "chemistry_evidence_url": "https://zenodo.org/records/10963339",
@@ -817,7 +825,8 @@
     "research_tags": [
       "Ageing & degradation",
       "Battery diagnostics"
-    ]
+    ],
+    "application_source": "stated_in_catalogue_description"
   },
   {
     "id": "prognosis-of-multivariate-battery-state-via-transformers",
@@ -1897,7 +1906,9 @@
       "NMC"
     ],
     "chemistry_review_status": "source_verified",
-    "application_domains": [],
+    "application_domains": [
+      "Second-life & recycling"
+    ],
     "license": "CC BY 4.0",
     "chemistry_evidence_url": "https://wrap.warwick.ac.uk/175923/1/1-s2.0-S2352340923002767-main.pdf",
     "chemistry_verification": "source_verified",
@@ -1910,7 +1921,8 @@
       "Battery diagnostics"
     ],
     "doi": "10.17632/mn9fb7xdx6.3",
-    "doi_source": "derived_from_url"
+    "doi_source": "derived_from_url",
+    "application_source": "stated_in_catalogue_description"
   },
   {
     "id": "retired-lithium-ion-batteries-dataset",
@@ -2553,7 +2565,9 @@
     "access_status": "not_checked",
     "chemistries": [],
     "chemistry_review_status": "not_stated",
-    "application_domains": [],
+    "application_domains": [
+      "Second-life & recycling"
+    ],
     "chemistry_evidence": {
       "status": "not_stated",
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
@@ -2564,7 +2578,8 @@
       "Specialised applications"
     ],
     "license": "US Government Works",
-    "license_evidence_url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset"
+    "license_evidence_url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
+    "application_source": "stated_in_catalogue_description"
   },
   {
     "id": "magbridge-battery-v1",
@@ -2595,7 +2610,9 @@
     ],
     "dataset_kind": "Synthetic",
     "chemistry_review_status": "source_verified",
-    "application_domains": [],
+    "application_domains": [
+      "Second-life & recycling"
+    ],
     "source": "Amrita Vishwa Vidyapeetham",
     "scale": "6,760 labelled samples",
     "paper": "https://arxiv.org/abs/2605.20240",
@@ -2610,7 +2627,8 @@
       "Battery diagnostics",
       "Second life & recycling",
       "Synthetic & derived"
-    ]
+    ],
+    "application_source": "stated_in_catalogue_description"
   },
   {
     "id": "calce-battery-data",
@@ -4536,7 +4554,12 @@
     "research_tags": [
       "Battery diagnostics",
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.13836819",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.13836819",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-ion-cold-start",
@@ -4562,7 +4585,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.17459188",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17459188",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-ion-high-throughput-formation",
@@ -4594,7 +4622,12 @@
       "Autonomous experimentation",
       "Emerging technology",
       "Manufacturing"
-    ]
+    ],
+    "doi": "10.5281/zenodo.7981011",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7981011",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-electrolyte-active-learning",
@@ -4623,7 +4656,12 @@
       "Autonomous experimentation",
       "Materials discovery",
       "Synthetic & derived"
-    ]
+    ],
+    "doi": "10.5281/zenodo.18429013",
+    "doi_source": "derived_from_url",
+    "license": "MIT",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18429013",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "silicon-burnout-60cells",
@@ -4653,7 +4691,12 @@
     "research_tags": [
       "Ageing & degradation",
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.20259651",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20259651",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-ion-reference-pouch",
@@ -4679,7 +4722,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.12165686",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12165686",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "semisolid-module-normal-operation",
@@ -4706,7 +4754,16 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.17802637",
+    "doi_source": "derived_from_url",
+    "application_domains": [
+      "Electric mobility"
+    ],
+    "application_source": "stated_in_catalogue_description",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "aspilsan-eight-cell-eis-ici",
@@ -4737,7 +4794,12 @@
     "research_tags": [
       "Ageing & degradation",
       "Battery diagnostics"
-    ]
+    ],
+    "doi": "10.5281/zenodo.14606633",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14606633",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "reused-battery-deep-sorting",
@@ -4766,7 +4828,12 @@
     "research_tags": [
       "Ageing & degradation",
       "Second life & recycling"
-    ]
+    ],
+    "doi": "10.5281/zenodo.14859405",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14859405",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "rapid-impedance-relaxation",
@@ -4793,7 +4860,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Battery diagnostics"
-    ]
+    ],
+    "doi": "10.5281/zenodo.18494770",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18494770",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "ptma-organic-cells",
@@ -4821,7 +4893,12 @@
     "research_tags": [
       "Battery diagnostics",
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.8348590",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.8348590",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-electrolyte-additives",
@@ -4851,7 +4928,12 @@
     "research_tags": [
       "Emerging technology",
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.14556036",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14556036",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-metal-chloride-cycling",
@@ -4877,7 +4959,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Emerging technology"
-    ]
+    ],
+    "doi": "10.5281/zenodo.18258593",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18258593",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "electroacoustic-impedance-deformation",
@@ -4906,7 +4993,12 @@
       "Battery diagnostics",
       "Electrochemical characterisation",
       "Manufacturing"
-    ]
+    ],
+    "doi": "10.5281/zenodo.19608839",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19608839",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "kit-electrolyte-5035",
@@ -4933,7 +5025,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.7244939",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7244939",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "mit-polymer-electrolyte-discovery",
@@ -4961,7 +5058,12 @@
     "research_tags": [
       "Autonomous experimentation",
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.16741235",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.16741235",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "digibat-discovery-benchmark",
@@ -4986,7 +5088,12 @@
     "research_tags": [
       "Autonomous experimentation",
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.20532539",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20532539",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "aurora-robotic-battery-data",
@@ -5012,7 +5119,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Autonomous experimentation"
-    ]
+    ],
+    "doi": "10.5281/zenodo.15481956",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.15481956",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "printed-electrode-quality-images",
@@ -5040,7 +5152,12 @@
     "research_tags": [
       "Imaging",
       "Manufacturing"
-    ]
+    ],
+    "doi": "10.5281/zenodo.18500397",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18500397",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "sulfide-solid-state-regulators",
@@ -5065,7 +5182,12 @@
     "research_tags": [
       "Emerging technology",
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.20680739",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20680739",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "sodium-solid-state-interlayers",
@@ -5097,7 +5219,12 @@
       "Battery diagnostics",
       "Emerging technology",
       "Imaging"
-    ]
+    ],
+    "doi": "10.5281/zenodo.18786491",
+    "doi_source": "derived_from_url",
+    "license": "CC BY-NC 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18786491",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "thermal-electrochemical-parameterisation",
@@ -5125,7 +5252,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Modelling & simulation"
-    ]
+    ],
+    "doi": "10.5281/zenodo.5171874",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5171874",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "dry-coating-nmc-extrusion",
@@ -5154,7 +5286,12 @@
     "research_tags": [
       "Battery diagnostics",
       "Manufacturing"
-    ]
+    ],
+    "doi": "10.5281/zenodo.18154015",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18154015",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "ev-weld-quality-images",
@@ -5182,7 +5319,16 @@
     "research_tags": [
       "Imaging",
       "Manufacturing"
-    ]
+    ],
+    "doi": "10.5281/zenodo.14025630",
+    "doi_source": "derived_from_url",
+    "application_domains": [
+      "Electric mobility"
+    ],
+    "application_source": "stated_in_catalogue_description",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "separator-quality-control-data",
@@ -5207,7 +5353,12 @@
     "research_tags": [
       "Ageing & degradation",
       "Manufacturing"
-    ]
+    ],
+    "doi": "10.5281/zenodo.5665584",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5665584",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "futuram-battery-compositions",
@@ -5234,7 +5385,12 @@
     "research_tags": [
       "Materials discovery",
       "Second life & recycling"
-    ]
+    ],
+    "doi": "10.5281/zenodo.19957568",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19957568",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "na-storage-solvent-cointercalation",
@@ -5260,7 +5416,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.20728620",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20728620",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "alkali-metal-electrolyte-response",
@@ -5284,7 +5445,12 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Materials discovery"
-    ]
+    ],
+    "doi": "10.5281/zenodo.17737547",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17737547",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "dielectrophoretic-electrode-sorting",
@@ -5309,7 +5475,12 @@
     "research_tags": [
       "Materials discovery",
       "Second life & recycling"
-    ]
+    ],
+    "doi": "10.5281/zenodo.7593873",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7593873",
+    "license_source": "datacite_registered_metadata"
   },
   {
     "id": "lco-available-power-measurements",
@@ -5335,6 +5506,11 @@
     "chemistry_review_status": "not_checked",
     "research_tags": [
       "Charging & energy"
-    ]
+    ],
+    "doi": "10.5281/zenodo.12543440",
+    "doi_source": "derived_from_url",
+    "license": "CC BY 4.0",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12543440",
+    "license_source": "datacite_registered_metadata"
   }
 ]
