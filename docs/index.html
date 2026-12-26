@@ -269,6 +269,7 @@ a svg{width:.9em;height:.9em;flex:none}
 .scale-bars i.on{background:var(--accent)}
 .meta-health dl .ring-stat{flex-direction:row;align-items:center;gap:12px}
 .ring-stat{display:flex;align-items:center;gap:12px}
+.stat-note{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:var(--muted);max-width:30ch}
 .cov-ring-wrap{position:relative;flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center}
 .cov-ring{width:44px;height:44px;position:absolute;inset:0}
 .cov-pct{position:relative;font-size:11px;font-weight:700;color:var(--ink-2)}
@@ -714,7 +715,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
     <section class="meta-health" aria-labelledby="meta-health-heading">
       <div class="meta-health-copy">
         <h2 id="meta-health-heading">Metadata coverage</h2>
-        <p><span id="meta-health-scope">Current catalogue</span>. Counts describe documentation, not independently validated access, reuse rights or scientific quality. <a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues" target="_blank" rel="noopener noreferrer">Review pending dataset candidates</a>.</p>
+        <p><span id="meta-health-scope">Current catalogue</span>. Counts describe documentation, not independently validated access, reuse rights or scientific quality, and each is measured against the records it can apply to. <a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues" target="_blank" rel="noopener noreferrer">Review pending dataset candidates</a>.</p>
       </div>
       <dl id="meta-health-stats" aria-label="Metadata coverage for matching resources"></dl>
     </section>
@@ -1412,14 +1413,23 @@ function renderFacets(tokens) {
 function renderMetaHealth() {
   const n = results.length;
   $('#meta-health-scope').textContent = isFiltered() ? `${n} matching resources` : `All ${n} indexed resources`;
+  /* A share is only honest against the records it could apply to. A source that states no
+     chemistry cannot be source-reviewed for one, so counting it against the total would
+     report a review backlog that does not exist. */
+  const reviewable = results.filter(d => !['not_stated', 'not_applicable'].includes(d.chemistry_review_status));
   const items = [
-    ['Chemistry source-reviewed', results.filter(d => d.chemistry_review_status === 'source_verified').length],
-    ['Licence recorded', results.filter(d => typeof d.license === 'string' && d.license.trim()).length],
-    ['Application tagged', results.filter(d => Array.isArray(d.application_domains) && d.application_domains.length).length]
+    ['Chemistry source-reviewed', results.filter(d => d.chemistry_review_status === 'source_verified').length,
+      reviewable.length, 'Of the records whose source states a chemistry. ' +
+      (n - reviewable.length) + ' state none, or are not a cell.'],
+    ['Licence recorded', results.filter(d => typeof d.license === 'string' && d.license.trim()).length, n,
+      'A blank licence is a licence we have not found, not an unlicensed dataset.'],
+    ['Application recorded', results.filter(d => Array.isArray(d.application_domains) && d.application_domains.length).length, n,
+      'Most indexed studies are laboratory work that names no application. The catalogue leaves the field empty rather than inferring one.']
   ];
-  $('#meta-health-stats').replaceChildren(...items.map(([label, value]) =>
-    h('div', { class: 'ring-stat' }, coverageRing(value, n),
-      h('div', {}, h('dt', {}, label), h('dd', {}, String(value), h('small', {}, ' / ' + n))))));
+  $('#meta-health-stats').replaceChildren(...items.map(([label, value, total, note]) =>
+    h('div', { class: 'ring-stat', title: note }, coverageRing(value, total),
+      h('div', {}, h('dt', {}, label, h('small', { class: 'stat-note' }, note)),
+        h('dd', {}, String(value), h('small', {}, ' / ' + total))))));
 }
 
 /* A ring says at a glance what a bare count does not: how much of the catalogue this is. */
