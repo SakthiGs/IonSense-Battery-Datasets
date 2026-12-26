@@ -9,6 +9,47 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
    read from there rather than copied. Every page states the evidence tier and what that tier
    does and does not claim: these are directions supported by a reading of the original paper,
    not verified gaps in the literature, and nothing here has been experimentally validated. */
+
+/* An Atom feed of what the catalogue has added, so a researcher can follow it from a reader
+   instead of remembering to come back. One entry per resource, dated by the day it was added,
+   newest first. Built from whats_new.json, which the weekly job maintains. */
+function buildFeed(records,whatsNew,helpers){
+ const {BASE,esc,page}=helpers;
+ const byId=new Map(records.map(d=>[d.id,d]));
+ const entries=[];
+ for(const ev of (whatsNew.events||[])){
+  if(ev.type!=='datasets') continue;
+  for(const it of (ev.items||[])){
+   const d=byId.get(it.id); if(!d) continue;          // a record that has since been removed
+   entries.push({date:ev.date,d});
+  }
+ }
+ entries.sort((a,b)=>b.date.localeCompare(a.date)||a.d.name.localeCompare(b.d.name));
+ const latest=entries.slice(0,60);
+ const stamp=t=>/^\d{4}-\d{2}-\d{2}$/.test(t)?t+'T00:00:00Z':t;
+ const updated=stamp(latest[0]?.date||whatsNew.updated||'1970-01-01');
+ const body=latest.map(({date,d})=>`  <entry>
+    <title>${esc(d.name)}</title>
+    <link href="${esc(page(d))}"/>
+    <id>${esc(page(d))}</id>
+    <updated>${esc(stamp(date))}</updated>
+    <category term="${esc(d.category)}"/>
+    <summary type="text">${esc(d.description)}</summary>
+  </entry>`).join('\n');
+ return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>IonSense — new battery research resources</title>
+  <subtitle>Resources added to the IonSense catalogue, newest first. IonSense indexes and links to original sources; it does not host data.</subtitle>
+  <link href="${BASE}feed.xml" rel="self"/>
+  <link href="${BASE}"/>
+  <id>${BASE}</id>
+  <updated>${updated}</updated>
+  <author><name>IonSense</name></author>
+${body}
+</feed>
+`;
+}
+
 function researchDirections(records,uses,helpers){
  const {BASE,esc,shell,page}=helpers;
  const src=fs.readFileSync(path.join(root,'docs/index.html'),'utf8');
@@ -156,7 +197,7 @@ function researchCollections(records,knee,uses,helpers){
  files["docs/research/index.html"]=shell(title+" | IonSense",desc,dir,`<p class="eyebrow">Research-guided discovery</p><h1>${title}</h1><p class="lead">${desc}</p><p>Collections overlap and are derived from the catalogue; they are not independent dataset counts.</p><section><h2>Explore by research task</h2><ul class="directory">${indexItems.join("")}</ul></section><p><a href="../datasets/">Browse all resources</a> · <a href="../">Interactive dashboard</a></p>`,{"@context":"https://schema.org","@type":"CollectionPage",name:title,description:desc,url:dir,mainEntity:{"@type":"ItemList",numberOfItems:configs.length,itemListElement:configs.map((c,i)=>({"@type":"ListItem",position:i+1,name:c.title,url:dir+c.id+"/"}))}},"../");
  return {files,urls,counts};
 }
-function generate(records,knee,uses,releases){
+function generate(records,knee,uses,releases,whatsNew){
  const BASE="https://sakthigs.github.io/IonSense-Battery-Datasets/", files={};
  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const safe=v=>typeof v==="string"&&/^https?:\/\/[^\s]+$/i.test(v)?v:"";
@@ -199,6 +240,7 @@ function generate(records,knee,uses,releases){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}"><meta name="robots" content="index,follow">
+<link rel="alternate" type="application/atom+xml" title="New IonSense resources" href="${BASE}feed.xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="IonSense"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${BASE}social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${BASE}social-card.png">
 <link rel="stylesheet" href="${prefix}catalogue.css"><script type="application/ld+json">${json(structured)}</script></head>
 <body><header><nav aria-label="Main navigation"><a class="brand" href="${prefix}">IonSense</a><a href="${prefix}datasets/">Resource directory</a><a href="${prefix}research-directions/">Research directions</a><a href="${prefix}#cite">Cite IonSense</a></nav></header><main>${body}</main><footer><p>IonSense is an independent battery research resource catalogue, not a data host. Check original access terms and cite original creators.</p><a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new?template=report-a-correction.yml">Report a correction</a></footer></body></html>\n`;
@@ -245,6 +287,7 @@ function generate(records,knee,uses,releases){
  const groups=[...new Set(records.map(d=>d.category))].sort();
  const dirBody=`<p class="eyebrow">Open battery research directory</p><h1>Battery research datasets and resources</h1><p class="lead">Browse ${records.length} indexed resources across ${groups.length} research categories. Each listing links to its original source and includes research metadata.</p><p><a class="primary" href="../">Open interactive dashboard</a> · <a href="../research/">Explore research collections</a></p>${groups.map(g=>`<section><h2>${esc(g)}</h2><ul class="directory">${records.filter(d=>d.category===g).sort((a,b)=>a.name.localeCompare(b.name,"en")).map(d=>`<li><a href="${d.id}/">${esc(d.name)}</a><small>${esc(label(d))} · ${esc(d.source)} · ${esc(d.chemistry)}</small></li>`).join("")}</ul></section>`).join("")}`;
  files["docs/datasets/index.html"]=shell("Battery research datasets and resources | IonSense","Explore battery research datasets, data portals, publications and code by research category, chemistry and application.",BASE+"datasets/",dirBody,{"@context":"https://schema.org","@type":"CollectionPage",name:"Battery research datasets and resources",url:BASE+"datasets/",mainEntity:{"@type":"ItemList",numberOfItems:records.length,itemListElement:records.map((d,i)=>({"@type":"ListItem",position:i+1,name:d.name,url:page(d)}))}},"../");
+ files["docs/feed.xml"]=buildFeed(records,whatsNew,{BASE,esc,page});
  files["docs/sitemap.xml"]=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[BASE,BASE+"datasets/",...records.map(page),...research.urls,...directions.urls].map(u=>`  <url><loc>${esc(u)}</loc></url>`).join("\n")}\n</urlset>\n`;
  files["docs/catalogue.css"]=`:root{color-scheme:light dark;--bg:#f1f4f3;--panel:#fff;--ink:#0f1d1a;--muted:#43534e;--accent:#0d7a60;--line:#dae1de} @media(prefers-color-scheme:dark){:root{--bg:#091214;--panel:#0f1b1e;--ink:#e5eeec;--muted:#a6b5b2;--accent:#63d6b1;--line:#304346}} *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif} header,footer{padding:1rem max(1.2rem,calc((100% - 900px)/2));background:var(--panel)} nav{display:flex;flex-wrap:wrap;gap:1rem;align-items:center} a{color:var(--accent);overflow-wrap:anywhere} .brand{font-weight:800;font-size:1.35rem;text-decoration:none} main{max-width:900px;margin:auto;padding:2rem 1.2rem} h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;overflow-wrap:anywhere} h2{font-size:1.25rem} .lead{font-size:1.1rem;color:var(--muted)} .note{color:var(--muted);font-size:.92rem} .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 .5rem;font-size:.78rem;color:var(--muted);vertical-align:1px} li{margin:.3rem 0} .eyebrow,.crumb,small{color:var(--muted);font-size:.9rem} section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0} dl{display:grid;grid-template-columns:minmax(125px,1fr) 2fr;gap:.45rem 1rem} dt{font-weight:650} dd{margin:0;overflow-wrap:anywhere} .primary{display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;padding:.65rem 1rem;border-radius:6px;text-decoration:none} .directory{list-style:none;padding:0} .directory li{padding:.6rem 0;border-bottom:1px solid var(--line)} .directory small{display:block} footer{font-size:.9rem;color:var(--muted)} @media(max-width:480px){dl{grid-template-columns:1fr}dd{margin-bottom:.5rem}} a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}\n`;
  return files;
@@ -255,7 +298,10 @@ const uses=JSON.parse(fs.readFileSync(path.join(root,"docs/research_uses.json"),
 // Release dates are maintained by a weekly bot; that workflow regenerates these pages in the
 // same commit, so the pages and the dates cannot drift apart on main.
 const releases=JSON.parse(fs.readFileSync(path.join(root,"docs/release_dates.json"),"utf8")).datasets||{};
-const files=generate(records,knee,uses,releases); const check=process.argv.includes('--check');
+// The feed is built from the weekly what's-new data; that workflow regenerates these files
+// in the same commit so the feed cannot fall behind the catalogue.
+const whatsNew=JSON.parse(fs.readFileSync(path.join(root,"docs/whats_new.json"),"utf8"));
+const files=generate(records,knee,uses,releases,whatsNew); const check=process.argv.includes('--check');
 const dir=path.join(root,'docs/datasets');
 const stale=fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).filter(x=>x.isDirectory()&&!Object.hasOwn(files,'docs/datasets/'+x.name+'/index.html')):[];
 if(stale.length){throw Error('Remove obsolete generated resource directories explicitly: '+stale.map(x=>x.name).join(', '));}

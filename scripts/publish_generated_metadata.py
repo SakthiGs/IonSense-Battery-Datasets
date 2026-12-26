@@ -38,7 +38,7 @@ def run(*args, check=True):
 
 
 ALLOWED_OUTPUTS = (
-    "docs/whats_new.json", "docs/release_dates.json", "docs/visitors.json",
+    "docs/whats_new.json", "docs/release_dates.json", "docs/visitors.json", "docs/feed.xml",
     "docs/datasets", "docs/research", "docs/sitemap.xml", "docs/catalogue.css",
 )
 ALLOWED_GENERATORS = (
