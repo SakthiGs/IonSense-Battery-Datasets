@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - docs/datasets.json
+      - battery_banner.svg
+      - docs/social-card.png
       - docs/datasets.schema.json
       - scripts/validate_datasets.py
       - scripts/metadata_gap_baseline.json
@@ -11,6 +13,8 @@ on:
   pull_request:
     paths:
       - docs/datasets.json
+      - battery_banner.svg
+      - docs/social-card.png
       - docs/datasets.schema.json
       - scripts/validate_datasets.py
       - scripts/metadata_gap_baseline.json
@@ -30,3 +34,5 @@ jobs:
       - run: pip install jsonschema
       - name: Validate schema and integrity checks
         run: python scripts/validate_datasets.py
+      - name: Check the shared banner still matches the catalogue
+        run: python scripts/validate_social_card.py
