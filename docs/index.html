@@ -1445,8 +1445,15 @@ function renderMetaHealth() {
       (n - reviewable.length) + ' state none, or are not a cell.'],
     ['Licence recorded', results.filter(d => typeof d.license === 'string' && d.license.trim()).length, n,
       'A blank licence is a licence we have not found, not an unlicensed dataset.'],
-    ['Application recorded', results.filter(d => Array.isArray(d.application_domains) && d.application_domains.length).length, n,
-      'Most indexed studies are laboratory work that names no application. The catalogue leaves the field empty rather than inferring one.']
+    /* A laboratory study that names no application cannot be tagged with one, so once that has
+       been checked against the publisher's own metadata the record leaves this denominator
+       rather than sitting in it as though the work were unfinished. */
+    ['Application recorded',
+      results.filter(d => Array.isArray(d.application_domains) && d.application_domains.length).length,
+      results.filter(d => d.application_review_status !== 'not_stated').length,
+      'Of the records that establish one. ' +
+      results.filter(d => d.application_review_status === 'not_stated').length +
+      ' were checked against the publisher\u2019s metadata, which names none; the catalogue does not infer one.']
   ];
   $('#meta-health-stats').replaceChildren(...items.map(([label, value, total, note]) =>
     h('div', { class: 'ring-stat', title: note }, coverageRing(value, total),
