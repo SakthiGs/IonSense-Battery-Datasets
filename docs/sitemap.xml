@@ -141,6 +141,37 @@
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/alkali-metal-electrolyte-response/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/dielectrophoretic-electrode-sorting/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lco-available-power-measurements/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nmc-pouch-five-ageing-sets/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sit-lfp-50ah-prismatic-degradation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ubfc-nmc-static-dynamic-ageing/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lfp-18650-three-discharge-rates/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mining-lfp-228ah-calendar-ageing/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/18650-prolonged-cycling-degradation-mechanisms/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/silicon-graphite-active-silicon-loss/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lboro-vibration-charge-cycling-nmc811/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-21700-50e-ageing-characterisation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/warwick-eis-vs-icdv-degradation-modes/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/libforsecuse-processed-eis-ml/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/vanadium-flow-operando-deis/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/pybamm-calibration-real-world-driving/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/baghdad-solar-ev-outage-simulation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cross-chemistry-soc-soe-transfer/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/conformal-eol-alarms-random-walk/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/vrla-rest-free-capacity-learning/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/simulated-flight-load-soh/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/retired-battery-vision-screening/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/real-world-bess-lfp-clusters/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/stanford-pack-variability-feedback-control/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/two-self-describing-pack-datasets/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/zinc-ppm-electrolyte-additive/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-soybean-pod-hard-carbon/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nasicon-sodium-metal-deposition/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mechanofusion-solid-state-cathode-composites/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/wo3-nanostructure-electrodes/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/assb-db-electrolyte-formulations/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/electrolyte-thermal-degradation-kinetics/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lg-mj1-direct-characterisation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cambridge-stack-pressure-expansion/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/soh-estimation/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/rul-prediction/</loc></url>
