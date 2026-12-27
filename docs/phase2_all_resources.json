@@ -9,7 +9,7 @@
     "docs/phase2_source_audit_2026-11-15.json",
     "docs/phase2_file_evidence_2026-11-15.json"
   ],
-  "scope_note": "170 indexed research resources include portals, code, papers and direct data deposits. They are not 170 independent or necessarily downloadable experimental datasets.",
+  "scope_note": "177 indexed research resources include portals, code, papers and direct data deposits. They are not 177 independent or necessarily downloadable experimental datasets.",
   "metadata_suppression_note": "Existing IonSense chemistry and knee assessments remain separate. This file does not automatically promote passport readiness evidence.",
   "status_definitions": {
     "original_source_described": "A specific primary publication or source record was desk-reviewed in the initial pilot. No original raw-file validation implied.",
@@ -22,19 +22,19 @@
     "landing_broken": "Link monitor flagged the source; requires original URL correction or manual verification."
   },
   "summary": {
-    "indexed_resources": 170,
-    "full_record_status_coverage": 170,
+    "indexed_resources": 177,
+    "full_record_status_coverage": 177,
     "independently_reviewed_original_source_records": 15,
-    "documentation_review_pending": 155,
+    "documentation_review_pending": 162,
     "resources_with_subsets_of_local_file_bytes_inspected": 3,
     "locally_inspected_members_of_initial_15": 2,
-    "local_file_inspection_pending": 167,
+    "local_file_inspection_pending": 174,
     "publisher_authenticated_complete_resources": 0,
     "scientifically_validated_for_task": 0,
     "landing_page_monitor": {
       "as_of": "2026-11-29",
       "reachable": 123,
-      "unverified": 39,
+      "unverified": 46,
       "broken": 8
     },
     "full_phase2_evidence_milestone_completed": false
@@ -6425,6 +6425,265 @@
       "resource_name": "Stack Pressure, Mechanical Expansion and Degradation Pathways",
       "resource_kind": "data_repository",
       "original_catalogue_url": "https://doi.org/10.17863/cam.129108",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "swelling-under-mechanical-preload": {
+      "resource_name": "Battery Swelling Under Mechanical Constraints",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/18315429",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "samsung-20r-four-fast-charge-protocols": {
+      "resource_name": "Early-Stage Ageing of 18650 NMC Cells Under Four Fast-Charging Protocols",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://data.mendeley.com/datasets/y328pbyvy4/3",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "local-lg-18650-udds-rpt-transfer": {
+      "resource_name": "Local LG 18650 NMC UDDS/RPT Dataset for Second-Life SOH Transfer",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://zenodo.org/records/20528074",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "fibre-optic-surface-temperature-three-formats": {
+      "resource_name": "Spatially Resolved Surface Temperature in Three Cylindrical Cell Formats",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://data.mendeley.com/datasets/k86rymk5kn/2",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "parallel-module-soh-cell-to-cell-variation": {
+      "resource_name": "Parallel-Connected Battery Modules Across Module Health and Cell-to-Cell Variation",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://data.mendeley.com/datasets/ssrgfmb8vw/2",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "nfm-sodium-ncm-lithium-degradation": {
+      "resource_name": "Degradation Datasets for NFM Sodium-Ion and NCM Lithium-Ion Cells",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://data.mendeley.com/datasets/4mztcdc4gt/1",
+      "landing_page_monitor": {
+        "checked_on": "2026-12-27",
+        "reachability": "unverified",
+        "http_status": null,
+        "interpretation": "A landing page response is not a successful raw-file download, valid licence or certified dataset."
+      },
+      "documentation": {
+        "state": "not_independently_reviewed",
+        "review_ref": null,
+        "evidence_url": null,
+        "reviewed_on": null,
+        "note": "Catalogue description exists but independent original-source factual audit remains pending."
+      },
+      "local_file_inspection": {
+        "state": "not_performed",
+        "evidence_ref": null,
+        "note": "No actual raw experimental file bytes were inspected for this record in Phase 2."
+      },
+      "publisher_authentication": {
+        "state": "not_verified",
+        "matched_original_release_checksum": false,
+        "note": "No reproducible comparison to a canonical publisher-hosted file hash is registered for this resource."
+      },
+      "scientific_validation": {
+        "task_specific_ground_truth": "not_verified",
+        "original_cell_and_batch_independence": "not_verified",
+        "complete_source_file_inventory": "not_verified",
+        "licence_applicability_to_raw_files": "not_verified",
+        "runnable_reference_benchmark": "not_verified"
+      },
+      "recommended_next_check": "Acquire a permitted file from the canonical dataset release, independently compute its hash, then inspect full cell IDs, signals, labels, and split eligibility.",
+      "blockers": []
+    },
+    "ev-cell-soc-sample-series": {
+      "resource_name": "EV Lithium-Ion Cell State-of-Charge Sample Series",
+      "resource_kind": "data_repository",
+      "original_catalogue_url": "https://data.mendeley.com/datasets/7dkmgbspfg/1",
       "landing_page_monitor": {
         "checked_on": "2026-12-27",
         "reachability": "unverified",
