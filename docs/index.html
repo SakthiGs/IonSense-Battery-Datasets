@@ -361,6 +361,22 @@ mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;bor
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid transparent;border-radius:6px;padding:2px 8px;font-size:12.5px;line-height:1.5;background:var(--sunken);color:var(--ink-2)}
 .chip.sig{background:transparent;border-color:var(--line-strong)}
+/* Measurement-chip domains. Explicit light and dark steps rather than one set flipped,
+   so each tint is chosen against the surface it actually sits on. */
+.chip.sig[data-fam="elec"]{background:#e8f4fb;border-color:#b6ddf2;color:#0b5c80}
+.chip.sig[data-fam="therm"]{background:#fdf2dd;border-color:#f0d49a;color:#8a5206}
+.chip.sig[data-fam="mat"]{background:#efeafc;border-color:#d2c6f5;color:#5b2ea8}
+.chip.sig[data-fam]:hover{border-color:currentColor}
+.chip.sig[aria-pressed="true"][data-fam]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .chip.sig[data-fam="elec"]{background:#0c2938;border-color:#1b4a63;color:#8ad2f2}
+  :root:not([data-theme="light"]) .chip.sig[data-fam="therm"]{background:#33270f;border-color:#5c4518;color:#f3c874}
+  :root:not([data-theme="light"]) .chip.sig[data-fam="mat"]{background:#241c3d;border-color:#3d3163;color:#c0aef5}
+}
+[data-theme="dark"] .chip.sig[data-fam="elec"]{background:#0c2938;border-color:#1b4a63;color:#8ad2f2}
+[data-theme="dark"] .chip.sig[data-fam="therm"]{background:#33270f;border-color:#5c4518;color:#f3c874}
+[data-theme="dark"] .chip.sig[data-fam="mat"]{background:#241c3d;border-color:#3d3163;color:#c0aef5}
+
 .chip:hover{border-color:var(--ink-2);color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .note{display:flex;gap:8px;margin:0;font-size:13px;line-height:1.4;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-s);padding:7px 10px}
@@ -2586,6 +2602,7 @@ function chip(key, value, d) {
   const on = state.sel[key].has(value);
   return h('button', {
     type: 'button', class: key === 'signal' ? 'chip sig' : 'chip', 'aria-pressed': String(on),
+    'data-fam': key === 'signal' ? (SIG_FAMILY[value] || null) : null,
     'data-fk': `chip|${d.id}|${key}|${value}`,
     title: (on ? 'Remove filter: ' : 'Filter by ') + value,
     onclick: () => toggle(key, value, !on)
@@ -2664,6 +2681,26 @@ const SIG_KEY = [
   [/\b(optical|image|imaging|tomograph|radiograph|microscop)\b/i, 'optical'],
   [/\b(magnet|acoustic|ultrasonic)\b/i, 'magnet']
 ];
+/* Measurement chips are tinted by physical domain, so "does this have thermal data?"
+   or "is there impedance here?" can be answered by scanning rather than reading. The
+   map is explicit rather than pattern-matched so it can be audited, and any signal not
+   listed stays neutral grey: a new vocabulary entry gets no colour rather than the
+   wrong one. Colour is never the only carrier - the glyph and the full name stay. */
+const SIG_FAMILY = (() => {
+  const fam = {
+    elec: ['Voltage', 'Current', 'Capacity', 'Power', 'Energy', 'Resistance', 'Resistance (DCIR)',
+      'OCP', 'Pulse response', 'Pulse discharge', 'Electrical measurements',
+      'Charge-discharge curves', 'Relaxation', 'ICI', 'EIS', 'Impedance'],
+    therm: ['Temperature', 'Thermal conductivity', 'Specific heat', 'Humidity',
+      'Mechanical deformation', 'Deformation'],
+    mat: ['Microscopy', 'Optical images', 'Material composition', 'Magnetometry',
+      'Ionic conductivity', 'Conductivity', 'Diffusivity']
+  };
+  const out = {};
+  for (const [k, list] of Object.entries(fam)) for (const v of list) out[v] = k;
+  return out;
+})();
+
 const sigIcon = value => {
   const hit = SIG_KEY.find(([re]) => re.test(value));
   const d = hit ? SIG_ICON[hit[1]] : null;
