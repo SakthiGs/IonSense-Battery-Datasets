@@ -210,6 +210,34 @@ a svg{width:.9em;height:.9em;flex:none}
 
 /* Metadata completeness: counts reflect the active filters, not verified download rights. */
 .meta-health{display:flex;align-items:center;flex-wrap:wrap;gap:14px 28px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
+/* The two coverage panels used to sit in the main column between the catalogue
+   overview and the results, pushing the data itself below the fold. Where there is
+   room they move into a sticky column beside the whole content area, so the catalogue
+   board is followed immediately by the cards and the coverage stays in view while you
+   scroll and filter. Below the breakpoint the wrapper is display:contents, so the
+   panels lay out exactly as they did before this change. */
+.body-grid{display:flex;flex-direction:column;gap:20px}
+.coverage-side{display:contents}
+@media (min-width:1361px){
+  /* The sidebar takes 284px out of the content column, which would drop the card
+     grid from three up to two. Reclaim that from the page margins, which are idle
+     at this width anyway, so the coverage column costs no card density. */
+  .layout{max-width:1660px}
+  .body-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,266px);gap:16px 18px;align-items:start}
+  .body-grid>*{grid-column:1;min-width:0}
+  .body-grid>.coverage-side{grid-column:2;grid-row:1/span 99;display:flex;flex-direction:column;gap:12px;
+    min-width:0;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+  /* The panel is a row elsewhere, so its children carry a horizontal flex-basis.
+     As a column that basis is read as a height and opens a void; reset both. */
+  .coverage-side .meta-health{flex-direction:column;align-items:stretch;gap:12px;padding:14px 16px}
+  .coverage-side .lit-health{margin-top:0}
+  .coverage-side .meta-health p{margin:0}
+  .coverage-side .meta-health-copy{flex:0 0 auto;max-width:none}
+  .coverage-side .meta-health dl{flex:0 0 auto;grid-template-columns:minmax(0,1fr);gap:14px}
+  .coverage-side .meta-health dl .ring-stat{align-items:flex-start}
+  .coverage-side .meta-health dl .ring-stat>div{gap:2px}
+}
+
 .meta-health-copy{flex:1 1 220px;max-width:47ch}
 .meta-health h2{font-size:15px;font-weight:650;margin:0 0 4px}
 .meta-health p{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:0}
@@ -736,39 +764,41 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
       <div class="rail-foot"><button class="btn primary" id="apply-rail" type="button">Show datasets</button></div>
     </aside>
 
-    <section class="overview" aria-label="Catalogue overview">
-      <div class="hero">
-        <div>
-          <div class="hero-num"><strong id="hero-n">–</strong><span id="hero-label">battery research resources</span></div>
+            <div class="body-grid">
+      <section class="overview" aria-label="Catalogue overview">
+        <div class="hero">
+          <div>
+            <div class="hero-num"><strong id="hero-n">–</strong><span id="hero-label">battery research resources</span></div>
+          </div>
+          <p id="hero-text">Discover research resources spanning EVs, stationary storage, laboratory ageing, diagnostics, safety, recycling and specialised batteries. Follow the original links and credit the creators.</p>
+          <dl class="stats" id="stats"></dl>
         </div>
-        <p id="hero-text">Discover research resources spanning EVs, stationary storage, laboratory ageing, diagnostics, safety, recycling and specialised batteries. Follow the original links and credit the creators.</p>
-        <dl class="stats" id="stats"></dl>
-      </div>
-      <div class="pack-wrap">
-        <div class="pack-head">
-          <h2>Catalogue by category</h2>
-          <div class="legend" aria-hidden="true"><span><i></i>Matches</span><span><i class="off"></i>Filtered out</span></div>
+        <div class="pack-wrap">
+          <div class="pack-head">
+            <h2>Catalogue by category</h2>
+            <div class="legend" aria-hidden="true"><span><i></i>Matches</span><span><i class="off"></i>Filtered out</span></div>
+          </div>
+          <div class="pack" id="pack"></div>
         </div>
-        <div class="pack" id="pack"></div>
+      </section>
+      <div class="coverage-side">
+        <section class="meta-health" aria-labelledby="meta-health-heading">
+          <div class="meta-health-copy">
+            <h2 id="meta-health-heading">Metadata coverage</h2>
+            <p><span id="meta-health-scope">Current catalogue</span>. Counts describe documentation, not independently validated access, reuse rights or scientific quality, and each is measured against the records it can apply to. <a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues" target="_blank" rel="noopener noreferrer">Review pending dataset candidates</a>.</p>
+          </div>
+          <dl id="meta-health-stats" aria-label="Metadata coverage for matching resources"></dl>
+        </section>
+    
+        <section class="meta-health lit-health" aria-labelledby="lit-health-heading">
+          <div class="meta-health-copy">
+            <h2 id="lit-health-heading">Literature coverage</h2>
+            <p><span id="lit-health-scope">Current catalogue</span>. Studies recorded as using an indexed resource, each checked against the paper's own text. Every list is a starting point, not a complete citation record, so these are floors rather than totals.</p>
+            <p class="lit-head"><strong id="lit-studies">0</strong> studies recorded<span id="lit-cites"></span></p>
+          </div>
+          <dl id="lit-health-stats" aria-label="Literature coverage for matching resources"></dl>
+        </section>
       </div>
-    </section>
-
-    <section class="meta-health" aria-labelledby="meta-health-heading">
-      <div class="meta-health-copy">
-        <h2 id="meta-health-heading">Metadata coverage</h2>
-        <p><span id="meta-health-scope">Current catalogue</span>. Counts describe documentation, not independently validated access, reuse rights or scientific quality, and each is measured against the records it can apply to. <a href="https://github.com/SakthiGs/IonSense-Battery-Datasets/issues" target="_blank" rel="noopener noreferrer">Review pending dataset candidates</a>.</p>
-      </div>
-      <dl id="meta-health-stats" aria-label="Metadata coverage for matching resources"></dl>
-    </section>
-
-    <section class="meta-health lit-health" aria-labelledby="lit-health-heading">
-      <div class="meta-health-copy">
-        <h2 id="lit-health-heading">Literature coverage</h2>
-        <p><span id="lit-health-scope">Current catalogue</span>. Studies recorded as using an indexed resource, each checked against the paper's own text. Every list is a starting point, not a complete citation record, so these are floors rather than totals.</p>
-        <p class="lit-head"><strong id="lit-studies">0</strong> studies recorded<span id="lit-cites"></span></p>
-      </div>
-      <dl id="lit-health-stats" aria-label="Literature coverage for matching resources"></dl>
-    </section>
 
     <section class="news" id="news" aria-labelledby="news-h" hidden></section>
     <div class="gap-entry"><a class="btn primary" href="?view=gaps#results">Explore Research Gaps</a><a class="btn" href="research-directions/">Read all 127 as pages</a><span>Discover source-reviewed research directions and clearly labelled unreviewed ideas</span></div>
@@ -798,6 +828,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
       <div class="active" id="active" hidden></div>
       <div id="view" aria-busy="true"><div class="skel-grid" aria-hidden="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
     </section>
+    </div>
   </div>
 </main>
 
