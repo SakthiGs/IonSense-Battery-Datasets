@@ -2,21 +2,27 @@ cff-version: 1.2.0
 message: "If IonSense helped you discover or compare battery research resources, please cite the IonSense software/catalogue and also cite the original creators of every dataset you use."
 title: "IonSense: Battery Research Dataset Finder"
 type: software
-version: 1.0.0
-doi: 10.5281/zenodo.24902450
-date-released: 2026-12-06
+version: 1.1.0
+# Concept DOI: always resolves to the most recent archived version. v1.0.0 archived
+# 109 resources and stayed the cited snapshot while the catalogue grew to 187, so the
+# citation now points at the concept rather than at one version that goes stale.
+doi: 10.5281/zenodo.24902449
+date-released: 2026-12-27
 license: GPL-3.0-only
 abstract: >-
   IonSense is an openly accessible software platform and curated metadata catalogue
   for discovery, comparison and research suitability assessment of battery research
-  resources. This release indexes 109 resources across nine categories and includes
-  searchable resource pages, seven research collections, structured metadata,
-  Data Readiness Passports, source provenance, literature associations and exportable
-  research manifests. Catalogue records include datasets, portals, publications,
-  code and models; they are not necessarily independently validated datasets or
-  distinct experimental cohorts. IonSense does not rehost third-party datasets.
-  The GPL-3.0 license applies to repository code; third-party resources retain
-  their original licenses. Cite original creators when reusing their data.
+  resources. This release indexes 187 resources across 15 categories and includes
+  searchable resource pages, structured metadata, Data Readiness Passports for every
+  record, source provenance and data-origin flags, literature associations, a
+  source-reviewed research-gap layer with explicit evidence levels, an index of
+  analysis and modelling tools, and exportable research manifests. Catalogue records
+  include datasets, portals, publications, code and models; they are not necessarily
+  independently validated datasets or distinct experimental cohorts. Coverage figures
+  describe documentation, not independently validated access, reuse rights or
+  scientific quality. IonSense does not rehost third-party datasets. The GPL-3.0
+  license applies to repository code; third-party resources retain their original
+  licenses. Cite original creators when reusing their data.
 authors:
   - family-names: Gunasekar
     given-names: Sakthi Prabhu

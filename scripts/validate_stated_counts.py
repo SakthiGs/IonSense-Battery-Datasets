@@ -56,6 +56,26 @@ else:
     if f"| **Total** | **{n}** |" not in table.group(0):
         errors.append(f"README.md: category table total is not {n}.")
 
+# CITATION.cff is the one stated-count surface this check did not cover, and it is the
+# one that went furthest out of date: it still described 109 resources across nine
+# categories while the catalogue held 187 across 15, so anyone citing IonSense was
+# citing a description of a catalogue 40% smaller than the one they used. The release
+# version is cross-checked too, so the cff, the on-page citation and the BibTeX block
+# can never disagree about which version is being cited.
+cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+if f"{n} resources across {cats} categories" not in cff:
+    errors.append(f"CITATION.cff: the abstract does not state {n} resources across {cats} categories.")
+m = re.search(r"^version: (\S+)", cff, re.M)
+if not m:
+    errors.append("CITATION.cff: no version field.")
+else:
+    ver = m.group(1)
+    page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    if f"(v{ver}) [Software and metadata catalogue]" not in page:
+        errors.append(f"docs/index.html: the citation does not state v{ver}, which CITATION.cff declares.")
+    if f"version      = {{{ver}}}" not in page:
+        errors.append(f"docs/index.html: the BibTeX block does not state version {ver}.")
+
 if errors:
     print(f"Stated counts disagree with the catalogue ({n} resources):")
     for e in errors:
