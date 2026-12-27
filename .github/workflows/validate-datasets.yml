@@ -9,6 +9,8 @@ on:
       - docs/datasets.schema.json
       - scripts/validate_datasets.py
       - scripts/validate_stated_counts.py
+      - CITATION.cff
+      - docs/index.html
       - README.md
       - docs/tools.json
       - scripts/validate_tools.py
@@ -23,6 +25,8 @@ on:
       - docs/datasets.schema.json
       - scripts/validate_datasets.py
       - scripts/validate_stated_counts.py
+      - CITATION.cff
+      - docs/index.html
       - README.md
       - docs/tools.json
       - scripts/validate_tools.py
