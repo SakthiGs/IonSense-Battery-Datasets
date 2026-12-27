@@ -290,6 +290,18 @@ a svg{width:.9em;height:.9em;flex:none}
 .ds{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 18px 16px;min-width:0;position:relative;overflow:hidden}
 /* The same hue the category carries in the overview, so a card can be placed at a glance. */
 .ds::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--cat,transparent)}
+/* The grid was white panels and black text, with colour only in the 3px strip and the
+   chemistry cell. A wash of the card's own category colour behind the head, fading out
+   before the facts, makes the grid legible as colour-coded without tinting the content.
+   Layered over the plain --panel background, so a browser without color-mix keeps the
+   old flat card instead of losing its background. */
+.ds::after{content:'';position:absolute;inset:3px 0 auto;height:128px;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cat,transparent) 24%,transparent),transparent)}
+[data-theme="dark"] .ds::after{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cat,transparent) 30%,transparent),transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ds::after{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cat,transparent) 30%,transparent),transparent)}}
+.ds>*{position:relative;z-index:1}
 .chip svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;opacity:.75}
 .chip.sig{display:inline-flex;align-items:center}
 .scale-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:2px}
@@ -310,17 +322,32 @@ a svg{width:.9em;height:.9em;flex:none}
 .cov-pct{position:relative;font-size:11px;font-weight:700;color:var(--ink-2)}
 .ds-head{display:flex;gap:12px;align-items:flex-start}
 .ds-headtext{min-width:0;display:flex;flex-direction:column;gap:6px;flex:1}
-.chem-tile{flex:0 0 auto;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;
+/* The chemistry mark is the one piece of iconography this catalogue should own, so it
+   reads as a cell rather than a rounded square: taller than wide, with a terminal on
+   top. The terminal lives on the wrapper because the tile keeps overflow:hidden to
+   clip its label, and --cap (the darker stop of the tile's own gradient, set inline)
+   makes the terminal belong to the cell whatever the chemistry colour is. */
+.chem-cell{flex:0 0 auto;position:relative;display:block;width:44px;height:56px;margin-top:5px}
+.chem-cell::after{content:"";position:absolute;left:50%;top:-5px;width:18px;height:6px;margin-left:-9px;
+  border-radius:3px 3px 0 0;background:var(--cap,#94a3b8)}
+.chem-tile{width:100%;height:100%;border-radius:11px;display:grid;place-items:center;color:#fff;
   font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.22);
   box-shadow:0 2px 7px rgba(15,29,26,.18),inset 0 1px 0 rgba(255,255,255,.34);position:relative;overflow:hidden}
+/* Sheen, plus the wrapper seam a cylindrical cell carries under its shoulder. Both are
+   background layers on the tile, so neither can escape the clip the way a child could. */
 .chem-tile::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(22px 16px at 26% 16%,rgba(255,255,255,.4),transparent 70%);}
-.chem-tile::after{content:"";position:absolute;left:50%;top:7px;width:13px;height:5px;margin-left:-6.5px;
-  border-radius:2px 2px 0 0;background:rgba(255,255,255,.5)}
-.chem-tile>span{position:relative;z-index:1;margin-top:7px}
-.list .chem-tile{width:34px;height:34px;border-radius:10px;font-size:10.5px}
-.list .chem-tile::after{top:4px;width:9px;height:3px;margin-left:-4.5px}
-.list .chem-tile>span{margin-top:5px}
+  linear-gradient(180deg,transparent 15px,rgba(255,255,255,.28) 15px,rgba(255,255,255,.28) 16px,transparent 16px),
+  radial-gradient(20px 15px at 26% 15%,rgba(255,255,255,.4),transparent 70%)}
+.chem-tile>span{position:relative;z-index:1}
+.chem-tile.two{font-size:11px;line-height:1.15}
+.chem-tile.two>.ct-line{display:block;text-align:center}
+.list .chem-cell{width:30px;height:38px;margin-top:4px}
+.list .chem-cell::after{top:-4px;width:13px;height:5px;margin-left:-6.5px}
+.list .chem-tile{border-radius:8px;font-size:10.5px}
+.list .chem-tile::before{background:
+  linear-gradient(180deg,transparent 10px,rgba(255,255,255,.28) 10px,rgba(255,255,255,.28) 11px,transparent 11px),
+  radial-gradient(14px 10px at 26% 15%,rgba(255,255,255,.4),transparent 70%)}
+.list .chem-tile.two{font-size:8.5px}
 .ds-top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
 .ds-top .res{white-space:nowrap}
 .ds-title button{display:block;border:0;background:none;padding:0;text-align:left;font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.005em;color:var(--ink)}
@@ -670,7 +697,8 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
   /* On the narrowest phones the card's category row and the coverage rings were the next
      things wider than the screen. */
   .ds-top{flex-wrap:wrap;row-gap:2px}
-  .chem-tile{width:44px;height:44px;border-radius:13px}
+  .chem-cell{width:38px;height:48px}
+  .chem-tile{border-radius:10px}
   .overview{padding:18px 16px}
   .hero-num strong{font-size:48px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px;width:100%}
@@ -2582,23 +2610,29 @@ function chemTile(d) {
   const list = (d.chemistries || []).filter(c => CHEM_COLOUR[c]);
   const known = list.length ? list : (CHEM_COLOUR[d.chemistry] ? [d.chemistry] : []);
   const mixed = String(d.chemistry || '').toLowerCase().startsWith('multiple');
-  let style, label, title;
+  let style, cap, label, title;
   if (known.length >= 2) {
     const [a, b] = [CHEM_COLOUR[known[0]], CHEM_COLOUR[known[1]]];
-    style = `background:linear-gradient(135deg,${a[0]} 0 48%,${b[1]} 52% 100%)`;
-    label = known.length > 2 ? known.length + '×' : chemShort(known[0]) + '·' + chemShort(known[1]);
+    cap = `--cap:${a[1]}`; style = `background:linear-gradient(135deg,${a[0]} 0 48%,${b[1]} 52% 100%)`;
+    label = known.length > 2 ? known.length + '×' : [chemShort(known[0]), chemShort(known[1])];
     title = 'Chemistry recorded: ' + known.join(', ');
   } else if (known.length === 1) {
     const c = CHEM_COLOUR[known[0]];
-    style = `background:linear-gradient(145deg,${c[0]},${c[1]})`;
+    cap = `--cap:${c[1]}`; style = `background:linear-gradient(145deg,${c[0]},${c[1]})`;
     label = chemShort(known[0]);
     title = 'Chemistry recorded: ' + known[0];
   } else {
-    style = `background:linear-gradient(145deg,${CHEM_UNKNOWN[0]},${CHEM_UNKNOWN[1]})`;
+    cap = `--cap:${CHEM_UNKNOWN[1]}`; style = `background:linear-gradient(145deg,${CHEM_UNKNOWN[0]},${CHEM_UNKNOWN[1]})`;
     label = mixed ? 'MIX' : '–';
     title = mixed ? 'Several chemistries, not enumerated in the catalogue' : 'No chemistry recorded in the catalogue';
   }
-  return h('span', { class: 'chem-tile', style, title, 'aria-hidden': 'true' }, h('span', {}, label));
+  /* Two chemistries stack instead of running "NCA\u00b7NMC" past the edge of the tile.
+     The terminal sits on the wrapper, so the tile itself can keep clipping its label. */
+  const body = Array.isArray(label)
+    ? label.map(t => h('span', { class: 'ct-line' }, t))
+    : [h('span', {}, label)];
+  return h('span', { class: 'chem-cell', style: cap, title, 'aria-hidden': 'true' },
+    h('span', { class: 'chem-tile' + (Array.isArray(label) ? ' two' : ''), style }, ...body));
 }
 
 /* ---------- Measurement icons ----------
