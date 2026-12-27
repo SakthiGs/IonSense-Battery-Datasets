@@ -3,8 +3,9 @@
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
     "ok": 148,
-    "unverified": 20,
-    "broken": 2
+    "unverified": 27,
+    "broken": 2,
+    "total": 177
   },
   "unreachable_hosts": {
     "https://rdspace.uni-bayreuth.de": "2026-12-27",
@@ -1430,6 +1431,69 @@
       "checked": "2026-12-27",
       "last_ok": "2026-12-27",
       "redirects_to": "https://www.repository.cam.ac.uk/items/8af8e3b0-46df-4c4d-87bc-b11960595480"
+    },
+    "swelling-under-mechanical-preload": {
+      "url": "https://zenodo.org/records/18315429",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "samsung-20r-four-fast-charge-protocols": {
+      "url": "https://data.mendeley.com/datasets/y328pbyvy4/3",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "local-lg-18650-udds-rpt-transfer": {
+      "url": "https://zenodo.org/records/20528074",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "fibre-optic-surface-temperature-three-formats": {
+      "url": "https://data.mendeley.com/datasets/k86rymk5kn/2",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "parallel-module-soh-cell-to-cell-variation": {
+      "url": "https://data.mendeley.com/datasets/ssrgfmb8vw/2",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "nfm-sodium-ncm-lithium-degradation": {
+      "url": "https://data.mendeley.com/datasets/4mztcdc4gt/1",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "ev-cell-soc-sample-series": {
+      "url": "https://data.mendeley.com/datasets/7dkmgbspfg/1",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
     }
   }
 }

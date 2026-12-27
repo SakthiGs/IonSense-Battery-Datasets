@@ -7586,5 +7586,305 @@
       "url": "https://api.datacite.org/dois/10.17863/cam.129108",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
     }
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "swelling-under-mechanical-preload",
+    "name": "Battery Swelling Under Mechanical Constraints",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Not stated by source",
+    "chemistries": [],
+    "source": "Jun Yin et al., Graz University of Technology and Vrije Universiteit Brussel",
+    "scale": "4 fresh cells · preloads of 0, 1.5, 5 and 15 kN",
+    "doi": "10.5281/zenodo.18315429",
+    "url": "https://zenodo.org/records/18315429",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "Other research"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Mechanical deformation"
+    ],
+    "description": "Cycling records and cell thickness variation for four fresh cells held at four different preload forces, measuring how mechanical constraint changes swelling.",
+    "research_tags": [
+      "Ageing & degradation"
+    ],
+    "notes": "Preload is the controlled variable; one cell per preload, so cell-to-cell variation and preload effect are not separable.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18315429",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18315429"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "source_verified",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "samsung-20r-four-fast-charge-protocols",
+    "name": "Early-Stage Ageing of 18650 NMC Cells Under Four Fast-Charging Protocols",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "NMC",
+    "chemistries": [
+      "NMC"
+    ],
+    "source": "Francesco Giuseppe Quilici et al., University of Pisa and University of Genoa",
+    "scale": "12 cells · Samsung INR18650-20R · 500 cycles (2 stopped at 250 for teardown)",
+    "doi": "10.17632/y328pbyvy4.3",
+    "url": "https://data.mendeley.com/datasets/y328pbyvy4/3",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "Cycle life",
+      "SOH estimation"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Temperature",
+      "Capacity",
+      "EIS",
+      "SOH"
+    ],
+    "description": "Raw cycling, characterisation, temperature and post-ageing impedance data from twelve 18650 cells split across four fast-charging protocols, with reference capacity and state-of-health series.",
+    "research_tags": [
+      "Ageing & degradation",
+      "Charging & energy"
+    ],
+    "notes": "Two of the twelve cells were stopped early at 250 cycles for a planned teardown, so their series are shorter by design.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/y328pbyvy4.3",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/y328pbyvy4.3",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.17632/y328pbyvy4.3",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.17632/y328pbyvy4.3",
+      "note": "Chemistry taken from the publisher's registered metadata for this DOI."
+    }
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "source_verified",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "local-lg-18650-udds-rpt-transfer",
+    "name": "Local LG 18650 NMC UDDS/RPT Dataset for Second-Life SOH Transfer",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "NMC",
+    "chemistries": [
+      "NMC"
+    ],
+    "source": "Khaled Sidahmed Sidahmed Alamin et al., Politecnico di Torino",
+    "scale": "1 cell · drive-cycle loads with reference performance tests",
+    "doi": "10.5281/zenodo.20528074",
+    "url": "https://zenodo.org/records/20528074",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "SOH estimation",
+      "Health monitoring"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Temperature",
+      "SOC",
+      "Capacity",
+      "SOH"
+    ],
+    "description": "Single-cell measurements under drive-cycle style dynamic loads, constant-current charging and rest, with sparse reference capacity and health labels, published as a target-domain benchmark for transferring models trained on public data.",
+    "research_tags": [
+      "Battery diagnostics",
+      "Second life & recycling"
+    ],
+    "notes": "One cell, with deliberately sparse health labels: the point is to test transfer onto scarce local data, not to supply a large training set.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20528074",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20528074",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20528074",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.20528074",
+      "note": "Chemistry taken from the publisher's registered metadata for this DOI."
+    }
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "fibre-optic-surface-temperature-three-formats",
+    "name": "Spatially Resolved Surface Temperature in Three Cylindrical Cell Formats",
+    "category": "Safety & Failure",
+    "chemistry": "Unspecified",
+    "chemistries": [],
+    "source": "Xia Zeng et al., University of Warwick",
+    "scale": "3 cylindrical formats · LG M50 21700, Molicel P45b 21700 and Tesla 4680",
+    "doi": "10.17632/k86rymk5kn.2",
+    "url": "https://data.mendeley.com/datasets/k86rymk5kn/2",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Safety analysis",
+      "Thermal analysis",
+      "Other research"
+    ],
+    "signals": [
+      "Temperature",
+      "Current",
+      "Voltage"
+    ],
+    "description": "Dense time-resolved surface temperature measured by distributed fibre-optic sensing across three cylindrical designs with different tab arrangements, cycled at several rates.",
+    "research_tags": [
+      "Safety",
+      "Electrochemical characterisation"
+    ],
+    "notes": "Tab layout differs between the three formats, which is what the comparison is for; cell counts are not stated.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/k86rymk5kn.2",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/k86rymk5kn.2"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "parallel-module-soh-cell-to-cell-variation",
+    "name": "Parallel-Connected Battery Modules Across Module Health and Cell-to-Cell Variation",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "Unspecified",
+    "chemistries": [],
+    "source": "Qinan Zhou, Daniel Stephens and Jing Sun, University of Michigan",
+    "scale": "70 aged cells · 78 modules of 3 parallel cells · module health 100% to 81%",
+    "doi": "10.17632/ssrgfmb8vw.2",
+    "url": "https://data.mendeley.com/datasets/ssrgfmb8vw/2",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "SOH estimation",
+      "Health monitoring",
+      "Degradation analysis"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Capacity",
+      "Resistance",
+      "Charge-discharge curves"
+    ],
+    "description": "Module-level and cell-level characterisation for modules built from three parallel-connected cells, spanning a wide range of module health and of how much the cells inside each module differ from one another.",
+    "research_tags": [
+      "Battery diagnostics",
+      "Ageing & degradation"
+    ],
+    "notes": "Each cell is characterised before its module is assembled, so cell-to-cell variation inside every module is measured rather than inferred.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/ssrgfmb8vw.2",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/ssrgfmb8vw.2"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "source_verified",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "nfm-sodium-ncm-lithium-degradation",
+    "name": "Degradation Datasets for NFM Sodium-Ion and NCM Lithium-Ion Cells",
+    "category": "Emerging Battery Technologies",
+    "chemistry": "Sodium-ion",
+    "chemistries": [
+      "Sodium-ion",
+      "NMC"
+    ],
+    "source": "Siyuan Shen et al., Shanghai Jiao Tong University",
+    "scale": "4.5 Ah Na-ion cells at 25 °C and -15 °C · 1.5 Ah NCM cells at 25 °C",
+    "doi": "10.17632/4mztcdc4gt.1",
+    "url": "https://data.mendeley.com/datasets/4mztcdc4gt/1",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "SOH estimation",
+      "Cycle life"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Capacity",
+      "Charge-discharge curves"
+    ],
+    "description": "Constant-current cycling curves for sodium-ion cells at room and sub-zero temperature alongside lithium-ion cells, assembled so the two chemistries can be compared under matched cycling.",
+    "research_tags": [
+      "Emerging technology",
+      "Ageing & degradation"
+    ],
+    "notes": "Holds both chemistries in one release, including a sub-zero sodium-ion condition; cell counts are not stated.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/4mztcdc4gt.1",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/4mztcdc4gt.1",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.17632/4mztcdc4gt.1",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.17632/4mztcdc4gt.1",
+      "note": "Chemistry taken from the publisher's registered metadata for this DOI."
+    }
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "ev-cell-soc-sample-series",
+    "name": "EV Lithium-Ion Cell State-of-Charge Sample Series",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "Not stated by source",
+    "chemistries": [],
+    "source": "Venkataramana Veeramsetty et al.",
+    "scale": "1 cell · about 605,000 consecutive samples",
+    "doi": "10.17632/7dkmgbspfg.1",
+    "url": "https://data.mendeley.com/datasets/7dkmgbspfg/1",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "SOC estimation",
+      "SOH estimation"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Temperature",
+      "SOC",
+      "Capacity"
+    ],
+    "description": "A long single-cell series from controlled charge and discharge cycling, with derived time step, modified current, state of charge and cumulative throughput alongside the raw measurements.",
+    "research_tags": [
+      "Battery diagnostics"
+    ],
+    "notes": "One cell, so the length of the series is its strength rather than any coverage of cell-to-cell variation.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/7dkmgbspfg.1",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/7dkmgbspfg.1"
   }
 ]
