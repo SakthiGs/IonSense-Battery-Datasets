@@ -1,7 +1,13 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "When each dataset was first made public, from the hosting repository. 'Project created' and 'Repository created' are used where the host records no release date.",
   "datasets": {
+    "18650-prolonged-cycling-degradation-mechanisms": {
+      "date": "2025-02-07",
+      "source": "DataCite record for doi:10.5281/zenodo.14833099",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.14833099"
+    },
     "a-cross-scale-framework-for-evaluating-flexibility-values-of-battery-and-fuel-cell-evs": {
       "date": "2021-11-01",
       "source": "GitHub repository macroenergy/Dolphyn.jl",
@@ -49,6 +55,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.14606632"
     },
+    "assb-db-electrolyte-formulations": {
+      "date": "2026-10-01",
+      "source": "DataCite record for doi:10.5281/zenodo.23085348",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.23085348"
+    },
     "attention-towards-chemistry-agnostic-and-explainable-battery-lifetime-prediction-arcana": {
       "date": "2023-12-08",
       "source": "DataCite record for doi:10.5281/zenodo.10293071",
@@ -60,6 +72,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.15481955",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.15481955"
+    },
+    "baghdad-solar-ev-outage-simulation": {
+      "date": "2026-12-18",
+      "source": "DataCite record for doi:10.5281/zenodo.25394531",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25394531"
     },
     "bath-tempest-lfp-280ah-700cycle": {
       "date": "2026-04-17",
@@ -120,6 +138,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.21227/6jr9-5235"
     },
+    "cambridge-stack-pressure-expansion": {
+      "date": "2026-04-09",
+      "source": "DataCite record for doi:10.17863/cam.129108",
+      "kind": "Released",
+      "url": "https://doi.org/10.17863/cam.129108"
+    },
     "challenges-and-opportunities-in-truck-electrification-big-operational-data": {
       "date": "2024-08-13",
       "source": "figshare record 24421210 (version 1)",
@@ -155,6 +179,18 @@
       "source": "DataCite record for doi:10.5281/zenodo.10637533",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.10637533"
+    },
+    "conformal-eol-alarms-random-walk": {
+      "date": "2026-12-23",
+      "source": "DataCite record for doi:10.5281/zenodo.25569433",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25569433"
+    },
+    "cross-chemistry-soc-soe-transfer": {
+      "date": "2026-12-22",
+      "source": "DataCite record for doi:10.5281/zenodo.25546498",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25546498"
     },
     "data-driven-capacity-estimation-from-voltage-relaxation": {
       "date": "2022-03-24",
@@ -215,6 +251,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.17349085",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.17349085"
+    },
+    "electrolyte-thermal-degradation-kinetics": {
+      "date": "2026-12-04",
+      "source": "DataCite record for doi:10.35097/3x52mcanp9vqb658",
+      "kind": "Released",
+      "url": "https://doi.org/10.35097/3x52mcanp9vqb658"
     },
     "ev-weld-quality-images": {
       "date": "2024-11-01",
@@ -319,11 +361,23 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.7244938"
     },
+    "lboro-vibration-charge-cycling-nmc811": {
+      "date": "2026-10-28",
+      "source": "DataCite record for doi:10.17028/rd.lboro.34835787",
+      "kind": "Released",
+      "url": "https://doi.org/10.17028/rd.lboro.34835787"
+    },
     "lco-available-power-measurements": {
       "date": "2024-06-26",
       "source": "DataCite record for doi:10.5281/zenodo.12543439",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.12543439"
+    },
+    "lfp-18650-three-discharge-rates": {
+      "date": "2026-04-02",
+      "source": "DataCite record for doi:10.5281/zenodo.19380244",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.19380244"
     },
     "lg-18650hg2-mcmaster": {
       "date": "2020-02-25",
@@ -337,11 +391,23 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.4032560"
     },
+    "lg-mj1-direct-characterisation": {
+      "date": "2025-05-23",
+      "source": "DataCite record for doi:10.5281/zenodo.15497192",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.15497192"
+    },
     "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles": {
       "date": "2025-06-26",
       "source": "DataCite record for doi:10.34810/data2395",
       "kind": "Released",
       "url": "https://doi.org/10.34810/data2395"
+    },
+    "libforsecuse-processed-eis-ml": {
+      "date": "2025-12-02",
+      "source": "DataCite record for doi:10.5281/zenodo.17792536",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.17792536"
     },
     "liiondb-parameter-database": {
       "date": "2022-05-30",
@@ -377,6 +443,18 @@
       "source": "DataCite record for doi:10.5281/zenodo.15606246",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.15606246"
+    },
+    "mechanofusion-solid-state-cathode-composites": {
+      "date": "2026-03-27",
+      "source": "DataCite record for doi:10.5281/zenodo.18493073",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18493073"
+    },
+    "mining-lfp-228ah-calendar-ageing": {
+      "date": "2026-08-04",
+      "source": "DataCite record for doi:10.17632/dhr726bk6z",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/dhr726bk6z"
     },
     "mit-polymer-electrolyte-discovery": {
       "date": "2025-08-05",
@@ -426,6 +504,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.12165685"
     },
+    "na-ion-soybean-pod-hard-carbon": {
+      "date": "2026-08-03",
+      "source": "DataCite record for doi:10.57760/sciencedb.j00125.00253",
+      "kind": "Released",
+      "url": "https://doi.org/10.57760/sciencedb.j00125.00253"
+    },
     "na-metal-chloride-cycling": {
       "date": "2026-01-15",
       "source": "DataCite record for doi:10.5281/zenodo.18258592",
@@ -450,6 +534,18 @@
       "source": "DataCite record for doi:10.5281/zenodo.23180065",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.23180065"
+    },
+    "nasicon-sodium-metal-deposition": {
+      "date": "2023-12-05",
+      "source": "DataCite record for doi:10.5281/zenodo.10117405",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.10117405"
+    },
+    "nmc-pouch-five-ageing-sets": {
+      "date": "2026-04-02",
+      "source": "DataCite record for doi:10.5281/zenodo.19387649",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.19387649"
     },
     "offenburg-large-format-lfp-aging-2026": {
       "date": "2026-08-19",
@@ -515,6 +611,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.8348589"
     },
+    "pybamm-calibration-real-world-driving": {
+      "date": "2026-12-15",
+      "source": "DataCite record for doi:10.5281/zenodo.25245943",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25245943"
+    },
     "rapid-impedance-relaxation": {
       "date": "2026-02-05",
       "source": "DataCite record for doi:10.5281/zenodo.18494769",
@@ -532,6 +634,18 @@
       "source": "DataCite record for doi:10.17632/nsc7hnsg4s",
       "kind": "Released",
       "url": "https://doi.org/10.17632/nsc7hnsg4s"
+    },
+    "real-world-bess-lfp-clusters": {
+      "date": "2026-11-15",
+      "source": "DataCite record for doi:10.5281/zenodo.24241342",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.24241342"
+    },
+    "retired-battery-vision-screening": {
+      "date": "2026-05-07",
+      "source": "DataCite record for doi:10.5281/zenodo.20054161",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.20054161"
     },
     "retired-lithium-ion-batteries-dataset": {
       "date": "2024-12-27",
@@ -556,6 +670,12 @@
       "source": "DataCite record for doi:10.18154/rwth-2026-10225",
       "kind": "Released",
       "url": "https://doi.org/10.18154/rwth-2026-10225"
+    },
+    "samsung-21700-50e-ageing-characterisation": {
+      "date": "2026-09-01",
+      "source": "DataCite record for doi:10.21950/gt4lkx",
+      "kind": "Released",
+      "url": "https://doi.org/10.21950/gt4lkx"
     },
     "samsung-50e-second-life-hppc": {
       "date": "2024-03-28",
@@ -591,6 +711,24 @@
       "source": "DataCite record for doi:10.5281/zenodo.20259650",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.20259650"
+    },
+    "silicon-graphite-active-silicon-loss": {
+      "date": "2022-10-21",
+      "source": "DataCite record for doi:10.5281/zenodo.7235857",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.7235857"
+    },
+    "simulated-flight-load-soh": {
+      "date": "2026-12-13",
+      "source": "DataCite record for doi:10.5281/zenodo.25154927",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25154927"
+    },
+    "sit-lfp-50ah-prismatic-degradation": {
+      "date": "2026-04-24",
+      "source": "DataCite record for doi:10.57760/sciencedb.34754",
+      "kind": "Released",
+      "url": "https://doi.org/10.57760/sciencedb.34754"
     },
     "small-satellite-power-simulation-nasa": {
       "date": "2023-11-02",
@@ -634,6 +772,12 @@
       "source": "OSF project ju325",
       "kind": "Project created"
     },
+    "stanford-pack-variability-feedback-control": {
+      "date": "2026-04-08",
+      "source": "DataCite record for doi:10.25740/yx490wc6642",
+      "kind": "Released",
+      "url": "https://doi.org/10.25740/yx490wc6642"
+    },
     "sulfide-solid-state-regulators": {
       "date": "2026-07-06",
       "source": "DataCite record for doi:10.5281/zenodo.20680738",
@@ -670,6 +814,18 @@
       "kind": "Released",
       "url": "https://doi.org/10.17632/4fx8cjprxm"
     },
+    "two-self-describing-pack-datasets": {
+      "date": "2026-12-15",
+      "source": "DataCite record for doi:10.5281/zenodo.25230973",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25230973"
+    },
+    "ubfc-nmc-static-dynamic-ageing": {
+      "date": "2024-11-04",
+      "source": "DataCite record for doi:10.25666/dataubfc-2024-11-05",
+      "kind": "Released",
+      "url": "https://doi.org/10.25666/dataubfc-2024-11-05"
+    },
     "ultrasonic-and-deep-learning-dataset-for-real-time-soc-estimation-in-large-format-cells": {
       "date": "2025-06-16",
       "source": "GitHub repository hfarhaditolie/Ultrasonic-SoC",
@@ -687,6 +843,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.17632/n6xg5fzsbv"
     },
+    "vanadium-flow-operando-deis": {
+      "date": "2026-11-30",
+      "source": "DataCite record for doi:10.5281/zenodo.24680720",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.24680720"
+    },
     "vito-module-driving-profile-ageing": {
       "date": "2021-02-23",
       "source": "DataCite record for doi:10.4121/14096567",
@@ -699,6 +861,18 @@
       "kind": "Released",
       "url": "https://doi.org/10.4121/13739296"
     },
+    "vrla-rest-free-capacity-learning": {
+      "date": "2026-12-13",
+      "source": "DataCite record for doi:10.5281/zenodo.25166485",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25166485"
+    },
+    "warwick-eis-vs-icdv-degradation-modes": {
+      "date": "2016-08-30",
+      "source": "DataCite record for doi:10.82444/warw.33736684",
+      "kind": "Released",
+      "url": "https://doi.org/10.82444/warw.33736684"
+    },
     "wmg-calendar-aging-dataset-lgm50-commercial-cells-39-storage-conditions": {
       "date": "2024-12-30",
       "source": "DataCite record for doi:10.5281/zenodo.14577285",
@@ -710,6 +884,18 @@
       "source": "DataCite record for doi:10.17632/mn9fb7xdx6",
       "kind": "Released",
       "url": "https://doi.org/10.17632/mn9fb7xdx6"
+    },
+    "wo3-nanostructure-electrodes": {
+      "date": "2026-02-19",
+      "source": "DataCite record for doi:10.5281/zenodo.18704170",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18704170"
+    },
+    "zinc-ppm-electrolyte-additive": {
+      "date": "2024-12-06",
+      "source": "DataCite record for doi:10.57760/sciencedb.18060",
+      "kind": "Released",
+      "url": "https://doi.org/10.57760/sciencedb.18060"
     }
   },
   "not_found": [
