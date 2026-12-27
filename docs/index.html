@@ -257,7 +257,9 @@ a svg{width:.9em;height:.9em;flex:none}
 
 /* Cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.ds{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 18px 16px;min-width:0}
+.ds{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);padding:18px 18px 16px;min-width:0;position:relative;overflow:hidden}
+/* The same hue the category carries in the overview, so a card can be placed at a glance. */
+.ds::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--cat,transparent)}
 .chip svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;opacity:.75}
 .chip.sig{display:inline-flex;align-items:center}
 .scale-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:2px}
@@ -298,6 +300,7 @@ mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;bor
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:13px}
 .facts dt{color:var(--muted)}
 .facts dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.facts dd .ns-val{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid transparent;border-radius:6px;padding:2px 8px;font-size:12.5px;line-height:1.5;background:var(--sunken);color:var(--ink-2)}
 .chip.sig{background:transparent;border-color:var(--line-strong)}
@@ -305,6 +308,10 @@ mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;bor
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .note{display:flex;gap:8px;margin:0;font-size:13px;line-height:1.4;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-s);padding:7px 10px}
 .note svg{flex:none;width:15px;height:15px;margin-top:1px}
+.note.clamped>.note-wrap>span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.note-more{align-self:flex-start;margin-top:4px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;
+  font-weight:600;color:var(--warn);text-decoration:underline;cursor:pointer}
+.note-wrap{display:flex;flex-direction:column;min-width:0}
 .ds-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:var(--r-s);border:1px solid var(--line-strong);background:var(--panel);font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink)}
 .btn svg{width:14px;height:14px}
@@ -2484,13 +2491,38 @@ const CAT_COLOURS = ['#0d7a60', '#6366f1', '#0ea5e9', '#f59e0b', '#ef4444', '#8b
   '#ec4899', '#84cc16', '#f97316', '#06b6d4', '#a855f7', '#eab308', '#10b981', '#64748b'];
 const catColour = cat => CAT_COLOURS[Math.max(0, categoryOrder.indexOf(cat)) % CAT_COLOURS.length];
 
+/* The caveat is the one part of a card with no length limit, and a long one used to
+   set the height of every card beside it. Clamped to four lines, opened in place. */
+function noteBlock(text) {
+  const body = h('span', {}, text);
+  const wrap = h('div', { class: 'note-wrap' }, body);
+  const box = h('p', { class: 'note clamped' }, ICON_INFO(), wrap);
+  requestAnimationFrame(() => {
+    if (body.scrollHeight - body.clientHeight < 4) { box.classList.remove('clamped'); return; }
+    const btn = h('button', { type: 'button', class: 'note-more', 'aria-expanded': 'false' }, 'Show more');
+    btn.onclick = () => {
+      const open = box.classList.toggle('clamped');
+      btn.textContent = open ? 'Show more' : 'Show less';
+      btn.setAttribute('aria-expanded', String(!open));
+    };
+    wrap.append(btn);
+  });
+  return box;
+}
+
 function card(d) {
   const facts = h('dl', { class: 'facts' });
   const addFact = (k, v) => { if (v) facts.append(h('dt', {}, k), h('dd', {}, v)); };
-  addFact('Application', domainOf(d).join(', '));
   addFact('Chemistry', chemOf(d).join(', '));
   addFact('Scale', known(d.scale));
   addFact('Source', known(d.source));
+  /* Reported, never hidden, but it reads after the facts the record does carry:
+     most of these are laboratory studies that name no application, and leading
+     every card with an absence made the catalogue look emptier than it is. */
+  const dom = domainOf(d);
+  addFact('Application', dom[0] === 'Not specified'
+    ? h('span', { class: 'ns-val', title: 'The source names no application for this data.' }, 'Not specified')
+    : dom.join(', '));
   const knee = kneeOf(d);
   if (knee) addFact('Knee evidence', knee.evidence);
   const rel = relOf(d);
@@ -2501,7 +2533,7 @@ function card(d) {
   if (nUses) addFact('Used in', h('button', { type: 'button', class: 'link-btn', style: 'padding:0;font-size:inherit', onclick: () => openDetail(d, 'uses') }, plural(nUses, 'published study', 'published studies')));
   const notes = notesOf(d);
   const lk = linkOf(d);
-  return h('article', { class: 'ds' + (isCompared(d) ? ' is-compared' : ''), 'data-card': d.id },
+  return h('article', { class: 'ds' + (isCompared(d) ? ' is-compared' : ''), 'data-card': d.id, style: `--cat:${catColour(d.category)}` },
     h('div', { class: 'ds-head' }, chemTile(d), h('div', { class: 'ds-headtext' },
     h('div', { class: 'ds-top' }, h('span', {}, d.category || 'Uncategorised', isNew(d) ? h('span', { class: 'ds-new', title: 'Added to IonSense on ' + fmtDay(WN.new_datasets[d.id]) }, 'New') : null), h('span', { class: 'res' }, resourceOf(d))),
     h('h3', { class: 'ds-title' }, h('button', { type: 'button', 'data-fk': 'open|' + d.id, onclick: () => openDetail(d) }, highlight(d.name))),
@@ -2509,7 +2541,7 @@ function card(d) {
     h('p', { class: 'ds-desc' }, highlight(d.description || 'No description yet.')),
     facts,
     h('div', { class: 'chips' }, (d.tasks || []).map(t => chip('task', t, d)), (d.signals || []).map(s => chip('signal', s, d))),
-    notes.length ? h('p', { class: 'note' }, ICON_INFO(), h('span', {}, notes.join(' '))) : null,
+    notes.length ? noteBlock(notes.join(' ')) : null,
     lk && lk.status === 'broken' ? h('p', { class: 'note' }, ICON_INFO(), h('span', {}, `Data link may be broken (failed checks since ${fmtDay(lk.last_ok ? lk.last_ok : lk.checked)}).`)) : null,
     h('div', { class: 'ds-actions' },
       extLink(http(d.url), PRIMARY_LABEL[d.source_type] || 'Open source', 'btn primary'),
