@@ -132,6 +132,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.22286449"
     },
+    "bit-77-cell-fixed-and-arbitrary-profiles": {
+      "date": "2021-06-24",
+      "source": "DataCite record for doi:10.17632/kw34hhw7xg",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/kw34hhw7xg"
+    },
     "bmw-i3-real-driving-battery-heating": {
       "date": "2020-10-19",
       "source": "DataCite record for doi:10.21227/6jr9-5235",
@@ -143,6 +149,12 @@
       "source": "DataCite record for doi:10.17863/cam.129108",
       "kind": "Released",
       "url": "https://doi.org/10.17863/cam.129108"
+    },
+    "cameroon-tropical-cycling-ageing": {
+      "date": "2026-02-23",
+      "source": "DataCite record for doi:10.17632/wdb9p2ztb2",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/wdb9p2ztb2"
     },
     "challenges-and-opportunities-in-truck-electrification-big-operational-data": {
       "date": "2024-08-13",
@@ -294,6 +306,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.13715693",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.13715693"
+    },
+    "flame-retardant-electrolyte-5v-lithium-metal": {
+      "date": "2026-05-29",
+      "source": "DataCite record for doi:10.17632/67f267mtcn",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/67f267mtcn"
     },
     "full-factorial-doe-dataset-for-parallel-connected-lithium-ion-cells": {
       "date": "2023-12-20",
@@ -565,6 +583,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.17632/4mztcdc4gt"
     },
+    "nmc-graphite-synthetic-diagnostic": {
+      "date": "2022-04-04",
+      "source": "DataCite record for doi:10.17632/fyhw8rfh4z",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/fyhw8rfh4z"
+    },
     "nmc-pouch-five-ageing-sets": {
       "date": "2026-04-02",
       "source": "DataCite record for doi:10.5281/zenodo.19387649",
@@ -598,6 +622,12 @@
       "source": "DataCite record for doi:10.5287/bodleian:ko2kdmygg",
       "kind": "Released",
       "url": "https://doi.org/10.5287/bodleian:ko2kdmygg"
+    },
+    "oxford-energy-trading-degradation": {
+      "date": "2020",
+      "source": "DataCite record for doi:10.5287/bodleian:gjpddzvp4",
+      "kind": "Released",
+      "url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
     },
     "oxford-path-dependent-degradation": {
       "date": "2020-08-25",
