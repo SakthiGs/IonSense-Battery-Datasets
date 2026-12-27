@@ -1,0 +1,87 @@
+{
+  "note": "Novelty screens awaiting review before publication. Not served: GitHub Pages publishes docs/ only. Same protocol 3 shape as NOVELTY_SCREENS_V2 in docs/index.html. Moving an entry into that object promotes its direction from E2 to E3 on the site.",
+  "protocol": 3,
+  "screened_by": "web search over indexed scholarly sources; OpenAlex and Crossref were unreachable",
+  "screens": {
+    "10.1038/s41598-023-33018-0": {
+      "screened_on": "2026-12-27", "protocol": 3,
+      "databases": ["Web search over indexed scholarly sources, publisher pages and patent databases"],
+      "queries": ["battery reference performance test scheduling adaptive uncertainty triggered capacity update",
+                  "optimal reference test interval lithium-ion state of health calibration limited budget"],
+      "hits_examined": 20,
+      "related_work": [
+        {"url": "https://rsisinternational.org/journals/ijrsi/article.php?id=23175", "relation": "same_question",
+         "what": "Budget-constrained scheduling of reference capacity tests for reliability-gated SOH estimation, choosing which batteries are tested each period using active learning and conformal prediction."},
+        {"url": "https://research.chalmers.se/publication/552463/file/552463_Fulltext.pdf", "relation": "adjacent_setting",
+         "what": "Condition-based reference performance tests that trigger on cycling capacity rather than a fixed calendar, aimed at shortening lifetime testing."},
+        {"url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11204391", "relation": "method_available",
+         "what": "Patent that monitors when a charge-capacity estimate's uncertainty passes a threshold and calls for maintenance."}],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets and abstracts only. The first entry addresses this question directly, so treat the direction as possibly already answered and read that work in full before starting."
+    },
+    "10.1109/access.2024.3524321": {
+      "screened_on": "2026-12-27", "protocol": 3,
+      "databases": ["Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"],
+      "queries": ["battery state of health estimation causal prefix partial discharge fixed window leakage",
+                  "SOH estimation without end-of-discharge duration full cycle capacity information leakage evaluation"],
+      "hits_examined": 20,
+      "related_work": [
+        {"url": "https://backend.orbit.dtu.dk/ws/files/318097020/1_s2.0_S2352152X23005480_main.pdf", "relation": "adjacent_setting",
+         "what": "Gaussian-process health prognosis from partial-discharge information, about 1% RMSE from 30% of the discharge process and no full-cycle discharge."},
+        {"url": "https://iris.polito.it/retrieve/251702a1-b16d-4c87-aaf7-1baea881619c/Enhancing_Intelligent_Battery_Management_on_Automotive_Microcontrollers_Using_LightGBM.pdf", "relation": "background",
+         "what": "Notes that much prior SOH work assumes discharges start at full charge and fixes the input window, and accommodates varying window lengths instead."},
+        {"url": "https://ar5iv.arxiv.org/html/2010.10452", "relation": "background",
+         "what": "SOH under partial discharge with varying start and end state of charge, documenting how truncation distorts common health indicators."}],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets only. Estimating health without full-cycle information is a crowded field, so the general concern is not new; a re-evaluation of this particular model under causal prefixes was not found. Reproductions of single papers are poorly indexed by web search."
+    },
+    "10.1039/d2dd00067a": {
+      "screened_on": "2026-12-27", "protocol": 3,
+      "databases": ["Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"],
+      "queries": ["simultaneous confidence bands degradation trajectory battery end of life threshold crossing calibration",
+                  "battery remaining useful life pointwise versus simultaneous prediction interval coverage ensemble"],
+      "hits_examined": 20,
+      "related_work": [
+        {"url": "https://pdf.arxiv.org/pdf/1907.12961", "relation": "narrower_scope",
+         "what": "Long-term capacity degradation model giving pointwise confidence and prediction bands, asymptotic and bootstrap, reporting that censoring destabilises estimates of when a capacity level is reached."},
+        {"url": "https://arxiv.org/pdf/1704.03995", "relation": "method_available",
+         "what": "Optimal experimental design that minimises the width of simultaneous confidence bands using the volume-of-tube method."},
+        {"url": "https://research.chalmers.se/publication/540000/file/540000_Fulltext.pdf", "relation": "narrower_scope",
+         "what": "Cycle-life range prediction whose calibration and sharpness are evaluated by coverage probability and interval width at a single horizon."}],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets only. Pointwise interval evaluation is well established in battery prognostics and simultaneous bands are standard statistics, so this question sits between two mature literatures; a statistics-side search under different vocabulary could close it."
+    },
+    "10.1038/s41467-023-38895-7": {
+      "screened_on": "2026-12-27", "protocol": 3,
+      "databases": ["Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"],
+      "queries": ["degradation mode identifiability lithium-ion ambiguous LLI LAM non-unique solution",
+                  "battery degradation mode estimation uncertainty ambiguity flag photovoltaic duty"],
+      "hits_examined": 20,
+      "related_work": [
+        {"url": "https://arxiv.org/html/2309.17331v2", "relation": "narrower_scope",
+         "what": "Identifiability study of capacity fade from an electrode-specific open-circuit-voltage model: four identifiability regimes set by Li/N and Li/P ratio, with informative state-of-charge windows chosen by Fisher information."},
+        {"url": "https://arxiv.org/html/2405.12028v1", "relation": "adjacent_setting",
+         "what": "DeepSOH argues electrode-specific health does not define the degradation state, simulating many trajectories and remaining lives consistent with one such estimate, and adds expansion measurement to resolve it."},
+        {"url": "https://arxiv.org/abs/2512.19773v1", "relation": "background",
+         "what": "Shows that ohmic drop and hysteresis in pseudo-open-circuit-voltage traces can dominate attribution, producing apparent material loss from curve registration and voltage-window choice."}],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets only. The identifiability groundwork is strong and recent, so what remains open is the flagging policy and the photovoltaic duty setting rather than the observation that degradation modes can be ambiguous."
+    },
+    "10.1038/s44172-025-00409-2": {
+      "screened_on": "2026-12-27", "protocol": 3,
+      "databases": ["Web search over indexed scholarly sources (arXiv, publisher sites, preprint servers)"],
+      "queries": ["battery thermal fault detection fixed false alarm rate operating condition residual calibration",
+                  "battery anomaly detection thermal event discrimination healthy transient operation"],
+      "hits_examined": 20,
+      "related_work": [
+        {"url": "https://www.arxiv.org/pdf/2210.15773", "relation": "adjacent_setting",
+         "what": "Thermal anomaly detection in large packs from mean-based residuals across cell groups, compared at a held false-positive rate, using synthetic injected anomalies."},
+        {"url": "https://arxiv.org/pdf/2602.21155", "relation": "method_available",
+         "what": "Online learning of a thermal model from surface temperature for diagnostic residual generation, surveying observer-based and set-based thermal fault detectors."},
+        {"url": "https://www.preprints.org/manuscript/202601.1725/v1", "relation": "adjacent_setting",
+         "what": "Locomotive field validation detecting deviations of 4 mV and 0.15 degrees Celsius while holding the false-positive rate below 3%, compared against direct thresholding."}],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets only. Residual generation, adaptive thresholds and false-positive-budgeted comparison each already exist and the untested combination is narrow. The fault-detection literature frames this as constant-false-alarm-rate detection; a search under that vocabulary would likely surface more."
+    }
+  }
+}
