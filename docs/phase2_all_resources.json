@@ -9,7 +9,7 @@
     "docs/phase2_source_audit_2026-11-15.json",
     "docs/phase2_file_evidence_2026-11-15.json"
   ],
-  "scope_note": "139 indexed research resources include portals, code, papers and direct data deposits. They are not 139 independent or necessarily downloadable experimental datasets.",
+  "scope_note": "170 indexed research resources include portals, code, papers and direct data deposits. They are not 170 independent or necessarily downloadable experimental datasets.",
   "metadata_suppression_note": "Existing IonSense chemistry and knee assessments remain separate. This file does not automatically promote passport readiness evidence.",
   "status_definitions": {
     "original_source_described": "A specific primary publication or source record was desk-reviewed in the initial pilot. No original raw-file validation implied.",
