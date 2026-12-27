@@ -2,12 +2,12 @@
   "updated": "2026-12-27",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
-    "ok": 153,
-    "unverified": 24,
-    "broken": 5,
-    "total": 182
+    "ok": 155,
+    "unverified": 23,
+    "broken": 4
   },
   "unreachable_hosts": {
+    "https://data.4tu.nl": "2026-12-27",
     "https://rdspace.uni-bayreuth.de": "2026-12-27",
     "https://wrap.warwick.ac.uk": "2026-12-27",
     "https://www.batteryarchive.org": "2026-12-27",
@@ -146,11 +146,12 @@
     },
     "tum-commercial-aging": {
       "url": "https://mediatum.ub.tum.de/1713382",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-27",
+      "reason": "blocked"
     },
     "underlying-dataset-for-battery-pack-degradation-under-thermal-gradients": {
       "url": "https://zenodo.org/records/10207731",
@@ -234,11 +235,12 @@
     },
     "cycle-aging-data-of-automotive-grade-li-ion-cells-under-realistic-conditions-vw-id-3": {
       "url": "https://mediatum.ub.tum.de/1748915",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-27",
+      "reason": "blocked"
     },
     "comprehensive-cycle-aging-data-and-analysis-for-commercial-21700-cells": {
       "url": "https://zenodo.org/records/10637534",
@@ -383,7 +385,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54454-0#Sec19",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -432,19 +434,19 @@
       "url": "https://www.nature.com/articles/s41467-024-54656-6#Sec14",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 5,
+      "consecutive_failures": 6,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
     },
     "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries": {
       "url": "https://doi.org/10.14459/2024mp1762675",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "http": 429,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27",
-      "redirects_to": "https://mediatum.ub.tum.de/1762675"
+      "reason": "blocked"
     },
     "data-repository-for-electrochemical-thermal-modelling-of-high-power-li-ion-pouch-cells": {
       "url": "https://ora.ox.ac.uk/objects/uuid:fe9bad3e-8a72-4e3b-8f01-fec3324b6758",
@@ -540,12 +542,11 @@
     },
     "accelerated-battery-life-testing-nasa": {
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
-      "status": "unverified",
-      "http": null,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27",
-      "reason": "no_response"
+      "last_ok": "2026-12-27"
     },
     "magbridge-battery-v1": {
       "url": "https://zenodo.org/records/20260147",
@@ -741,21 +742,23 @@
     },
     "vito-ni-rich-18650-lifecycle-ageing": {
       "url": "https://data.4tu.nl/datasets/e19fe272-4f46-450c-9125-6545c4c1a98b",
-      "status": "broken",
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://data.4tu.nl",
       "http": 502,
       "consecutive_failures": 2,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-26",
-      "reason": "http_502"
+      "last_ok": "2026-12-26"
     },
     "vito-module-driving-profile-ageing": {
       "url": "https://data.4tu.nl/datasets/3b2f7917-0448-4860-8ab9-579e8874429d",
-      "status": "broken",
-      "http": 502,
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://data.4tu.nl",
+      "http": null,
       "consecutive_failures": 2,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-26",
-      "reason": "http_502"
+      "last_ok": "2026-12-26"
     },
     "liiondb-parameter-database": {
       "url": "https://www.liiondb.com/",
@@ -1262,7 +1265,7 @@
       "url": "https://zenodo.org/records/24680720",
       "status": "broken",
       "http": 410,
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "checked": "2026-12-27",
       "last_ok": null,
       "reason": "http_410"
@@ -1426,9 +1429,9 @@
     },
     "cambridge-stack-pressure-expansion": {
       "url": "https://doi.org/10.17863/cam.129108",
-      "status": "unverified",
+      "status": "broken",
       "http": 503,
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27",
       "reason": "http_503"
@@ -1492,47 +1495,43 @@
     "oxford-energy-trading-degradation": {
       "url": "https://doi.org/10.5287/bodleian:gjpddzvp4",
       "status": "unverified",
-      "http": null,
+      "http": 403,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": null,
-      "reason": "not_checked_yet"
+      "reason": "blocked"
     },
     "cameroon-tropical-cycling-ageing": {
       "url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "bit-77-cell-fixed-and-arbitrary-profiles": {
       "url": "https://data.mendeley.com/datasets/kw34hhw7xg/3",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "nmc-graphite-synthetic-diagnostic": {
       "url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "flame-retardant-electrolyte-5v-lithium-metal": {
       "url": "https://data.mendeley.com/datasets/67f267mtcn/1",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     }
   }
 }
