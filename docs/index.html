@@ -210,30 +210,6 @@ a svg{width:.9em;height:.9em;flex:none}
 
 /* Metadata completeness: counts reflect the active filters, not verified download rights. */
 .meta-health{display:flex;align-items:center;flex-wrap:wrap;gap:14px 28px;padding:16px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
-/* Release-year histogram in the hero. One series, so it uses the catalogue accent
-   rather than a categorical palette, and it repeats the cell grid's language:
-   accent = matches the current filters, --cell-off = filtered out. Equal one-year
-   bins with a single grouped tail, so bar heights stay comparable. */
-.relchart{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);max-width:330px}
-.rc-head{margin:0 0 9px}
-.rc-head h3{font-size:12.5px;font-weight:650;color:var(--ink-2);margin:0}
-.rc-bars{position:relative;display:flex;align-items:flex-start;gap:2px}
-.rc-bars::after{content:'';position:absolute;left:0;right:0;top:84px;height:1px;background:var(--line)}
-.rc-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:none;border:0;
-  padding:0;cursor:pointer;font:inherit;border-radius:var(--r-s)}
-.rc-slot{height:84px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.rc-col{width:100%;min-height:3px;background:var(--cell-off);border-radius:4px 4px 0 0;
-  display:flex;flex-direction:column;justify-content:flex-end;transition:height .18s ease}
-.rc-on{width:100%;background:var(--accent);border-radius:4px 4px 0 0;transition:height .18s ease}
-.rc-val{position:absolute;top:0;left:0;right:0;text-align:center;font-size:11px;font-weight:650;
-  color:var(--ink-2);font-variant-numeric:tabular-nums;line-height:1}
-.rc-x{font-size:10.5px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;padding-top:6px}
-.rc-bar:hover .rc-col,.rc-bar:focus-visible .rc-col{background:var(--line-strong)}
-.rc-bar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.rc-bar.on .rc-x{color:var(--accent-ink);font-weight:650}
-.rc-note{font-size:11px;line-height:1.45;color:var(--muted);margin:10px 0 0}
-@media (prefers-reduced-motion:reduce){.rc-col,.rc-on{transition:none}}
-
 /* The two coverage panels used to sit in the main column between the catalogue
    overview and the results, pushing the data itself below the fold. Where there is
    room they move into a sticky column beside the whole content area, so the catalogue
@@ -796,11 +772,6 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
           </div>
           <p id="hero-text">Discover research resources spanning EVs, stationary storage, laboratory ageing, diagnostics, safety, recycling and specialised batteries. Follow the original links and credit the creators.</p>
           <dl class="stats" id="stats"></dl>
-          <figure class="relchart">
-            <figcaption class="rc-head"><h3>First released</h3></figcaption>
-            <div class="rc-bars" id="relchart"></div>
-            <p class="rc-note" id="relchart-note"></p>
-          </figure>
         </div>
         <div class="pack-wrap">
           <div class="pack-head">
@@ -1031,66 +1002,6 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const fmtPartial = iso => { const [y, m, dd] = String(iso || '').split('-'); return [dd ? +dd : '', m ? MONTHS[+m - 1] : '', y].filter(Boolean).join(' '); };
 const REL_BUCKETS = ['2025–2026', '2023–2024', '2020–2022', '2015–2019', 'Before 2015'];
 const relBucket = d => { const y = relYear(d); if (!y) return ['Not stated']; return [y >= 2025 ? REL_BUCKETS[0] : y >= 2023 ? REL_BUCKETS[1] : y >= 2020 ? REL_BUCKETS[2] : y >= 2015 ? REL_BUCKETS[3] : REL_BUCKETS[4]]; };
-/* Equal one-year bins from 2020 on, with everything earlier grouped into one bar so
-   the long sparse tail does not stretch the axis. A bar maps onto the whole REL_BUCKETS
-   bucket that contains it, which is what the facet can actually filter; the tooltip
-   names that bucket so a click never silently widens the selection. */
-const REL_BARS = [
-  { label: '\u226419', full: 'before 2020', test: y => y < 2020, buckets: ['Before 2015', '2015\u20132019'] },
-  { label: '\u201920', full: '2020', test: y => y === 2020, buckets: ['2020\u20132022'] },
-  { label: '\u201921', full: '2021', test: y => y === 2021, buckets: ['2020\u20132022'] },
-  { label: '\u201922', full: '2022', test: y => y === 2022, buckets: ['2020\u20132022'] },
-  { label: '\u201923', full: '2023', test: y => y === 2023, buckets: ['2023\u20132024'] },
-  { label: '\u201924', full: '2024', test: y => y === 2024, buckets: ['2023\u20132024'] },
-  { label: '\u201925', full: '2025', test: y => y === 2025, buckets: ['2025\u20132026'] },
-  { label: '\u201926', full: '2026', test: y => y === 2026, buckets: ['2025\u20132026'] }
-];
-function relBarClick(b) {
-  const sel = state.sel.released, allOn = b.buckets.every(v => sel.has(v));
-  for (const v of b.buckets) { if (allOn) sel.delete(v); else sel.add(v); }
-  if (!allOn) state.lastAdded = { key: 'released', value: b.buckets[b.buckets.length - 1] };
-  update();
-}
-function renderRelChart() {
-  const box = $('#relchart'); if (!box) return;
-  /* Re-rendering replaces the buttons, so a keyboard user would lose focus after every
-     activation and could not toggle a bar back off. Remember the focused bar's index
-     and restore it once the new buttons are in place. */
-  const active = document.activeElement;
-  const focusAt = (active && active.parentElement === box) ? [...box.children].indexOf(active) : -1;
-  const ids = new Set(results.map(d => d.id)), sel = state.sel.released, filtered = isFiltered();
-  let dated = 0;
-  const rows = REL_BARS.map(b => {
-    let total = 0, on = 0;
-    for (const d of data) {
-      const y = relYear(d);
-      if (y == null || !b.test(y)) continue;
-      total++; if (ids.has(d.id)) on++;
-    }
-    return { b, total, on };
-  });
-  for (const d of data) if (relYear(d) != null) dated++;
-  const max = Math.max(1, ...rows.map(r => r.total));
-  box.replaceChildren(...rows.map(r => {
-    const pressed = r.b.buckets.every(v => sel.has(v));
-    const bits = [`${r.total} first released ${r.b.full === 'before 2020' ? 'before 2020' : 'in ' + r.b.full}`];
-    if (filtered) bits.push(`${r.on} match the current filters`);
-    bits.push(`${pressed ? 'click to clear' : 'click to filter'} ${r.b.buckets.join(' and ')}`);
-    return h('button', { type: 'button', class: 'rc-bar' + (pressed ? ' on' : ''),
-      'aria-pressed': pressed ? 'true' : 'false', title: bits.join(' \u00b7 '),
-      'aria-label': bits.join('. '), onclick: () => relBarClick(r.b) },
-      h('span', { class: 'rc-slot' },
-        r.total === max ? h('span', { class: 'rc-val' }, String(r.total)) : null,
-        h('span', { class: 'rc-col', style: `height:${Math.round(r.total / max * 85)}%` },
-          h('span', { class: 'rc-on', style: `height:${r.total ? Math.round(r.on / r.total * 100) : 0}%` }))),
-      h('span', { class: 'rc-x' }, r.b.label));
-  }));
-  if (focusAt >= 0 && box.children[focusAt]) box.children[focusAt].focus({ preventScroll: true });
-  $('#relchart-note').textContent =
-    `When the data was first published, not when it was added here. ${dated} of ${data.length} `
-    + 'records have a recorded date; recent years are better covered because the catalogue '
-    + 'indexes new releases as they appear.';
-}
 const NO_STUDIES = 'No studies listed yet', OTHER_METHODS = 'Other or not recorded';
 function methodFamiliesOf(d) {
   const papers = usesOf(d);
@@ -1676,7 +1587,6 @@ function renderOverview() {
     [results.filter(hasChem).length, 'chemistry named']
   ];
   $('#stats').replaceChildren(...stats.map(([v, l]) => h('div', {}, h('dt', {}, l), h('dd', {}, v))));
-  renderRelChart();
   renderMetaHealth();
   renderLitHealth();
   const ids = new Set(results.map(d => d.id));
