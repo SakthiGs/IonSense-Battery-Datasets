@@ -48,7 +48,8 @@
     "doi": "10.5281/zenodo.12091223",
     "doi_source": "derived_from_url",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "field-28-lfp",
@@ -94,7 +95,8 @@
       "Real-world data"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "lithium-ion-battery-aging-dataset-based-on-ev-real-driving-profiles",
@@ -140,7 +142,8 @@
       "Real-world data"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "tsinghua-ev",
@@ -189,7 +192,8 @@
     },
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/mcsh4hnb8b.1"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/mcsh4hnb8b.1",
+    "data_origin": "not_assessed"
   },
   {
     "id": "predicting-battery-end-of-life-from-solar-off-grid-field-data",
@@ -224,7 +228,8 @@
     "license": "CC BY-NC 4.0",
     "license_evidence_url": "https://ora.ox.ac.uk/objects/uuid:e41d3d4c-f74e-4d76-81fd-0caa77ec6cec",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "challenges-and-opportunities-in-truck-electrification-big-operational-data",
@@ -263,7 +268,8 @@
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.figshare.com/v2/articles/24421210",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "onroad-capacity",
@@ -304,7 +310,8 @@
     ],
     "license": "MIT",
     "license_evidence_url": "https://raw.githubusercontent.com/shiyunliu-battery/battery-charging-data-of-on-road-electric-vehicles/HEAD/LICENSE",
-    "application_review_status": "recorded"
+    "application_review_status": "recorded",
+    "data_origin": "not_assessed"
   },
   {
     "id": "synthetic-duty-cycles-from-real-world-autonomous-ev-driving",
@@ -342,7 +349,8 @@
       "Synthetic & derived"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "online-fault-zenodo",
@@ -383,7 +391,8 @@
     "application_source": "stated_in_catalogue_description",
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.10656500"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.10656500",
+    "data_origin": "not_assessed"
   },
   {
     "id": "bev-energy-kuleuven",
@@ -432,7 +441,8 @@
     },
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.48804/8KPDTW"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.48804/8KPDTW",
+    "data_origin": "not_assessed"
   },
   {
     "id": "electric-vehicle-usage-data-set-for-battery-aging-studies",
@@ -479,7 +489,8 @@
     ],
     "application_source": "stated_in_catalogue_description",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
@@ -523,7 +534,8 @@
       "Second life & recycling"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "formation-tri",
@@ -559,7 +571,8 @@
     "research_tags": [
       "Ageing & degradation",
       "Manufacturing"
-    ]
+    ],
+    "data_origin": "not_assessed"
   },
   {
     "id": "full-factorial-doe-dataset-for-parallel-connected-lithium-ion-cells",
@@ -613,7 +626,8 @@
       "url": "https://api.datacite.org/dois/10.17632/zh58byr53c.1",
       "note": "Registered subjects include \"Electric Vehicles\"."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "experimental-data-galvanostatic-discharge-at-different-c-rates-and-temperatures",
@@ -665,7 +679,8 @@
       "url": "https://api.datacite.org/dois/10.17632/kxsbr4x3j2.2",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "increasing-generalization-capability-of-battery-health-estimation-continual-learning",
@@ -705,7 +720,8 @@
     "license_evidence_url": "https://data.mendeley.com/datasets/n3b54nsw8m/9",
     "doi": "10.17632/n3b54nsw8m.9",
     "doi_source": "derived_from_url",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "tum-commercial-aging",
@@ -745,7 +761,8 @@
       "Battery diagnostics",
       "Emerging technology"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "underlying-dataset-for-battery-pack-degradation-under-thermal-gradients",
@@ -793,7 +810,8 @@
       "url": "https://api.datacite.org/dois/10.5281/zenodo.10207731",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "early-cycle-life",
@@ -844,7 +862,8 @@
       "Ageing & degradation",
       "Charging & energy"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
@@ -898,7 +917,8 @@
     ],
     "application_source": "stated_in_catalogue_description",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "prognosis-of-multivariate-battery-state-via-transformers",
@@ -940,7 +960,8 @@
       "Battery diagnostics",
       "Materials discovery"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "battery-aging-modes-across-nmc-compositions",
@@ -982,7 +1003,8 @@
     "research_tags": [
       "Ageing & degradation"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "isu-ilcc-battery-aging-dataset",
@@ -1034,7 +1056,8 @@
       "url": "https://api.datacite.org/dois/10.25380/iastate.22582234",
       "note": "Registered subject: \"Hybrid and electric vehicles and powertrains\"."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "comprehensive-battery-aging-dataset-nmc-c-sio-capacity-impedance-fade",
@@ -1079,7 +1102,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "dynamic-cycling-enhances-battery-lifetime",
@@ -1124,7 +1148,8 @@
     "license": "CC BY 4.0",
     "license_evidence_url": "https://purl.stanford.edu/td676xr4322",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "stanford-long-term-calendar-aging-dataset",
@@ -1165,7 +1190,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "wmg-calendar-aging-dataset-lgm50-commercial-cells-39-storage-conditions",
@@ -1209,7 +1235,8 @@
       "url": "https://api.datacite.org/dois/10.5281/zenodo.14577286",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "cycle-aging-data-of-automotive-grade-li-ion-cells-under-realistic-conditions-vw-id-3",
@@ -1249,7 +1276,8 @@
       "Ageing & degradation"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "comprehensive-cycle-aging-data-and-analysis-for-commercial-21700-cells",
@@ -1294,7 +1322,8 @@
       "url": "https://api.datacite.org/dois/10.5281/zenodo.10637534",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "aging-dataset-lco-battery-with-mechanical-measurements",
@@ -1338,7 +1367,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "battery-degradation-dataset-based-on-a-forklift-mission-profile",
@@ -1375,7 +1405,8 @@
       "Battery diagnostics"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "multi-stage-lithium-ion-battery-aging-study",
@@ -1417,7 +1448,8 @@
       "url": "https://api.datacite.org/dois/10.6084/m9.figshare.25975315",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "uconn-lco-gr-battery-fast-charging-dataset",
@@ -1457,7 +1489,8 @@
       "Battery diagnostics",
       "Charging & energy"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
@@ -1505,7 +1538,8 @@
       "url": "https://api.datacite.org/dois/10.5281/zenodo.17654407",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "battery-failure-databank-nrel",
@@ -1544,7 +1578,8 @@
     "research_tags": [
       "Safety"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "air-cooled-li-ion-battery-pack-from-a-plug-in-hybrid-vehicle-phev",
@@ -1584,7 +1619,8 @@
     "doi": "10.5683/SP3/THZTJC",
     "doi_source": "derived_from_url",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "battery-failure-detection-and-fpi-estimation-during-cycling-to-failure",
@@ -1626,7 +1662,8 @@
       "url": "https://api.datacite.org/dois/10.5281/zenodo.17651045",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles",
@@ -1676,7 +1713,8 @@
     },
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.34810/data2395"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.34810/data2395",
+    "data_origin": "not_assessed"
   },
   {
     "id": "attention-towards-chemistry-agnostic-and-explainable-battery-lifetime-prediction-arcana",
@@ -1727,7 +1765,8 @@
     "license_evidence_url": "https://zenodo.org/records/10293072",
     "doi": "10.5281/zenodo.10293072",
     "doi_source": "derived_from_url",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "lithium-inventory-tracking-as-a-nondestructive-battery-evaluation-method",
@@ -1768,7 +1807,8 @@
       "Manufacturing",
       "Materials discovery"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "gic-nmc-solar-battery-synthetic-data",
@@ -1812,7 +1852,8 @@
     "license": "CC BY 4.0",
     "license_evidence_url": "https://data.mendeley.com/datasets/rg8b2k2k28/1",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "data-driven-capacity-estimation-from-voltage-relaxation",
@@ -1862,7 +1903,8 @@
     "license_evidence_url": "https://zenodo.org/records/6405084",
     "doi": "10.5281/zenodo.6405084",
     "doi_source": "derived_from_url",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "impedance-based-forecasting-of-battery-performance-amid-uneven-usage",
@@ -1906,7 +1948,8 @@
       "url": "https://api.datacite.org/dois/10.5281/zenodo.6645536",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "identifying-degradation-patterns-via-impedance-spectroscopy-and-machine-learning",
@@ -1951,7 +1994,8 @@
     "license_evidence_url": "https://zenodo.org/records/3633835",
     "doi": "10.5281/zenodo.3633835",
     "doi_source": "derived_from_url",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
@@ -2009,7 +2053,8 @@
       "url": "https://api.datacite.org/dois/10.17632/nsc7hnsg4s.2",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "generative-learning-assisted-state-of-health-estimation-for-battery-recycling",
@@ -2051,7 +2096,8 @@
       "Second life & recycling"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "wmg-dib-dataset-rapid-soh-estimation-via-eis-and-ml",
@@ -2096,7 +2142,8 @@
     "doi_source": "derived_from_url",
     "application_source": "stated_in_catalogue_description",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "retired-lithium-ion-batteries-dataset",
@@ -2135,7 +2182,8 @@
       "Second life & recycling"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "ultrasonic-and-deep-learning-dataset-for-real-time-soc-estimation-in-large-format-cells",
@@ -2169,7 +2217,8 @@
     "research_tags": [
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "mechanistically-guided-residual-learning-dataset-for-battery-state-monitoring",
@@ -2212,7 +2261,8 @@
     "license_evidence_url": "https://zenodo.org/records/17591942",
     "doi": "10.5281/zenodo.17591942",
     "doi_source": "derived_from_url",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "probability-distributed-equivalent-circuit-model-dataset",
@@ -2254,7 +2304,8 @@
     ],
     "license": "CC BY 4.0",
     "license_evidence_url": "https://zenodo.org/records/10852930",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "source-data-internal-sensors-in-a-smart-battery-impact-on-local-graphite-lithiation",
@@ -2289,7 +2340,8 @@
     "research_tags": [
       "Electrochemical characterisation"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "rate-capability-ocv-impedance-and-half-cell-data-sodium-ion-and-lfp-batteries",
@@ -2331,7 +2383,8 @@
     ],
     "doi": "10.14459/2024mp1762675",
     "doi_source": "derived_from_url",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "data-repository-for-electrochemical-thermal-modelling-of-high-power-li-ion-pouch-cells",
@@ -2374,7 +2427,8 @@
       "Imaging",
       "Modelling & simulation"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "a-cross-scale-framework-for-evaluating-flexibility-values-of-battery-and-fuel-cell-evs",
@@ -2411,7 +2465,8 @@
     "license": "GPL-2.0",
     "license_evidence_url": "https://github.com/macroenergy/Dolphyn.jl",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "improving-real-world-execution-of-optimised-trading-schedules-for-large-scale-battery-storage",
@@ -2447,7 +2502,8 @@
       "Charging & energy"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "a-dataset-of-over-1-000-computed-tomography-scans-of-battery-cells",
@@ -2479,7 +2535,8 @@
     "research_tags": [
       "Imaging"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "battery-imaging-library-bil",
@@ -2511,7 +2568,8 @@
       "Ageing & degradation",
       "Imaging"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "source-data-reuse-and-recycling-pathway-of-retired-batteries",
@@ -2550,7 +2608,8 @@
       "Second life & recycling"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "long-term-sweat-testing-data-for-second-life-batteries",
@@ -2595,7 +2654,8 @@
     "license": "CC BY 4.0",
     "license_evidence_url": "https://api.figshare.com/v2/articles/28732490",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "nasa-battery-data-set",
@@ -2631,7 +2691,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "randomized-battery-usage-data-set-nasa",
@@ -2667,7 +2728,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "hirf-battery-data-set-nasa",
@@ -2701,7 +2763,8 @@
       "Specialised applications"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "small-satellite-power-simulation-nasa",
@@ -2741,7 +2804,8 @@
     "license": "US Government Works",
     "license_evidence_url": "https://data.nasa.gov/dataset/small-satellite-power-simulation",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "accelerated-battery-life-testing-nasa",
@@ -2779,7 +2843,8 @@
     "license_evidence_url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
     "application_source": "stated_in_catalogue_description",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "magbridge-battery-v1",
@@ -2830,7 +2895,9 @@
     ],
     "application_source": "stated_in_catalogue_description",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "synthetic",
+    "origin_note": "Synthetic magnetic signatures with modelled degradation labels."
   },
   {
     "id": "calce-battery-data",
@@ -2879,7 +2946,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "oxford-battery-degradation-dataset-1",
@@ -2934,7 +3002,8 @@
     },
     "paper_status": "thesis_only",
     "paper_note": "The repository record asks users to cite the dataset DOI and a 2017 Oxford PhD thesis; no journal article is registered.",
-    "paper_evidence_url": "https://ora.ox.ac.uk/objects/uuid:03ba4b01-cfed-46d3-9b1a-7d4a7bdf6fac"
+    "paper_evidence_url": "https://ora.ox.ac.uk/objects/uuid:03ba4b01-cfed-46d3-9b1a-7d4a7bdf6fac",
+    "data_origin": "not_assessed"
   },
   {
     "id": "oxford-path-dependent-degradation",
@@ -2980,7 +3049,8 @@
       "Battery diagnostics",
       "Materials discovery"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "sandia-commercial-cell-degradation",
@@ -3031,7 +3101,8 @@
       "Ageing & degradation"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "hnei-lg-icr18650c2-variability",
@@ -3079,7 +3150,8 @@
       "Ageing & degradation"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "closed-loop-fast-charging-optimisation",
@@ -3128,7 +3200,8 @@
       "Charging & energy"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "cmu-evtol-battery-dataset",
@@ -3178,7 +3251,8 @@
       "Synthetic & derived"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "evbattery-large-scale-ev-dataset",
@@ -3226,7 +3300,8 @@
       "Real-world data"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "osf-battery-magnetometry-archive",
@@ -3266,7 +3341,8 @@
     "research_tags": [
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "lg-18650hg2-mcmaster",
@@ -3311,7 +3387,8 @@
     "license_evidence_url": "https://data.mendeley.com/datasets/cp3473x7xv/3",
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/cp3473x7xv.3"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/cp3473x7xv.3",
+    "data_origin": "not_assessed"
   },
   {
     "id": "panasonic-18650pf-data",
@@ -3356,7 +3433,8 @@
     "license_evidence_url": "https://data.mendeley.com/datasets/wykht8y7tg/1",
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/wykht8y7tg.1"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/wykht8y7tg.1",
+    "data_origin": "not_assessed"
   },
   {
     "id": "unibo-powertools-dataset",
@@ -3404,7 +3482,8 @@
     ],
     "license_evidence_url": "https://data.mendeley.com/datasets/n6xg5fzsbv/1",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "umich-battery-expansion",
@@ -3448,7 +3527,8 @@
     "research_tags": [
       "Ageing & degradation"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "umich-formation-protocols",
@@ -3492,7 +3572,8 @@
       "Ageing & degradation",
       "Manufacturing"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "rwth-48-cell-cycle-ageing",
@@ -3544,7 +3625,8 @@
       "url": "https://api.datacite.org/dois/10.18154/RWTH-2021-04545",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "bmw-i3-real-driving-battery-heating",
@@ -3591,7 +3673,8 @@
     ],
     "license_evidence_url": "https://ieee-dataport.org/open-access/battery-and-heating-data-real-driving-cycles",
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "argonne-camp-2023",
@@ -3641,7 +3724,8 @@
       "url": "https://api.datacite.org/dois/10.18126/fdxq-7yul",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "ul-purdue-degradation-safety",
@@ -3685,7 +3769,8 @@
       "Ageing & degradation",
       "Safety"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "batterylife-benchmark",
@@ -3736,7 +3821,9 @@
       "Emerging technology",
       "Synthetic & derived"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "aggregated",
+    "origin_note": "Built from 16 source datasets, several of which this catalogue also indexes separately."
   },
   {
     "id": "battery-archive",
@@ -3784,7 +3871,8 @@
     },
     "research_tags": [
       "Ageing & degradation"
-    ]
+    ],
+    "data_origin": "not_assessed"
   },
   {
     "id": "mechanical-thermal-runaway-ornl-snl",
@@ -3836,7 +3924,8 @@
       "url": "https://api.datacite.org/dois/10.17632/sn2kv34r4h.1",
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "vito-ni-rich-18650-lifecycle-ageing",
@@ -3883,7 +3972,8 @@
     ],
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.4121/13739296"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.4121/13739296",
+    "data_origin": "not_assessed"
   },
   {
     "id": "vito-module-driving-profile-ageing",
@@ -3928,7 +4018,8 @@
     ],
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.4121/14096567"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.4121/14096567",
+    "data_origin": "not_assessed"
   },
   {
     "id": "liiondb-parameter-database",
@@ -3963,7 +4054,8 @@
     "research_tags": [
       "Modelling & simulation"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "battery-materials-database-chemdataextractor",
@@ -4003,7 +4095,8 @@
       "Materials discovery"
     ],
     "license_evidence_url": "https://api.figshare.com/v2/articles/11888115",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "turnigy-graphene-5ah-data",
@@ -4047,7 +4140,8 @@
     "license_evidence_url": "https://data.mendeley.com/datasets/4fx8cjprxm/1",
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/4fx8cjprxm.1"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/4fx8cjprxm.1",
+    "data_origin": "not_assessed"
   },
   {
     "id": "hnei-lfp-synthetic-diagnosis-prognosis",
@@ -4093,7 +4187,9 @@
       "Synthetic & derived"
     ],
     "license_evidence_url": "https://data.mendeley.com/datasets/bs2j56pn7y/3",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "synthetic",
+    "origin_note": "Synthetic diagnosis and prognosis series."
   },
   {
     "id": "lg-m50-parameterisation-data",
@@ -4136,7 +4232,8 @@
       "Modelling & simulation"
     ],
     "license_evidence_url": "https://zenodo.org/records/4032561",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "samsung-50e-second-life-hppc",
@@ -4191,7 +4288,8 @@
     },
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.10891871"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.10891871",
+    "data_origin": "not_assessed"
   },
   {
     "id": "hnei-blended-electrode-synthetic",
@@ -4239,7 +4337,9 @@
       "Synthetic & derived"
     ],
     "license_evidence_url": "https://data.mendeley.com/datasets/w48j7rn4x3/1",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "synthetic",
+    "origin_note": "Synthetic blended-electrode series."
   },
   {
     "id": "samsung-inr18650-30q-knee-point-aging",
@@ -4295,7 +4395,8 @@
       "Second life & recycling"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "chalmers-pybamm-nmc811-cracking-knees",
@@ -4339,7 +4440,9 @@
       "Ageing & degradation",
       "Synthetic & derived"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "synthetic",
+    "origin_note": "PyBaMM-simulated trajectories at set particle-cracking rates."
   },
   {
     "id": "snu-dynamic-charging-rul-130cells",
@@ -4395,7 +4498,8 @@
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/npjy7vdgky.1"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/npjy7vdgky.1",
+    "data_origin": "not_assessed"
   },
   {
     "id": "snu-lg-mj1-spatial-degradation-81cells",
@@ -4443,7 +4547,8 @@
       "Battery diagnostics"
     ],
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/p5vbbytz3x.1"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/p5vbbytz3x.1",
+    "data_origin": "not_assessed"
   },
   {
     "id": "icformer-two-real-lfp-knee-cells",
@@ -4486,7 +4591,8 @@
     "research_tags": [
       "Ageing & degradation"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "stanford-aging-matrix-nca-363",
@@ -4534,7 +4640,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "birmingham-lfp-crate-cycle-ageing-2026",
@@ -4578,7 +4685,8 @@
       "Ageing & degradation"
     ],
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.22286449"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.22286449",
+    "data_origin": "not_assessed"
   },
   {
     "id": "bath-tempest-lfp-280ah-700cycle",
@@ -4634,7 +4742,8 @@
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20813753"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20813753",
+    "data_origin": "not_assessed"
   },
   {
     "id": "bayreuth-three-electrode-degradation-modes-2026",
@@ -4681,7 +4790,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "rwth-nmc622-eis-soh-aging-2026",
@@ -4728,7 +4838,8 @@
       "Ageing & degradation",
       "Battery diagnostics"
     ],
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "symmetric-bipolar-pulse-capacity-2026",
@@ -4783,7 +4894,8 @@
     },
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23634967"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23634967",
+    "data_origin": "not_assessed"
   },
   {
     "id": "nasa-rw9-rw11-processed-soh-2026",
@@ -4826,7 +4938,10 @@
       "note": "Checked in the publisher's registered metadata; it names no application for this data."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23180066"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23180066",
+    "data_origin": "derived",
+    "origin_note": "Event-level features computed from NASA RW9-RW11 rather than an independent cohort.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.23180066"
   },
   {
     "id": "offenburg-large-format-lfp-aging-2026",
@@ -4872,7 +4987,8 @@
       "Ageing & degradation"
     ],
     "application_review_status": "recorded",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-ion-hierarchical-soc",
@@ -4923,7 +5039,8 @@
     "application_review_status": "recorded",
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.13836819",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-ion-cold-start",
@@ -4967,7 +5084,8 @@
     },
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17459188",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-ion-high-throughput-formation",
@@ -5013,7 +5131,8 @@
       "note": "Registered description: Na-ion cells with a Na0.9[Cu0.22Fe0.30Mn0.48]O2 cathode and hard carbon anode."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7981011"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7981011",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-electrolyte-active-learning",
@@ -5058,7 +5177,8 @@
       "note": "Registered title: electrolyte development for sodium-based batteries, with cycling of optimised sodium electrolytes."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18429013"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18429013",
+    "data_origin": "not_assessed"
   },
   {
     "id": "silicon-burnout-60cells",
@@ -5103,7 +5223,8 @@
     },
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20259651",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-ion-reference-pouch",
@@ -5143,7 +5264,8 @@
       "note": "Registered title: a sodium-ion reference system based on Na3V2(PO4)3/C and hard carbon."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12165686"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12165686",
+    "data_origin": "not_assessed"
   },
   {
     "id": "semisolid-module-normal-operation",
@@ -5190,7 +5312,8 @@
     "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637",
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17802637",
+    "data_origin": "not_assessed"
   },
   {
     "id": "aspilsan-eight-cell-eis-ici",
@@ -5235,7 +5358,8 @@
       "note": "Registered description: 8 Aspilsan INR18650 cells with an NMC 622 cathode and graphite anode."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14606633"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14606633",
+    "data_origin": "not_assessed"
   },
   {
     "id": "reused-battery-deep-sorting",
@@ -5285,7 +5409,8 @@
     "application_review_status": "recorded",
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14859405",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "rapid-impedance-relaxation",
@@ -5330,7 +5455,8 @@
       "note": "Registered description: three cathode chemistries, NCM, LFP and NCA."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18494770"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18494770",
+    "data_origin": "not_assessed"
   },
   {
     "id": "ptma-organic-cells",
@@ -5374,7 +5500,8 @@
       "note": "Registered title and subject: PTMA-based organic batteries."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.8348590"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.8348590",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-electrolyte-additives",
@@ -5418,7 +5545,8 @@
       "note": "Registered title: electrolyte additives for sodium metal and sodium-ion batteries."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14556036"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14556036",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-metal-chloride-cycling",
@@ -5467,7 +5595,8 @@
     "application_review_status": "recorded",
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18258593",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "electroacoustic-impedance-deformation",
@@ -5510,7 +5639,8 @@
       "note": "Registered description names a lithium-polymer pouch cell; no cathode chemistry is given."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19608839"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19608839",
+    "data_origin": "not_assessed"
   },
   {
     "id": "kit-electrolyte-5035",
@@ -5551,7 +5681,8 @@
       "note": "Registered description covers lithium-ion electrolyte formulations; no cell chemistry is named."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7244939"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7244939",
+    "data_origin": "not_assessed"
   },
   {
     "id": "mit-polymer-electrolyte-discovery",
@@ -5593,7 +5724,8 @@
       "note": "Registered description covers polymer electrolyte conductivity; no battery chemistry or cell type is named."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.16741235"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.16741235",
+    "data_origin": "not_assessed"
   },
   {
     "id": "digibat-discovery-benchmark",
@@ -5632,7 +5764,8 @@
       "note": "Registered description: about 250 lithium-ion coin cells spanning common cathode, anode and electrolyte chemistries; specific materials are not named."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20532539"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20532539",
+    "data_origin": "not_assessed"
   },
   {
     "id": "aurora-robotic-battery-data",
@@ -5676,7 +5809,8 @@
     },
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.15481956",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "printed-electrode-quality-images",
@@ -5719,7 +5853,8 @@
     },
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18500397",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "sulfide-solid-state-regulators",
@@ -5760,7 +5895,8 @@
       "note": "Registered title and description: sulfide electrolyte Li6PS5Cl0.5Br0.5 in all-solid-state cells."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20680739"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20680739",
+    "data_origin": "not_assessed"
   },
   {
     "id": "sodium-solid-state-interlayers",
@@ -5806,7 +5942,8 @@
       "note": "Registered title: sodium electrodeposition in anode-free solid-state batteries."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18786491"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18786491",
+    "data_origin": "not_assessed"
   },
   {
     "id": "thermal-electrochemical-parameterisation",
@@ -5848,7 +5985,8 @@
       "note": "Registered description covers parametrisation of a lithium-ion battery; no cathode chemistry is named."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5171874"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5171874",
+    "data_origin": "not_assessed"
   },
   {
     "id": "dry-coating-nmc-extrusion",
@@ -5891,7 +6029,8 @@
       "note": "Registered title and description: dry coating of NMC battery electrodes."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18154015"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18154015",
+    "data_origin": "not_assessed"
   },
   {
     "id": "ev-weld-quality-images",
@@ -5939,7 +6078,8 @@
     "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630",
     "application_review_status": "recorded",
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14025630",
+    "data_origin": "not_assessed"
   },
   {
     "id": "separator-quality-control-data",
@@ -5979,7 +6119,8 @@
     },
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.5665584",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "id": "futuram-battery-compositions",
@@ -6020,7 +6161,8 @@
       "note": "Registered description: composition data across battery types, chemistries and sub-chemistries; no single chemistry is named."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19957568"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.19957568",
+    "data_origin": "not_assessed"
   },
   {
     "id": "na-storage-solvent-cointercalation",
@@ -6060,7 +6202,8 @@
       "note": "Registered title: sodium-ion storage through solvent co-intercalation."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20728620"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.20728620",
+    "data_origin": "not_assessed"
   },
   {
     "id": "alkali-metal-electrolyte-response",
@@ -6098,7 +6241,8 @@
       "note": "Registered description covers alkali metals in contact with liquid electrolytes; no cell chemistry is named."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17737547"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17737547",
+    "data_origin": "not_assessed"
   },
   {
     "id": "dielectrophoretic-electrode-sorting",
@@ -6137,7 +6281,8 @@
       "note": "Registered description names no battery chemistry or cell type."
     },
     "paper_status": "none_registered",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7593873"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.7593873",
+    "data_origin": "not_assessed"
   },
   {
     "id": "lco-available-power-measurements",
@@ -6178,7 +6323,8 @@
     },
     "paper_source": "registered_related_identifier",
     "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.12543440",
-    "paper_status": "linked"
+    "paper_status": "linked",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6224,7 +6370,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.19387650",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6271,7 +6418,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.57760/sciencedb.34754",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6316,7 +6464,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.25666/dataubfc-2024-11-05",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6362,7 +6511,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.19380245",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6420,7 +6570,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.17632/dhr726bk6z.3",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6456,7 +6607,8 @@
       "Imaging"
     ],
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14833099",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14833099"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.14833099",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6504,7 +6656,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.7235858",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6548,7 +6701,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.17028/rd.lboro.34835787",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6591,7 +6745,8 @@
     ],
     "notes": "One of the larger single-model ageing sets in the catalogue at 160 aged cells plus uncycled controls.",
     "license_evidence_url": "https://api.datacite.org/dois/10.21950/gt4lkx",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.21950/gt4lkx"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.21950/gt4lkx",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6629,7 +6784,8 @@
       "Battery diagnostics"
     ],
     "license_evidence_url": "https://api.datacite.org/dois/10.82444/warw.33736684",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.82444/warw.33736684"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.82444/warw.33736684",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6676,7 +6832,10 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.17792537",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "derived",
+    "origin_note": "A cleaned, model-ready rebuild of an earlier public ageing study rather than new measurement.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.17792537"
   },
   {
     "source_type": "data_repository",
@@ -6714,7 +6873,8 @@
     ],
     "notes": "Flow battery rather than a sealed cell, so lithium-ion chemistry labels do not apply.",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.24680720",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.24680720"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.24680720",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6750,7 +6910,10 @@
     ],
     "dataset_kind": "Experimental + synthetic",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25245943",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25245943"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25245943",
+    "data_origin": "derived",
+    "origin_note": "Fitted model parameters and error metrics rather than the underlying measurements.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25245943"
   },
   {
     "source_type": "data_repository",
@@ -6799,7 +6962,10 @@
     "application_review_status": "source_verified",
     "notes": "Simulation output, not measurements: the degradation is modelled.",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25394532",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25394532"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25394532",
+    "data_origin": "synthetic",
+    "origin_note": "Simulation output: the degradation is modelled, not measured.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25394532"
   },
   {
     "source_type": "data_repository",
@@ -6846,7 +7012,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.25546498",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6884,7 +7051,10 @@
     ],
     "notes": "Derived data and code; the underlying NASA raw files are not redistributed here.",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25569433",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25569433"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25569433",
+    "data_origin": "derived",
+    "origin_note": "Features and predictions computed from NASA randomised-usage cells; the record states the raw NASA data is not redistributed here.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25569433"
   },
   {
     "source_type": "data_repository",
@@ -6944,7 +7114,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.25166485",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -6991,7 +7162,8 @@
     },
     "application_review_status": "source_verified",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25154928",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25154928"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25154928",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7041,7 +7213,10 @@
     "application_review_status": "source_verified",
     "notes": "Re-assembled from seven existing public datasets; check overlap before combining with other catalogue entries.",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25151555",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25151555"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25151555",
+    "data_origin": "aggregated",
+    "origin_note": "Re-assembled from seven existing public datasets. Check overlap before combining it with any other catalogue record.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25151555"
   },
   {
     "source_type": "data_repository",
@@ -7101,7 +7276,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.24241342",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7148,7 +7324,8 @@
     "application_review_status": "source_verified",
     "notes": "A no-derivatives licence, so redistribution of modified copies is not permitted.",
     "license_evidence_url": "https://api.datacite.org/dois/10.25740/yx490wc6642",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.25740/yx490wc6642"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.25740/yx490wc6642",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7196,7 +7373,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.25230973",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7235,7 +7413,8 @@
     ],
     "notes": "Aqueous zinc chemistry, outside the lithium and sodium families that dominate the catalogue.",
     "license_evidence_url": "https://api.datacite.org/dois/10.57760/sciencedb.18060",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.57760/sciencedb.18060"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.57760/sciencedb.18060",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7283,7 +7462,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.57760/sciencedb.j00125.00253",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7328,7 +7508,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.10117406",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7373,7 +7554,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.18493073",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7409,7 +7591,8 @@
       "Materials discovery"
     ],
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18704170",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18704170"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18704170",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7452,7 +7635,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.23085348",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7487,7 +7671,8 @@
       "Electrochemical characterisation"
     ],
     "license_evidence_url": "https://api.datacite.org/dois/10.35097/3x52mcanp9vqb658",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.35097/3x52mcanp9vqb658"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.35097/3x52mcanp9vqb658",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7537,7 +7722,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.15497193",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7585,7 +7771,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.17863/cam.129108",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7621,7 +7808,8 @@
     ],
     "notes": "Preload is the controlled variable; one cell per preload, so cell-to-cell variation and preload effect are not separable.",
     "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18315429",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18315429"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.18315429",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7671,7 +7859,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.17632/y328pbyvy4.3",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7720,7 +7909,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.5281/zenodo.20528074",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7758,7 +7948,8 @@
     ],
     "notes": "Tab layout differs between the three formats, which is what the comparison is for; cell counts are not stated.",
     "license_evidence_url": "https://api.datacite.org/dois/10.17632/k86rymk5kn.2",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/k86rymk5kn.2"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/k86rymk5kn.2",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7798,7 +7989,8 @@
     ],
     "notes": "Each cell is characterised before its module is assembled, so cell-to-cell variation inside every module is measured rather than inferred.",
     "license_evidence_url": "https://api.datacite.org/dois/10.17632/ssrgfmb8vw.2",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/ssrgfmb8vw.2"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/ssrgfmb8vw.2",
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7847,7 +8039,8 @@
       "status": "source_verified",
       "url": "https://api.datacite.org/dois/10.17632/4mztcdc4gt.1",
       "note": "Chemistry taken from the publisher's registered metadata for this DOI."
-    }
+    },
+    "data_origin": "not_assessed"
   },
   {
     "source_type": "data_repository",
@@ -7885,6 +8078,211 @@
     ],
     "notes": "One cell, so the length of the series is its strength rather than any coverage of cell-to-cell variation.",
     "license_evidence_url": "https://api.datacite.org/dois/10.17632/7dkmgbspfg.1",
-    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/7dkmgbspfg.1"
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/7dkmgbspfg.1",
+    "data_origin": "republished",
+    "origin_note": "A sibling release by the same author, with the same 604,750-sample size, states the data is NASA's. This record names no original source. Treat it as NASA data until the authors say otherwise, and do not pair it with a NASA set in one evaluation.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.17632/7ctkcfnsdw.2"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "oxford-energy-trading-degradation",
+    "name": "Oxford Energy Trading Battery Degradation Dataset",
+    "category": "Charging & Energy Management",
+    "chemistry": "Unspecified",
+    "chemistries": [],
+    "source": "D. A. Howey et al., University of Oxford",
+    "scale": "Not stated by source",
+    "doi": "10.5287/bodleian:gjpddzvp4",
+    "url": "https://doi.org/10.5287/bodleian:gjpddzvp4",
+    "license": "ODC-ODbL",
+    "tasks": [
+      "Degradation analysis",
+      "Energy management"
+    ],
+    "signals": [
+      "Electrical measurements"
+    ],
+    "description": "Degradation measurements for cells operated on energy-trading duty, deposited by the Oxford group alongside their other degradation releases.",
+    "research_tags": [
+      "Ageing & degradation",
+      "Charging & energy"
+    ],
+    "notes": "The registered record carries no description, scale or signal list, so what is inside is not established from metadata alone.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5287/bodleian:gjpddzvp4",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5287/bodleian:gjpddzvp4",
+    "data_origin": "not_assessed"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "cameroon-tropical-cycling-ageing",
+    "name": "Lithium-Ion Cycling and Ageing Under Tropical Conditions, Cameroon",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Not stated by source",
+    "chemistries": [],
+    "source": "Steyve Nyatte et al.",
+    "scale": "Not stated by source · EV-style cycling under tropical ambient",
+    "doi": "10.17632/wdb9p2ztb2.1",
+    "url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "SOH estimation"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Temperature",
+      "Capacity",
+      "Resistance",
+      "Humidity"
+    ],
+    "description": "Cycling and ageing measured under hot, humid tropical ambient conditions, recording ambient temperature and humidity alongside the usual electrical and thermal channels.",
+    "research_tags": [
+      "Ageing & degradation",
+      "Real-world data"
+    ],
+    "notes": "One of very few ageing releases recording ambient humidity; almost all public ageing data comes from temperate laboratories.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/wdb9p2ztb2.1",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/wdb9p2ztb2.1",
+    "data_origin": "not_assessed"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "bit-77-cell-fixed-and-arbitrary-profiles",
+    "name": "Battery Degradation Under Fixed and Arbitrary Use Profiles",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Unspecified",
+    "chemistries": [],
+    "source": "Jiahuan Lu et al., Beijing Institute of Technology",
+    "scale": "77 cells · 18650 · 1C, 2C and 3C profiles",
+    "doi": "10.17632/kw34hhw7xg.3",
+    "url": "https://data.mendeley.com/datasets/kw34hhw7xg/3",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "Cycle life",
+      "SOH estimation"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Capacity",
+      "Charge-discharge curves"
+    ],
+    "description": "Seventy-seven high-energy 18650 cells cycled under either fixed current profiles or arbitrary use profiles, so protocol-driven and usage-driven degradation can be compared in one release.",
+    "research_tags": [
+      "Ageing & degradation"
+    ],
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/kw34hhw7xg.3",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/kw34hhw7xg.3",
+    "data_origin": "not_assessed"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "source_verified",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "nmc-graphite-synthetic-diagnostic",
+    "name": "Diagnostic NMC/Graphite Synthetic Dataset",
+    "category": "Synthetic & Derived Battery Datasets",
+    "chemistry": "NMC",
+    "chemistries": [
+      "NMC"
+    ],
+    "source": "Haijun Ruan et al.",
+    "scale": "Simulated pseudo-OCV curves with labelled degradation modes",
+    "doi": "10.17632/fyhw8rfh4z.1",
+    "url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "Other research"
+    ],
+    "signals": [
+      "OCP",
+      "Charge-discharge curves"
+    ],
+    "description": "Simulated pseudo open-circuit-voltage curves generated from an OCV model with known loss-of-lithium-inventory, loss-of-active-material and resistance-increase labels, for training and validating diagnostic models.",
+    "research_tags": [
+      "Synthetic & derived",
+      "Modelling & simulation"
+    ],
+    "dataset_kind": "Synthetic",
+    "notes": "Labels are exact because the data is simulated; results on it do not transfer to measured cells without separate validation.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/fyhw8rfh4z.1",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/fyhw8rfh4z.1",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.17632/fyhw8rfh4z.1",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.17632/fyhw8rfh4z.1",
+      "note": "Chemistry taken from the publisher's registered metadata for this DOI."
+    },
+    "data_origin": "synthetic",
+    "origin_note": "Simulated from an open-circuit-voltage model, so its degradation-mode labels are exact by construction.",
+    "origin_evidence_url": "https://api.datacite.org/dois/10.17632/fyhw8rfh4z.1"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "id": "flame-retardant-electrolyte-5v-lithium-metal",
+    "name": "Flame-Retardant Electrolytes for 5 V-Class Lithium Metal Cells",
+    "category": "Emerging Battery Technologies",
+    "chemistry": "Not applicable",
+    "chemistries": [],
+    "source": "Kai Tang et al.",
+    "scale": "Li|LNMO full cells and Li|Li symmetric cells",
+    "doi": "10.17632/67f267mtcn.1",
+    "url": "https://data.mendeley.com/datasets/67f267mtcn/1",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Other research"
+    ],
+    "signals": [
+      "Voltage",
+      "Capacity",
+      "EIS",
+      "Charge-discharge curves"
+    ],
+    "description": "Electrochemical measurements behind a study of perfluorinated colloidal flame-retardant electrolytes, covering long-term cycling of high-voltage LNMO cells and lithium symmetric cells with cyclic voltammetry and impedance.",
+    "research_tags": [
+      "Emerging technology",
+      "Safety",
+      "Materials discovery"
+    ],
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/67f267mtcn.1",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/67f267mtcn.1",
+    "data_origin": "not_assessed"
   }
 ]

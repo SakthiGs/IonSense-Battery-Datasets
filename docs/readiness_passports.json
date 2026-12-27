@@ -9400,6 +9400,271 @@
           "evidence_url": "https://data.mendeley.com/datasets/7dkmgbspfg/1"
         }
       }
+    },
+    "oxford-energy-trading-degradation": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Electrical measurements. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
+        },
+        "chemistry": {
+          "status": "not_assessed",
+          "finding": "Cell chemistry not established for this record.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Degradation analysis, Energy management. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: ODC-ODbL. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5287/bodleian:gjpddzvp4"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://doi.org/10.5287/bodleian:gjpddzvp4"
+        }
+      }
+    },
+    "cameroon-tropical-cycling-ageing": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Voltage, Current, Temperature, Capacity, Resistance, Humidity. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: Not stated by source. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Degradation analysis, SOH estimation. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.17632/wdb9p2ztb2.1"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1"
+        }
+      }
+    },
+    "bit-77-cell-fixed-and-arbitrary-profiles": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://data.mendeley.com/datasets/kw34hhw7xg/3"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://data.mendeley.com/datasets/kw34hhw7xg/3"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Voltage, Current, Capacity, Charge-discharge curves. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://data.mendeley.com/datasets/kw34hhw7xg/3"
+        },
+        "chemistry": {
+          "status": "not_assessed",
+          "finding": "Cell chemistry not established for this record.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://data.mendeley.com/datasets/kw34hhw7xg/3"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Degradation analysis, Cycle life, SOH estimation. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://data.mendeley.com/datasets/kw34hhw7xg/3"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.17632/kw34hhw7xg.3"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://data.mendeley.com/datasets/kw34hhw7xg/3"
+        }
+      }
+    },
+    "nmc-graphite-synthetic-diagnostic": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: OCP, Charge-discharge curves. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: NMC. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Degradation analysis, Other research. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.17632/fyhw8rfh4z.1"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1"
+        }
+      }
+    },
+    "flame-retardant-electrolyte-5v-lithium-metal": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Voltage, Capacity, EIS, Charge-discharge curves. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: Not applicable. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Other research. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.17632/67f267mtcn.1"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
+        }
+      }
     }
   }
 }

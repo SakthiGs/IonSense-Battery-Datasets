@@ -12,6 +12,7 @@ on:
       - README.md
       - docs/tools.json
       - scripts/validate_tools.py
+      - scripts/validate_data_origin.py
       - scripts/metadata_gap_baseline.json
       - .github/workflows/validate-datasets.yml
   pull_request:
@@ -25,6 +26,7 @@ on:
       - README.md
       - docs/tools.json
       - scripts/validate_tools.py
+      - scripts/validate_data_origin.py
       - scripts/metadata_gap_baseline.json
   workflow_dispatch:
 
@@ -48,3 +50,5 @@ jobs:
         run: python scripts/validate_stated_counts.py
       - name: Check the tool contract
         run: python scripts/validate_tools.py
+      - name: Check every data-origin claim carries its evidence
+        run: python scripts/validate_data_origin.py

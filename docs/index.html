@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://sakthigs.github.io/IonSense-Battery-Datasets/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="IonSense Battery Research Dataset Finder: 177 indexed research resources across 15 research categories.">
+<meta property="og:image:alt" content="IonSense Battery Research Dataset Finder: 182 indexed research resources across 15 research categories.">
 <link rel="alternate" type="application/atom+xml" title="New IonSense resources" href="https://sakthigs.github.io/IonSense-Battery-Datasets/feed.xml">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://sakthigs.github.io/IonSense-Battery-Datasets/social-card.png">
@@ -194,7 +194,9 @@ a svg{width:.9em;height:.9em;flex:none}
 .module-head .cnt{color:var(--muted);font-variant-numeric:tabular-nums;min-width:5ch}
 .module-head[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .module-head[aria-pressed="true"] .cnt{color:var(--accent-ink)}
-.cells{position:relative;display:grid;grid-template-rows:repeat(var(--rows),22px);grid-auto-flow:column;grid-auto-columns:12px;gap:4px 3px;padding:8px 9px;border:1.5px solid var(--line-strong);border-radius:8px;width:max-content;margin-top:4px}
+.cells{position:relative;display:grid;grid-template-rows:repeat(var(--rows),22px);grid-auto-flow:column;grid-auto-columns:12px;gap:4px 3px;padding:8px 9px;border:1.5px solid var(--line-strong);border-radius:8px;width:max-content;max-width:100%;margin-top:4px;overflow-x:auto}
+/* width:max-content grows a column per cell, so a large category outran a 320px screen
+   once the catalogue passed 180 records. The grid now scrolls inside its own box. */
 .cells::before,.cells::after{content:"";position:absolute;top:-5px;width:9px;height:4px;border-radius:2px 2px 0 0;background:var(--line-strong)}
 .cells::before{left:9px}
 .cells::after{right:9px}
@@ -308,6 +310,11 @@ mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;bor
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .note{display:flex;gap:8px;margin:0;font-size:13px;line-height:1.4;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-s);padding:7px 10px}
 .note svg{flex:none;width:15px;height:15px;margin-top:1px}
+.origin-flag{margin:0;padding:8px 10px;border-radius:var(--r-s);font-size:12.5px;line-height:1.45;
+  background:var(--warn-soft,var(--sunken));border-left:3px solid var(--warn,#b26a00);color:var(--ink-2);
+  box-sizing:border-box;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.origin-flag[data-origin="synthetic"]{border-left-color:var(--accent-ink,#0a6);}
+.origin-flag strong{display:block;color:var(--ink)}
 .note.clamped>.note-wrap>span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .note-more{align-self:flex-start;margin-top:4px;background:none;border:0;padding:0;font:inherit;font-size:12.5px;
   font-weight:600;color:var(--warn);text-decoration:underline;cursor:pointer}
@@ -799,7 +806,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
   <nav class="foot-in" aria-label="Resource directory"><p><a href="./datasets/">Browse all battery research datasets and resources (static directory)</a> · <a href="./research/">Explore research collections by task</a></p></nav>
   <figure class="banner">
     <img src="./social-card.png" width="1200" height="600" loading="lazy" decoding="async"
-      alt="IonSense — Battery Research Dataset Finder: 177 indexed research resources across 15 research categories, with charge/discharge, impedance, capacity-fade and SOH/RUL measurements.">
+      alt="IonSense — Battery Research Dataset Finder: 182 indexed research resources across 15 research categories, with charge/discharge, impedance, capacity-fade and SOH/RUL measurements.">
     <figcaption>The card people see when this page is shared. Its figures are checked against the catalogue on every build.</figcaption>
   </figure>
 
@@ -2624,6 +2631,26 @@ const catColour = cat => CAT_COLOURS[Math.max(0, categoryOrder.indexOf(cat)) % C
 
 /* The caveat is the one part of a card with no length limit, and a long one used to
    set the height of every card beside it. Clamped to four lines, opened in place. */
+/* Whether the data is original matters most to anyone benchmarking across records:
+   train on one and test on another that re-publishes it and the score is meaningless.
+   Public indexes list both side by side with nothing to say they share cells. */
+const ORIGIN_LABEL = {
+  republished: 'Re-published from another source',
+  derived: 'Derived from another dataset',
+  aggregated: 'Assembled from other datasets',
+  synthetic: 'Simulated, not measured'
+};
+function originFlag(d) {
+  const label = ORIGIN_LABEL[d.data_origin];
+  if (!label) return null;
+  const note = (d.origin_note || '').trim();
+  const ev = http(d.origin_evidence_url);
+  return h('p', { class: 'origin-flag', 'data-origin': d.data_origin },
+    h('strong', {}, label),
+    note ? h('span', {}, ' ' + note) : null,
+    ev ? [' ', extLink(ev, 'Evidence', 'link-btn')] : null);
+}
+
 function noteBlock(text) {
   const body = h('span', {}, text);
   const wrap = h('div', { class: 'note-wrap' }, body);
@@ -2672,6 +2699,7 @@ function card(d) {
     h('p', { class: 'ds-desc' }, highlight(d.description || 'No description yet.')),
     facts,
     h('div', { class: 'chips' }, (d.tasks || []).map(t => chip('task', t, d)), (d.signals || []).map(s => chip('signal', s, d))),
+    originFlag(d),
     notes.length ? noteBlock(notes.join(' ')) : null,
     lk && lk.status === 'broken' ? h('p', { class: 'note' }, ICON_INFO(), h('span', {}, `Data link may be broken (failed checks since ${fmtDay(lk.last_ok ? lk.last_ok : lk.checked)}).`)) : null,
     h('div', { class: 'ds-actions' },

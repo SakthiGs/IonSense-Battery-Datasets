@@ -179,6 +179,11 @@
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/parallel-module-soh-cell-to-cell-variation/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nfm-sodium-ncm-lithium-degradation/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ev-cell-soc-sample-series/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/oxford-energy-trading-degradation/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/cameroon-tropical-cycling-ageing/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bit-77-cell-fixed-and-arbitrary-profiles/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nmc-graphite-synthetic-diagnostic/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/flame-retardant-electrolyte-5v-lithium-metal/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/soh-estimation/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/rul-prediction/</loc></url>
