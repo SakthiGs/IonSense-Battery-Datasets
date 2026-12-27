@@ -89,8 +89,30 @@ for key, sc in screens.items():
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(sc.get("screened_on", ""))):
         bad(f"screened_on {sc.get('screened_on')!r} is not an ISO date.")
 
+# Screens awaiting review live outside docs/, so they are not served. They are held
+# to the same contract, because a screen that could not pass it is not worth reviewing.
+pending_path = ROOT / "research/novelty-screens-pending.json"
+pending = {}
+if pending_path.exists():
+    doc = json.loads(pending_path.read_text(encoding="utf-8"))
+    pending = doc.get("screens", {})
+    for key, sc in pending.items():
+        if key in screens:
+            errors.append(f"{key}: pending review but already published; remove it from the pending file.")
+        for field in ("screened_on", "databases", "queries", "hits_examined",
+                      "related_work", "conclusion", "limitations"):
+            if field not in sc:
+                errors.append(f"{key} (pending): missing {field}.")
+        if sc.get("conclusion") not in CONCLUSIONS:
+            errors.append(f"{key} (pending): conclusion {sc.get('conclusion')!r} is not recognised.")
+        for n_, w in enumerate(sc.get("related_work", []), 1):
+            if w.get("relation") not in RELATIONS:
+                errors.append(f"{key} (pending): related work {n_} has relation {w.get('relation')!r}.")
+            if "why_not" in w:
+                errors.append(f"{key} (pending): related work {n_} carries a why_not verdict.")
+
 if errors:
-    print(f"Novelty screens failed the E3 contract ({len(screens)} screens):")
+    print(f"Novelty screens failed the E3 contract ({len(screens)} published, {len(pending)} pending):")
     for e in errors:
         print("  - " + e)
     sys.exit(1)
@@ -98,6 +120,9 @@ if errors:
 by = {}
 for sc in screens.values():
     by[sc["conclusion"]] = by.get(sc["conclusion"], 0) + 1
+if pending:
+    print(f"{len(pending)} screens await review in research/novelty-screens-pending.json "
+          f"(not served; move one into NOVELTY_SCREENS_V2 to publish it).")
 print(f"Novelty screens pass the E3 contract: {len(screens)} screens "
       + ", ".join(f"{v} {k}" for k, v in sorted(by.items()))
       + f"; {sum(s['hits_examined'] for s in screens.values())} results examined in total.")
