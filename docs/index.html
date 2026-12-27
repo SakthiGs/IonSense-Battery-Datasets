@@ -463,7 +463,8 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .unex-flags .on{color:var(--accent-ink);background:var(--accent-soft);border-color:transparent}
 .unex-flags .off{color:var(--muted)}
 .rgi-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.rgi-cell{border:1px solid var(--line);border-radius:5px;padding:5px 8px;font:inherit;color:var(--ink);font-weight:600;cursor:default}.gap-heat-table button.rgi-cell{cursor:pointer;min-width:32px}.rgi-candidate{background:color-mix(in srgb,#16856b 25%,var(--panel))}.rgi-verify{background:color-mix(in srgb,#9272d8 25%,var(--panel))}.rgi-mapped{background:color-mix(in srgb,#4388bf 20%,var(--panel))}.rgi-data{background:color-mix(in srgb,#dba13a 23%,var(--panel))}.rgi-unknown{background:var(--sunken)}.rgi-quadrant{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.rgi-box{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.rgi-box h4{margin:0}.rgi-box ul{max-height:160px;overflow:auto;padding-left:18px}.rgi-box .link-btn{text-align:left;white-space:normal}
-.gap-rank{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);font-size:13px;color:var(--ink-2)}.gap-rank summary{cursor:pointer;font-weight:600;color:var(--ink)}.gap-rank-number{color:var(--accent-ink);font-variant-numeric:tabular-nums}.gap-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.gap-rank-grid>div{display:grid;gap:4px}.gap-rank-grid progress{width:100%;height:8px;accent-color:var(--accent)}.gap-rank ul{padding-left:20px;margin:6px 0}
+.gap-rank{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);font-size:13px;color:var(--ink-2)}
+.rel-tag{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:11.5px;font-weight:600}.gap-rank summary{cursor:pointer;font-weight:600;color:var(--ink)}.gap-rank-number{color:var(--accent-ink);font-variant-numeric:tabular-nums}.gap-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.gap-rank-grid>div{display:grid;gap:4px}.gap-rank-grid progress{width:100%;height:8px;accent-color:var(--accent)}.gap-rank ul{padding-left:20px;margin:6px 0}
 .use-links a{color:var(--accent-ink);text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 
 /* Reported results: published numbers, ranked only within the same test set */
@@ -2094,8 +2095,10 @@ function screenPanelV2(sc){
   h('p',{},`Screened ${sc.screened_on} · ${sc.hits_examined} results examined · ${sc.databases.join('; ')}`),
   h('p',{},h('strong',{},'Queries run:')),
   h('ul',{},sc.queries.map(q=>h('li',{},h('code',{},q)))),
-  h('p',{},h('strong',{},'Closest prior work, and why each falls short:')),
-  h('ul',{},sc.closest_prior_work.map(w=>h('li',{},extLink(w.url,w.what||w.url,'link-btn'),' — ',w.why_not))),
+  h('p',{},h('strong',{},'Related work found, and how each relates:')),
+  h('ul',{},sc.related_work.map(w=>h('li',{},
+    h('span',{class:'rel-tag'},NOVELTY_SCREEN_PROTOCOL.relations[w.relation]),' ',
+    extLink(w.url,w.what,'link-btn')))),
   h('p',{class:'gap-disclaimer'},h('strong',{},'What this screen cannot rule out: '),sc.limitations));
 }
 function noveltyPanel(key){
@@ -2898,16 +2901,31 @@ function resultsSection(d) {
    each one does not answer the question, and a stated limitation.
 
    A screen that concludes "answered" never produces E3. The question is closed, so
-   it is not a gap, and the direction stays at E2 carrying the work that closed it. */
+   it is not a gap, and the direction stays at E2 carrying the work that closed it.
+
+   Related work is recorded by how it relates to the question, not by whether it is
+   any good. A screen run from titles and abstracts is not entitled to publish a
+   verdict on somebody's paper, and it does not need one: what makes the screen
+   useful is where the nearest work sits relative to the question, which a reader
+   can check against the paper itself. The one judgement a screen does make is
+   about the question's own status, in `conclusion`. */
 const NOVELTY_SCREEN_PROTOCOL = {
-  version: 2,
-  required: ['screened_on','databases','queries','hits_examined','closest_prior_work','conclusion','limitations'],
-  conclusions: ['open','partially_answered','answered']
+  version: 3,
+  required: ['screened_on','databases','queries','hits_examined','related_work','conclusion','limitations'],
+  conclusions: ['open','partially_answered','answered'],
+  relations: {
+    same_question: 'Addresses this question directly',
+    narrower_scope: 'Addresses part of this question',
+    adjacent_setting: 'Same question, different setting or data',
+    method_available: 'Supplies a method this question would need',
+    background: 'Establishes a premise the question rests on'
+  }
 };
 const NOVELTY_SCREENS_V2 =
 {
     "10.1038/s41560-019-0356-8": {
       "screened_on": "2026-12-27",
+      "protocol": 3,
       "databases": [
         "Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"
       ],
@@ -2916,26 +2934,26 @@ const NOVELTY_SCREENS_V2 =
         "battery lifetime prediction abstention out-of-distribution unseen charging protocol reject"
       ],
       "hits_examined": 20,
-      "closest_prior_work": [
+      "related_work": [
         {
           "url": "https://arxiv.org/pdf/1901.09192",
           "what": "SelectiveNet: selective prediction with an integrated reject option, risk-coverage curves.",
-          "why_not": "General machine learning. It supplies the error-coverage machinery but is not applied to battery lifetime, and tests no protocol shift."
+          "relation": "method_available"
         },
         {
           "url": "https://www.ippt.pan.pl/repository/open/o10962.pdf",
           "what": "Protocol-held-out early-life prediction across heterogeneous ageing datasets with conformal uncertainty, four held-out folds and three seeds.",
-          "why_not": "Closest found. It establishes protocol-held-out evaluation with calibrated intervals, but reports intervals rather than a rejection rule, so no error-coverage curve at matched retained coverage is compared against a calibrated baseline."
+          "relation": "narrower_scope"
         },
         {
           "url": "https://arxiv.org/pdf/2204.12420v2.pdf",
           "what": "Quantile regression forest giving calibrated prediction intervals for cycle life.",
-          "why_not": "Produces intervals, not an abstention decision, and does not evaluate what is gained by refusing to predict."
+          "relation": "narrower_scope"
         },
         {
           "url": "https://www.frontiersin.org/articles/10.3389/fenrg.2022.1058999",
           "what": "Extensibility test of the feature-based linear model to other datasets.",
-          "why_not": "Documents extrapolation failure, which motivates rejection, but proposes and evaluates no rejection rule."
+          "relation": "background"
         }
       ],
       "conclusion": "partially_answered",
@@ -2943,6 +2961,7 @@ const NOVELTY_SCREENS_V2 =
     },
     "10.1038/s41467-020-15235-7": {
       "screened_on": "2026-12-27",
+      "protocol": 3,
       "databases": [
         "Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"
       ],
@@ -2951,26 +2970,26 @@ const NOVELTY_SCREENS_V2 =
         "optimal impedance frequency selection lithium-ion state of health unseen temperature calibration"
       ],
       "hits_examined": 20,
-      "closest_prior_work": [
+      "related_work": [
         {
           "url": "https://arxiv.org/abs/2501.06112",
           "what": "E-optimal experimental design that reduces the EIS frequency set while holding or improving the uncertainty of equivalent-circuit parameter estimates.",
-          "why_not": "Optimises for circuit-parameter uncertainty in a numerical case study, not for predictive health accuracy, and does not hold acquisition time equal across competing subsets or test unseen temperatures."
+          "relation": "adjacent_setting"
         },
         {
           "url": "https://www.osti.gov/servlets/purl/1984842",
           "what": "Exhaustive search for two optimal impedance frequencies for health, giving about 2% mean absolute error, noting impedance sensitivity to temperature, SOC, current and rest.",
-          "why_not": "Closest found on frequency subsets for health, but selects by accuracy alone, with no equal-acquisition-time budget and no calibration assessment on held-out temperatures."
+          "relation": "narrower_scope"
         },
         {
           "url": "https://www.nrel.gov/docs/fy23osti/82892.pdf",
           "what": "Capacity prediction from impedance recorded under varying temperature and SOC, comparing featurisations and identifying key frequency ranges.",
-          "why_not": "Covers varying temperature and frequency importance but reports point accuracy; it does not fix measurement time or evaluate uncertainty calibration on unseen temperature conditions."
+          "relation": "adjacent_setting"
         },
         {
           "url": "https://www.mdpi.com/2032-6653/17/2/88",
           "what": "Iterative selection of frequency bands and key points to cut EIS measurement time substantially.",
-          "why_not": "Targets measurement time for diagnosis in general, without the paired accuracy-and-calibration comparison at matched time that the question asks for."
+          "relation": "method_available"
         }
       ],
       "conclusion": "partially_answered",
@@ -2978,6 +2997,7 @@ const NOVELTY_SCREENS_V2 =
     },
     "10.1038/s41467-022-29837-w": {
       "screened_on": "2026-12-27",
+      "protocol": 3,
       "databases": [
         "Web search over indexed scholarly sources, publisher pages and patent databases"
       ],
@@ -2986,21 +3006,21 @@ const NOVELTY_SCREENS_V2 =
         "adaptive rest duration lithium-ion state of health calibrated error tolerance independent cells"
       ],
       "hits_examined": 20,
-      "closest_prior_work": [
+      "related_work": [
         {
           "url": "https://eld.bl.uk/catalog/100171847870_0x000001",
           "what": "Capacity estimation from a fixed 10-minute relaxation window using a dual Gaussian-process framework.",
-          "why_not": "Shortens relaxation to a fixed window chosen in advance. It does not decide per cell when enough relaxation has been observed, so there is no stopping policy to calibrate."
+          "relation": "narrower_scope"
         },
         {
           "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9651628",
           "what": "Rest-point selection trading relaxation time against tolerated full-charge-capacity error, noting rest can be cut to a few minutes depending on tolerable error.",
-          "why_not": "An error-tolerance rule for choosing a rest point, but a design heuristic in a patent rather than a sequential policy calibrated on validation data and tested on independent cells and conditions."
+          "relation": "method_available"
         },
         {
           "url": "https://eprints.whiterose.ac.uk/id/eprint/244498",
           "what": "Two-year study of irregular rest periods across four cell types, finding recovery is governed less by rest duration than by prior electrochemical imbalance.",
-          "why_not": "Characterises what rest does to capacity rather than proposing a stopping rule, but it bears directly on whether a duration-based policy can work and should inform the design."
+          "relation": "background"
         }
       ],
       "conclusion": "partially_answered",
@@ -3008,6 +3028,7 @@ const NOVELTY_SCREENS_V2 =
     },
     "10.1038/s41586-020-1994-5": {
       "screened_on": "2026-12-27",
+      "protocol": 3,
       "databases": [
         "Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"
       ],
@@ -3016,16 +3037,16 @@ const NOVELTY_SCREENS_V2 =
         "best arm identification battery charging protocol selection full lifetime validation channel budget"
       ],
       "hits_examined": 20,
-      "closest_prior_work": [
+      "related_work": [
         {
           "url": "https://arxiv.org/pdf/2402.19090v2",
           "what": "Best-arm identification under resource constraints, with successive halving and resource rationing where each pull consumes budget.",
-          "why_not": "Supplies exactly the budgeted-selection theory the question needs, but is generic bandit work with no battery experiment and no notion of confirming an uncertain ranking by running cells to end of life."
+          "relation": "method_available"
         },
         {
           "url": "https://escholarship.org/content/qt117547r6/qt117547r6_noSplash_5559418521be7b1b864a46aa25b416b9.pdf",
           "what": "The source study: 224 candidate protocols narrowed in 16 days against more than 500 days for exhaustive search, using early prediction inside Bayesian optimisation.",
-          "why_not": "Validates the chosen protocols after the search, rather than spending part of the budget mid-search on full-life confirmation of rankings the early-prediction model is least sure about."
+          "relation": "narrower_scope"
         }
       ],
       "conclusion": "open",
@@ -3037,11 +3058,13 @@ function screenIsSound(sc) {
   if (!sc) return false;
   const q = Array.isArray(sc.queries) ? sc.queries.filter(x => typeof x === 'string' && x.trim()) : [];
   const db = Array.isArray(sc.databases) ? sc.databases.filter(x => typeof x === 'string' && x.trim()) : [];
-  const prior = Array.isArray(sc.closest_prior_work) ? sc.closest_prior_work : [];
+  const prior = Array.isArray(sc.related_work) ? sc.related_work : [];
+  const rels = Object.keys(NOVELTY_SCREEN_PROTOCOL.relations);
   return !!(q.length >= 2 && db.length >= 1
     && Number.isInteger(sc.hits_examined) && sc.hits_examined > 0
     && prior.length >= 1
-    && prior.every(w => w && /^https:\/\//.test(String(w.url || '')) && String(w.why_not || '').trim())
+    && prior.every(w => w && /^https:\/\//.test(String(w.url || ''))
+         && String(w.what || '').trim() && rels.includes(w.relation))
     && NOVELTY_SCREEN_PROTOCOL.conclusions.includes(sc.conclusion)
     && String(sc.limitations || '').trim() && String(sc.screened_on || '').trim());
 }

@@ -40,7 +40,7 @@ assert.equal(groups.length,keys.size);
 assert.equal(rows.length,records.reduce((n,d)=>n+(uses[d.id]?.papers||[]).reduce((a,p)=>a+generate(p,d).suggestions.length,0),0));
 const e3=filterGapRows(rows,'','','E3');
 assert.ok(e3.length>0,'No E3 rows: the novelty-screen tier is defined but unused');
-for(const r of e3){assert.ok(r.novelty_screen&&r.novelty_screen.queries.length>=2&&r.novelty_screen.closest_prior_work.length>=1);}
+for(const r of e3){assert.ok(r.novelty_screen&&r.novelty_screen.queries.length>=2&&r.novelty_screen.related_work.length>=1);}
 assert.equal(filterGapRows(rows,'','','E4').length,0);
 assert.equal(filterGapRows(rows,'no-match-zzzzzz','','').length,0);
 for(const r of rows){assert.ok(filterGapRows([r],'',r.category,r.evidence_level).length===1);assert.ok(filterGapRows([r],'','not-an-existing-category','').length===0);}

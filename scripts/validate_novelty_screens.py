@@ -4,8 +4,10 @@
 That claim is only worth anything if the screen is reproducible and honest about
 its own reach, so this enforces the contract rather than trusting the label:
 at least two distinct queries against named sources, a count of what was read,
-the closest prior work with a reason each one falls short, and a stated
-limitation. A screen whose conclusion is "answered" describes a closed question,
+the related work found with how each piece relates to the question, and a
+stated limitation. Related work is recorded by relation, not by verdict: a
+screen run from titles and abstracts is not entitled to publish a judgement on
+somebody's paper, and does not need one. A screen whose conclusion is "answered" describes a closed question,
 not a gap, and may not sit on a direction the catalogue still presents.
 """
 import json, re, sys
@@ -31,6 +33,8 @@ def js_object(name):
 screens = js_object("NOVELTY_SCREENS_V2")
 ledger = js_object("REVIEWED_RESEARCH_GAPS")
 CONCLUSIONS = {"open", "partially_answered", "answered"}
+RELATIONS = {"same_question", "narrower_scope", "adjacent_setting",
+             "method_available", "background"}
 errors = []
 
 for key, sc in screens.items():
@@ -55,17 +59,25 @@ for key, sc in screens.items():
     if not isinstance(hits, int) or isinstance(hits, bool) or hits <= 0:
         bad(f"hits_examined is {hits!r}; it must be a positive count of what was actually read.")
 
-    prior = sc.get("closest_prior_work")
+    if sc.get("protocol") != 3:
+        bad(f"protocol is {sc.get('protocol')!r}; this checker enforces protocol 3.")
+    prior = sc.get("related_work")
     if not isinstance(prior, list) or not prior:
-        bad("no closest prior work recorded. A screen that found nothing at all has not searched.")
+        bad("no related work recorded. A screen that found nothing at all has not searched.")
     else:
         for n, w in enumerate(prior, 1):
             if not isinstance(w, dict):
-                bad(f"prior work {n} is not an object."); continue
+                bad(f"related work {n} is not an object."); continue
             if not re.match(r"^https://", str(w.get("url", ""))):
-                bad(f"prior work {n} has no https URL, so the reader cannot check it.")
-            if not str(w.get("why_not", "")).strip():
-                bad(f"prior work {n} does not say why it fails to answer the question.")
+                bad(f"related work {n} has no https URL, so the reader cannot check it.")
+            if not str(w.get("what", "")).strip():
+                bad(f"related work {n} does not say what the work does.")
+            if w.get("relation") not in RELATIONS:
+                bad(f"related work {n} has relation {w.get('relation')!r}, "
+                    f"not one of {sorted(RELATIONS)}.")
+            if "why_not" in w:
+                bad(f"related work {n} carries a why_not verdict. Protocol 3 records "
+                    "how work relates, not whether it falls short.")
 
     if sc.get("conclusion") not in CONCLUSIONS:
         bad(f"conclusion {sc.get('conclusion')!r} is not one of {sorted(CONCLUSIONS)}.")
