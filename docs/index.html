@@ -541,6 +541,7 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .unex-flags .on{color:var(--accent-ink);background:var(--accent-soft);border-color:transparent}
 .unex-flags .off{color:var(--muted)}
 .tool-group{margin-top:14px}
+.tool-ev{font-size:11.5px;line-height:1.45;color:var(--muted);margin:6px 0 0}
 .tool-group h4{margin:0 0 8px;font-size:14px}
 .tool-group .unex-item{margin-bottom:8px}
 .tool-group .unex-item p{margin:2px 0 4px;color:var(--ink-2)}
@@ -2433,10 +2434,25 @@ function toolsView(){
         const d = data.find(x => x.id === id);
         return d ? h('button', { type: 'button', class: 'link-btn', onclick: () => openDetail(d) }, d.name) : null;
       }).filter(Boolean);
+      /* An association is a claim about what the tool supports, so the page carries the
+         evidence with it: the documentation that names the datasets, and how it was
+         matched. A tool with no associations says so rather than looking unfinished. */
       box.append(h('div', { class: 'unex-item' },
         h('div', { class: 'unex-name' }, t.name),
         h('p', {}, t.purpose), links, flags,
-        uses.length ? h('div', { class: 'unex-meta' }, h('span', {}, 'Works with:'), ...uses) : null));
+        uses.length
+          ? h('div', {},
+              h('div', { class: 'unex-meta' }, h('span', {}, 'Works with:'), ...uses),
+              t.works_with_note
+                ? h('p', { class: 'tool-ev' }, t.works_with_note, ' ',
+                    t.works_with_source
+                      ? extLink(t.works_with_source, 'Source', 'link-btn')
+                      : null)
+                : null)
+          : h('p', { class: 'tool-ev' },
+              'No catalogue datasets recorded. This tool\u2019s documentation names file '
+              + 'formats rather than particular datasets, and the catalogue does not record '
+              + 'a file format per dataset, so nothing is claimed here.')));
     }
     wrap.append(box);
   }

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_on": "2026-12-27",
   "scope_note": "Open-source software for working with battery data. Code is not a dataset: it has no chemistry, no cells and no DOI of the kind a deposit carries, so it is recorded separately rather than forced through the dataset schema. Licence, language and last-push are filled from the GitHub API by scripts/fetch_tool_metadata.py and are blank until that bot has run.",
-  "evidence_note": "purpose and paper come from the tool's own publication. repo_metadata is machine-read from the GitHub API, never hand-entered.",
+  "evidence_note": "purpose and paper come from the tool's own publication. repo_metadata is machine-read from the GitHub API, never hand-entered. works_with is only recorded where the tool's own documentation names a dataset held here: a shared research programme, a shared institution or a plausible file format is not evidence of support. Most tools in this index support cycler file formats rather than named datasets, and the catalogue does not record a file format per dataset, so they carry no associations rather than guessed ones.",
   "tools": [
     {
       "id": "pybamm",
@@ -133,8 +133,7 @@
       "paper": null,
       "language_stated": "Python",
       "works_with": [
-        "closed-loop-fast-charging-optimisation",
-        "early-cycle-life"
+        "battery-archive"
       ],
       "repo_metadata": {
         "status": "verified",
@@ -145,7 +144,11 @@
         "pushed_at": "2026-02-09",
         "archived": false,
         "stars": 164
-      }
+      },
+      "works_with_basis": "named_in_tool_docs",
+      "works_with_source": "https://github.com/TRI-AMDD/beep#supported-cyclers",
+      "works_with_checked_on": "2026-12-27",
+      "works_with_note": "Battery Archive is the only public dataset the project's own documentation names, listed under Supported Cyclers alongside the Arbin, Novonix, MACCOR, BioLogic and Neware formats. The two MIT-Stanford-TRI releases previously claimed here share BEEP's originating programme but are named nowhere in its documentation, so they are not evidence of support."
     },
     {
       "id": "dattes",
@@ -223,9 +226,13 @@
       "paper": "https://doi.org/10.48550/arXiv.2310.14714",
       "language_stated": "Python",
       "works_with": [
-        "closed-loop-fast-charging-optimisation",
+        "calce-battery-data",
         "early-cycle-life",
-        "sandia-commercial-cell-degradation"
+        "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+        "hnei-lg-icr18650c2-variability",
+        "rwth-48-cell-cycle-ageing",
+        "sandia-commercial-cell-degradation",
+        "ul-purdue-degradation-safety"
       ],
       "repo_metadata": {
         "status": "verified",
@@ -236,7 +243,11 @@
         "pushed_at": "2024-12-18",
         "archived": true,
         "stars": 790
-      }
+      },
+      "works_with_basis": "named_in_tool_docs",
+      "works_with_source": "https://github.com/microsoft/BatteryML#dataset",
+      "works_with_checked_on": "2026-12-27",
+      "works_with_note": "The project's own Dataset table names CALCE, MATR, HUST, HNEI, RWTH, SNL and UL_PUR. Each is matched to the catalogue record for that release. MATR is matched to the MIT-Stanford-TRI cycle-life dataset only; the closed-loop fast-charging release held here comes from the same programme but is not separately named, so it is not claimed."
     }
   ]
 }
