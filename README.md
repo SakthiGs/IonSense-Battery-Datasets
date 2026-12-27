@@ -192,22 +192,22 @@ We welcome dataset suggestions, corrections to domain or chemistry labels, sourc
 
 If you use the **dashboard/catalogue** to discover, compare, or select research resources, cite the software and metadata catalogue:
 
-> Gunasekar, S. P., & Rangarajan, P. K. (2026). *IonSense: Battery Research Dataset Finder* (v1.0.0) [Software and metadata catalogue]. Zenodo. https://doi.org/10.5281/zenodo.24902450
+> Gunasekar, S. P., & Rangarajan, P. K. (2026). *IonSense: Battery Research Dataset Finder* (v1.1.0) [Software and metadata catalogue]. Zenodo. https://doi.org/10.5281/zenodo.24902449
 
 ```bibtex
 @misc{gunasekar2026ionsensedashboard,
   title        = {{IonSense}: Battery Research Dataset Finder},
   author       = {Gunasekar, Sakthi Prabhu and Rangarajan, Prasanna Kumar},
   year         = {2026},
-  version      = {1.0.0},
+  version      = {1.1.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24902450},
-  url          = {https://doi.org/10.5281/zenodo.24902450},
+  doi          = {10.5281/zenodo.24902449},
+  url          = {https://doi.org/10.5281/zenodo.24902449},
   note         = {Original dataset creators must also be cited.}
 }
 ```
 
-The [v1.0.0 archive](https://doi.org/10.5281/zenodo.24902450) provides a fixed citation for reproducibility. Use the [project DOI](https://doi.org/10.5281/zenodo.24902449) to discover the latest archived version. The related [IonSense-QKG quantum-readiness preprint](https://arxiv.org/abs/2607.01286) is a distinct methodological contribution and should not be presented as the citation for the broader dashboard. **Always cite the original dataset creators** for any data you use. Machine-readable software citation metadata is in [`CITATION.cff`](CITATION.cff).
+The [project DOI](https://doi.org/10.5281/zenodo.24902449) always resolves to the most recent archived version, so a citation to it does not go stale as the catalogue grows. To pin one fixed snapshot for reproducibility, use the version DOI shown on that Zenodo record. The related [IonSense-QKG quantum-readiness preprint](https://arxiv.org/abs/2607.01286) is a distinct methodological contribution and should not be presented as the citation for the broader dashboard. **Always cite the original dataset creators** for any data you use. Machine-readable software citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## Licensing and attribution
 

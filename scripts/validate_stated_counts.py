@@ -75,6 +75,18 @@ else:
         errors.append(f"docs/index.html: the citation does not state v{ver}, which CITATION.cff declares.")
     if f"version      = {{{ver}}}" not in page:
         errors.append(f"docs/index.html: the BibTeX block does not state version {ver}.")
+    # The README carries a fourth copy of the citation. It was missed when this check
+    # was first extended, and it promptly went stale: CITATION.cff and the page moved
+    # to v1.1.0 while the README still cited v1.0.0 and the superseded version DOI.
+    if f"*IonSense: Battery Research Dataset Finder* (v{ver})" not in readme:
+        errors.append(f"README.md: the citation does not state v{ver}, which CITATION.cff declares.")
+    if f"version      = {{{ver}}}" not in readme:
+        errors.append(f"README.md: the BibTeX block does not state version {ver}.")
+    stale = "10.5281/zenodo.24902450"
+    for f in ("README.md", "docs/index.html", "CITATION.cff"):
+        if stale in (ROOT / f).read_text(encoding="utf-8"):
+            errors.append(f"{f}: still cites the superseded v1.0.0 version DOI {stale}; "
+                          "cite the concept DOI so the reference follows the newest archive.")
 
 if errors:
     print(f"Stated counts disagree with the catalogue ({n} resources):")
