@@ -5,8 +5,64 @@
   <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/feed.xml" rel="self"/>
   <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/"/>
   <id>https://sakthigs.github.io/IonSense-Battery-Datasets/</id>
-  <updated>2026-12-26T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>IonSense</name></author>
+  <entry>
+    <title>Battery Swelling Under Mechanical Constraints</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/swelling-under-mechanical-preload/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/swelling-under-mechanical-preload/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Cycling records and cell thickness variation for four fresh cells held at four different preload forces, measuring how mechanical constraint changes swelling.</summary>
+  </entry>
+  <entry>
+    <title>Degradation Datasets for NFM Sodium-Ion and NCM Lithium-Ion Cells</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nfm-sodium-ncm-lithium-degradation/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nfm-sodium-ncm-lithium-degradation/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Emerging Battery Technologies"/>
+    <summary type="text">Constant-current cycling curves for sodium-ion cells at room and sub-zero temperature alongside lithium-ion cells, assembled so the two chemistries can be compared under matched cycling.</summary>
+  </entry>
+  <entry>
+    <title>Early-Stage Ageing of 18650 NMC Cells Under Four Fast-Charging Protocols</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-20r-four-fast-charge-protocols/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/samsung-20r-four-fast-charge-protocols/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">Raw cycling, characterisation, temperature and post-ageing impedance data from twelve 18650 cells split across four fast-charging protocols, with reference capacity and state-of-health series.</summary>
+  </entry>
+  <entry>
+    <title>EV Lithium-Ion Cell State-of-Charge Sample Series</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ev-cell-soc-sample-series/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/ev-cell-soc-sample-series/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">A long single-cell series from controlled charge and discharge cycling, with derived time step, modified current, state of charge and cumulative throughput alongside the raw measurements.</summary>
+  </entry>
+  <entry>
+    <title>Local LG 18650 NMC UDDS/RPT Dataset for Second-Life SOH Transfer</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/local-lg-18650-udds-rpt-transfer/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/local-lg-18650-udds-rpt-transfer/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">Single-cell measurements under drive-cycle style dynamic loads, constant-current charging and rest, with sparse reference capacity and health labels, published as a target-domain benchmark for transferring models trained on public data.</summary>
+  </entry>
+  <entry>
+    <title>Parallel-Connected Battery Modules Across Module Health and Cell-to-Cell Variation</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/parallel-module-soh-cell-to-cell-variation/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/parallel-module-soh-cell-to-cell-variation/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">Module-level and cell-level characterisation for modules built from three parallel-connected cells, spanning a wide range of module health and of how much the cells inside each module differ from one another.</summary>
+  </entry>
+  <entry>
+    <title>Spatially Resolved Surface Temperature in Three Cylindrical Cell Formats</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/fibre-optic-surface-temperature-three-formats/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/fibre-optic-surface-temperature-three-formats/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Safety &amp; Failure"/>
+    <summary type="text">Dense time-resolved surface temperature measured by distributed fibre-optic sensing across three cylindrical designs with different tab arrangements, cycled at several rates.</summary>
+  </entry>
   <entry>
     <title>A Parts-per-Million Scale Electrolyte Additive for Durable Aqueous Zinc Batteries</title>
     <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/zinc-ppm-electrolyte-additive/"/>
@@ -430,61 +486,5 @@
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="Materials Discovery"/>
     <summary type="text">Conductivity and cycling data for sodium-metal and sodium-ion electrolyte additive research.</summary>
-  </entry>
-  <entry>
-    <title>Sodium Electrolyte Active Learning</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-electrolyte-active-learning/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-electrolyte-active-learning/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Self-Driving Laboratories"/>
-    <summary type="text">Measured electrolyte conductivity, sodium-cell cycling and synthetic active-learning comparison data.</summary>
-  </entry>
-  <entry>
-    <title>Sodium Storage and Solvent Co-Intercalation</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-storage-solvent-cointercalation/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-storage-solvent-cointercalation/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Materials Discovery"/>
-    <summary type="text">Experimental supporting data for a study of electrolyte confinement and sodium storage.</summary>
-  </entry>
-  <entry>
-    <title>Sodium-Ion and Lead-Acid Cold-Start Comparison</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-cold-start/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-cold-start/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Emerging Battery Technologies"/>
-    <summary type="text">Recorded low-temperature pulse-discharge measurements on sodium-ion and lead-acid packs.</summary>
-  </entry>
-  <entry>
-    <title>Sodium-Ion Hierarchical SOC Estimation</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-hierarchical-soc/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-hierarchical-soc/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="State Estimation &amp; Health Monitoring"/>
-    <summary type="text">Pulse and driving-cycle tests on two types of sodium-ion cells.</summary>
-  </entry>
-  <entry>
-    <title>Sodium-Ion Reference System — Powder to Pouch Cell</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-reference-pouch/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-ion-reference-pouch/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Emerging Battery Technologies"/>
-    <summary type="text">Supporting data for a sodium-ion reference system using Na3V2(PO4)3/C and hard carbon.</summary>
-  </entry>
-  <entry>
-    <title>Sodium-Metal Chloride Cell and Module Cycling</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-metal-chloride-cycling/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/na-metal-chloride-cycling/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Emerging Battery Technologies"/>
-    <summary type="text">Supporting cycling data for iron- and zinc-based sodium-metal chloride batteries.</summary>
-  </entry>
-  <entry>
-    <title>Sulfide Solid-State Electrolyte Interfacial Regulators</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sulfide-solid-state-regulators/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/sulfide-solid-state-regulators/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Emerging Battery Technologies"/>
-    <summary type="text">Supporting data for a study of molecular interfacial regulators in sulfide solid-state electrolytes.</summary>
   </entry>
 </feed>
