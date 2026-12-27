@@ -2,13 +2,12 @@
   "updated": "2026-12-27",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
-    "ok": 158,
-    "unverified": 25,
-    "broken": 4
+    "ok": 160,
+    "unverified": 24,
+    "broken": 3
   },
   "unreachable_hosts": {
     "https://data.4tu.nl": "2026-12-27",
-    "https://dataverse.csuc.cat": "2026-12-27",
     "https://rdspace.uni-bayreuth.de": "2026-12-27",
     "https://wrap.warwick.ac.uk": "2026-12-27",
     "https://www.batteryarchive.org": "2026-12-27",
@@ -320,10 +319,8 @@
     },
     "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles": {
       "url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/data2395",
-      "status": "unverified",
-      "reason": "host_unreachable",
-      "host": "https://dataverse.csuc.cat",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27"
@@ -388,7 +385,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54454-0#Sec19",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -437,7 +434,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54656-6#Sec14",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 7,
+      "consecutive_failures": 8,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -537,12 +534,11 @@
     },
     "small-satellite-power-simulation-nasa": {
       "url": "https://data.nasa.gov/dataset/small-satellite-power-simulation",
-      "status": "unverified",
-      "http": null,
-      "consecutive_failures": 1,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27",
-      "reason": "no_response"
+      "last_ok": "2026-12-27"
     },
     "accelerated-battery-life-testing-nasa": {
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
@@ -1241,12 +1237,12 @@
     },
     "samsung-21700-50e-ageing-characterisation": {
       "url": "https://doi.org/10.21950/gt4lkx",
-      "status": "ok",
-      "http": 200,
-      "consecutive_failures": 0,
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 1,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27",
-      "redirects_to": "https://edatos.consorciomadrono.es/dataset.xhtml?persistentId=doi:10.21950/GT4LKX"
+      "reason": "no_response"
     },
     "warwick-eis-vs-icdv-degradation-modes": {
       "url": "https://doi.org/10.82444/warw.33736684",
@@ -1269,7 +1265,7 @@
       "url": "https://zenodo.org/records/24680720",
       "status": "broken",
       "http": 410,
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "checked": "2026-12-27",
       "last_ok": null,
       "reason": "http_410"
@@ -1433,12 +1429,12 @@
     },
     "cambridge-stack-pressure-expansion": {
       "url": "https://doi.org/10.17863/cam.129108",
-      "status": "broken",
-      "http": 503,
-      "consecutive_failures": 3,
+      "status": "ok",
+      "http": 200,
+      "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27",
-      "reason": "http_503"
+      "redirects_to": "https://www.repository.cam.ac.uk/items/8af8e3b0-46df-4c4d-87bc-b11960595480"
     },
     "swelling-under-mechanical-preload": {
       "url": "https://zenodo.org/records/18315429",
