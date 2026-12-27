@@ -9665,6 +9665,271 @@
           "evidence_url": "https://data.mendeley.com/datasets/67f267mtcn/1"
         }
       }
+    },
+    "purdue-goali-18650-cooling-discharge": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://doi.org/10.4231/dp5p-hp26"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://doi.org/10.4231/dp5p-hp26"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Voltage, Current, Temperature, Capacity. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://doi.org/10.4231/dp5p-hp26"
+        },
+        "chemistry": {
+          "status": "not_assessed",
+          "finding": "Cell chemistry not established for this record.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://doi.org/10.4231/dp5p-hp26"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Degradation analysis, Thermal analysis, Cycle life. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://doi.org/10.4231/dp5p-hp26"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY-NC-SA 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.4231/dp5p-hp26"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://doi.org/10.4231/dp5p-hp26"
+        }
+      }
+    },
+    "twentyforty-ehgv-two-electric-trucks": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://doi.org/10.6084/m9.figshare.35234818"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://doi.org/10.6084/m9.figshare.35234818"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: BMS signals, Charging data, Power, Energy. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://doi.org/10.6084/m9.figshare.35234818"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: Not stated by source. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://doi.org/10.6084/m9.figshare.35234818"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Energy management, Charging analysis, Health monitoring. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://doi.org/10.6084/m9.figshare.35234818"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.6084/m9.figshare.35234818"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://doi.org/10.6084/m9.figshare.35234818"
+        }
+      }
+    },
+    "retired-lfp-pulse-informativeness": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://zenodo.org/records/25284387"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://zenodo.org/records/25284387"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Voltage, Current, Pulse response, Capacity. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://zenodo.org/records/25284387"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: LFP. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://zenodo.org/records/25284387"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: SOH estimation, Second-life classification, Capacity estimation. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://zenodo.org/records/25284387"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25284387"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://zenodo.org/records/25284387"
+        }
+      }
+    },
+    "operando-eis-time-resolution": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://zenodo.org/records/22750944"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://zenodo.org/records/22750944"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: EIS, Impedance, Voltage. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://zenodo.org/records/22750944"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: Multiple / mixed. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://zenodo.org/records/22750944"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: Other research, Health monitoring. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://zenodo.org/records/22750944"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY-SA 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.22750944"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://zenodo.org/records/22750944"
+        }
+      }
+    },
+    "two-production-96s-pack-indicators": {
+      "record_type": "data_repository",
+      "assessment_scope": "catalogue_metadata_only",
+      "dimensions": {
+        "identity": {
+          "status": "catalogue_recorded",
+          "finding": "Original source link and resource identity recorded (data repository). Version and primary-source identity not independently verified.",
+          "next_check": "Check original creator, version, DOI, and whether this record is a dataset, software, paper, or portal.",
+          "evidence_url": "https://data.mendeley.com/datasets/z7sgbrjh53"
+        },
+        "accessibility": {
+          "status": "not_assessed",
+          "finding": "Original landing page is linked; actual data-file download and access conditions have not been tested.",
+          "next_check": "Try original files under the provider's permitted access route and record access date and checksums.",
+          "evidence_url": "https://data.mendeley.com/datasets/z7sgbrjh53"
+        },
+        "measurements": {
+          "status": "catalogue_recorded",
+          "finding": "Measurements listed in catalogue: Voltage, Resistance, Charge-discharge curves, SOH. File-level signal coverage, sampling, and missingness are untested.",
+          "next_check": "Inspect downloaded files and record columns, units, sampling frequency, completeness and cell counts.",
+          "evidence_url": "https://data.mendeley.com/datasets/z7sgbrjh53"
+        },
+        "chemistry": {
+          "status": "catalogue_recorded",
+          "finding": "Catalogue chemistry label: NMC. Cell-level chemistries have not been independently verified.",
+          "next_check": "Where applicable, cross-check actual cell metadata and variations within cohorts.",
+          "evidence_url": "https://data.mendeley.com/datasets/z7sgbrjh53"
+        },
+        "labels_and_tasks": {
+          "status": "catalogue_recorded",
+          "finding": "Research tasks listed: SOH estimation, Fault diagnosis, Health monitoring. Availability, definition and quality of ground-truth targets have not been verified.",
+          "next_check": "Inspect target columns and original study protocol; distinguish measured labels from derived labels.",
+          "evidence_url": "https://data.mendeley.com/datasets/z7sgbrjh53"
+        },
+        "cohort_independence": {
+          "status": "not_assessed",
+          "finding": "No relationship is recorded in the limited audited graph; independence is not established.",
+          "next_check": "Audit cell and batch identifiers before pooling studies or creating train/test partitions."
+        },
+        "licensing": {
+          "status": "catalogue_recorded",
+          "finding": "Licence recorded in catalogue: CC BY 4.0. Its applicability to each downloadable file has not been legally or source-level verified.",
+          "next_check": "Read the source's current terms and verify commercial use, redistribution and derivative permissions.",
+          "evidence_url": "https://api.datacite.org/dois/10.17632/z7sgbrjh53"
+        },
+        "reproducibility": {
+          "status": "not_assessed",
+          "finding": "No independently tested loader, canonical split, checksums or reproducibility run is recorded.",
+          "next_check": "Identify official loader/code and reproduce at least a minimal file-level integrity check.",
+          "evidence_url": "https://data.mendeley.com/datasets/z7sgbrjh53"
+        }
+      }
     }
   }
 }

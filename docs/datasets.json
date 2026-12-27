@@ -8284,5 +8284,242 @@
     "license_evidence_url": "https://api.datacite.org/dois/10.17632/67f267mtcn.1",
     "paper_evidence_url": "https://api.datacite.org/dois/10.17632/67f267mtcn.1",
     "data_origin": "not_assessed"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "data_origin": "not_assessed",
+    "id": "purdue-goali-18650-cooling-discharge",
+    "name": "NSF GOALI Cycling Degradation of 18650 Cells: Discharge Rate and Cooling",
+    "category": "Lab Aging & Degradation",
+    "chemistry": "Unspecified",
+    "chemistries": [],
+    "source": "Amy Marconnet et al., Purdue University",
+    "scale": "19 cells · 4 discharge protocols × 4 cooling conditions, plus 3 harsh WLTP · 50 cycles each",
+    "doi": "10.4231/dp5p-hp26",
+    "url": "https://doi.org/10.4231/dp5p-hp26",
+    "license": "CC BY-NC-SA 4.0",
+    "tasks": [
+      "Degradation analysis",
+      "Thermal analysis",
+      "Cycle life"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Temperature",
+      "Capacity"
+    ],
+    "description": "A factorial study of how discharge protocol and cooling condition together affect ageing in 18650 cells, with cell surface and coolant temperature recorded and C/25 reference discharges before and after.",
+    "research_tags": [
+      "Ageing & degradation"
+    ],
+    "notes": "Cooling condition is a controlled variable, which is unusual: most public ageing data fixes thermal management and varies only electrical duty.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.4231/dp5p-hp26",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.4231/dp5p-hp26"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "data_origin": "not_assessed",
+    "id": "twentyforty-ehgv-two-electric-trucks",
+    "name": "TwentyForty Open eHGV Dataset: Two Battery-Electric Trucks in UK Service",
+    "category": "Field & Real-World",
+    "chemistry": "Not stated by source",
+    "chemistries": [],
+    "source": "TwentyForty, with Welch Group",
+    "scale": "2 vehicles · 12 days of commercial operation · 30-minute charger intervals",
+    "doi": "10.6084/m9.figshare.35234818",
+    "url": "https://doi.org/10.6084/m9.figshare.35234818",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "Energy management",
+      "Charging analysis",
+      "Health monitoring"
+    ],
+    "signals": [
+      "BMS signals",
+      "Charging data",
+      "Power",
+      "Energy"
+    ],
+    "description": "Telematics and depot charging records from two electric heavy goods vehicles in commercial service, a tractor unit and a rigid, with driver and customer details removed.",
+    "research_tags": [
+      "Real-world data",
+      "Charging & energy"
+    ],
+    "application_domains": [
+      "Electric mobility"
+    ],
+    "application_source": "stated_in_registered_metadata",
+    "application_evidence_url": "https://api.datacite.org/dois/10.6084/m9.figshare.35234818",
+    "application_evidence": {
+      "status": "stated_in_registered_metadata",
+      "url": "https://api.datacite.org/dois/10.6084/m9.figshare.35234818",
+      "note": "Record describes two battery-electric trucks in commercial road service."
+    },
+    "application_review_status": "source_verified",
+    "notes": "The record's README states one truck's battery signals were stuck until 2 December, so that period is not usable.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.6084/m9.figshare.35234818",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.6084/m9.figshare.35234818"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "source_verified",
+    "paper": "",
+    "paper_status": "none_registered",
+    "data_origin": "not_assessed",
+    "id": "retired-lfp-pulse-informativeness",
+    "name": "Pulse Excitation for Quantifying Capacity Loss in Retired LFP Batteries",
+    "category": "Second-Life & Recycling",
+    "chemistry": "LFP",
+    "chemistries": [
+      "LFP"
+    ],
+    "source": "Shengyu Tao et al.",
+    "scale": "254 cells · 102 × 20 Ah, 56 × 35 Ah, 96 × 68 Ah · about 671 million records",
+    "doi": "10.5281/zenodo.25284387",
+    "url": "https://zenodo.org/records/25284387",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "SOH estimation",
+      "Second-life classification",
+      "Capacity estimation"
+    ],
+    "signals": [
+      "Voltage",
+      "Current",
+      "Pulse response",
+      "Capacity"
+    ],
+    "description": "Bipolar pulse responses across currents from half to two and a half C, durations from 30 ms to 5 s and charge levels from 5% to 90%, measured on 254 retired iron-phosphate cells of three capacities alongside reference capacity.",
+    "research_tags": [
+      "Second life & recycling",
+      "Battery diagnostics"
+    ],
+    "application_domains": [
+      "Second-life & recycling"
+    ],
+    "application_source": "stated_in_registered_metadata",
+    "application_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25284387",
+    "application_evidence": {
+      "status": "stated_in_registered_metadata",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.25284387",
+      "note": "Record concerns retired lithium-ion batteries and their remaining capacity."
+    },
+    "application_review_status": "source_verified",
+    "notes": "One of the largest retired-cell cohorts in the catalogue, and it sweeps pulse strength, length and state of charge rather than fixing a single diagnostic pulse.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25284387",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25284387",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.25284387",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.25284387",
+      "note": "Chemistry taken from the publisher's registered metadata for this DOI."
+    }
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "not_stated",
+    "paper": "",
+    "paper_status": "none_registered",
+    "data_origin": "not_assessed",
+    "id": "operando-eis-time-resolution",
+    "name": "Operando Electrochemical Impedance Spectroscopy for Time Resolution",
+    "category": "Electrochemical Characterisation",
+    "chemistry": "Multiple / mixed",
+    "chemistries": [],
+    "source": "Rebeca Fortes Martín and Sebastian Risse",
+    "scale": "Commercial Li-ion and lab-built Li-S coin cells, with simulated comparison cases",
+    "doi": "10.5281/zenodo.22750944",
+    "url": "https://zenodo.org/records/22750944",
+    "license": "CC BY-SA 4.0",
+    "tasks": [
+      "Other research",
+      "Health monitoring"
+    ],
+    "signals": [
+      "EIS",
+      "Impedance",
+      "Voltage"
+    ],
+    "description": "Processed impedance measured during operation on lithium-ion and lithium-sulfur coin cells, with distribution-of-relaxation-times analysis, drift correction and the scripts for each case.",
+    "research_tags": [
+      "Electrochemical characterisation",
+      "Emerging technology"
+    ],
+    "notes": "Pairs measured cells with synthetic and semi-synthetic cases, so drift-correction methods can be tested where the answer is known.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.22750944",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.5281/zenodo.22750944"
+  },
+  {
+    "source_type": "data_repository",
+    "access": "Unverified",
+    "access_status": "not_checked",
+    "license_source": "datacite_registered_metadata",
+    "doi_source": "derived_from_url",
+    "chemistry_review_status": "source_verified",
+    "paper": "",
+    "paper_status": "none_registered",
+    "data_origin": "not_assessed",
+    "id": "two-production-96s-pack-indicators",
+    "name": "Per-Cell Indicator Features for Two Production 96-Series NMC/Graphite Packs",
+    "category": "State Estimation & Health Monitoring",
+    "chemistry": "NMC",
+    "chemistries": [
+      "NMC"
+    ],
+    "source": "Pablo C. Encina et al.",
+    "scale": "2 production packs · 96 series cells each · 20 ageing tests",
+    "doi": "10.17632/z7sgbrjh53",
+    "url": "https://data.mendeley.com/datasets/z7sgbrjh53",
+    "license": "CC BY 4.0",
+    "tasks": [
+      "SOH estimation",
+      "Fault diagnosis",
+      "Health monitoring"
+    ],
+    "signals": [
+      "Voltage",
+      "Resistance",
+      "Charge-discharge curves",
+      "SOH"
+    ],
+    "description": "Normalised per-cell features from twenty ageing tests on two production packs, covering end-of-discharge voltage, DC internal resistance, differential-capacity features and a voltage-swing proxy, against an open-circuit-voltage health reference.",
+    "research_tags": [
+      "Battery diagnostics",
+      "Real-world data"
+    ],
+    "notes": "Ninety-six cells in series per pack with a per-cell health reference, which is what makes weak-cell detection testable rather than assumed.",
+    "license_evidence_url": "https://api.datacite.org/dois/10.17632/z7sgbrjh53",
+    "paper_evidence_url": "https://api.datacite.org/dois/10.17632/z7sgbrjh53",
+    "chemistry_verification": "source_verified",
+    "chemistry_evidence_url": "https://api.datacite.org/dois/10.17632/z7sgbrjh53",
+    "chemistry_evidence": {
+      "status": "source_verified",
+      "url": "https://api.datacite.org/dois/10.17632/z7sgbrjh53",
+      "note": "Chemistry taken from the publisher's registered metadata for this DOI."
+    }
   }
 ]

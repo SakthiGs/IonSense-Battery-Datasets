@@ -184,6 +184,11 @@
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/bit-77-cell-fixed-and-arbitrary-profiles/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/nmc-graphite-synthetic-diagnostic/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/flame-retardant-electrolyte-5v-lithium-metal/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/purdue-goali-18650-cooling-discharge/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/twentyforty-ehgv-two-electric-trucks/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/retired-lfp-pulse-informativeness/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/operando-eis-time-resolution/</loc></url>
+  <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/two-production-96s-pack-indicators/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/soh-estimation/</loc></url>
   <url><loc>https://sakthigs.github.io/IonSense-Battery-Datasets/research/rul-prediction/</loc></url>

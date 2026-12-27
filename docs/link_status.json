@@ -3,8 +3,9 @@
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
     "ok": 155,
-    "unverified": 23,
-    "broken": 4
+    "unverified": 28,
+    "broken": 4,
+    "total": 187
   },
   "unreachable_hosts": {
     "https://data.4tu.nl": "2026-12-27",
@@ -1532,6 +1533,51 @@
       "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27"
+    },
+    "purdue-goali-18650-cooling-discharge": {
+      "url": "https://doi.org/10.4231/dp5p-hp26",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "twentyforty-ehgv-two-electric-trucks": {
+      "url": "https://doi.org/10.6084/m9.figshare.35234818",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "retired-lfp-pulse-informativeness": {
+      "url": "https://zenodo.org/records/25284387",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "operando-eis-time-resolution": {
+      "url": "https://zenodo.org/records/22750944",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "two-production-96s-pack-indicators": {
+      "url": "https://data.mendeley.com/datasets/z7sgbrjh53",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
     }
   }
 }
