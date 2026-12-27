@@ -3,8 +3,9 @@
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
     "ok": 153,
-    "unverified": 19,
-    "broken": 5
+    "unverified": 24,
+    "broken": 5,
+    "total": 182
   },
   "unreachable_hosts": {
     "https://rdspace.uni-bayreuth.de": "2026-12-27",
@@ -1487,6 +1488,51 @@
       "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27"
+    },
+    "oxford-energy-trading-degradation": {
+      "url": "https://doi.org/10.5287/bodleian:gjpddzvp4",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "cameroon-tropical-cycling-ageing": {
+      "url": "https://data.mendeley.com/datasets/wdb9p2ztb2/1",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "bit-77-cell-fixed-and-arbitrary-profiles": {
+      "url": "https://data.mendeley.com/datasets/kw34hhw7xg/3",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "nmc-graphite-synthetic-diagnostic": {
+      "url": "https://data.mendeley.com/datasets/fyhw8rfh4z/1",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
+    },
+    "flame-retardant-electrolyte-5v-lithium-metal": {
+      "url": "https://data.mendeley.com/datasets/67f267mtcn/1",
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 0,
+      "checked": "2026-12-27",
+      "last_ok": null,
+      "reason": "not_checked_yet"
     }
   }
 }
