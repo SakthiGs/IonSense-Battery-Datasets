@@ -258,6 +258,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.35097/3x52mcanp9vqb658"
     },
+    "ev-cell-soc-sample-series": {
+      "date": "2026-02-09",
+      "source": "DataCite record for doi:10.17632/7dkmgbspfg",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/7dkmgbspfg"
+    },
     "ev-weld-quality-images": {
       "date": "2024-11-01",
       "source": "DataCite record for doi:10.5281/zenodo.14025629",
@@ -276,6 +282,12 @@
       "source": "DataCite record for doi:10.17632/kxsbr4x3j2",
       "kind": "Released",
       "url": "https://doi.org/10.17632/kxsbr4x3j2"
+    },
+    "fibre-optic-surface-temperature-three-formats": {
+      "date": "2026-09-15",
+      "source": "DataCite record for doi:10.17632/k86rymk5kn",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/k86rymk5kn"
     },
     "field-28-lfp": {
       "date": "2024-09-14",
@@ -421,6 +433,12 @@
       "source": "OSF project 2w4k3",
       "kind": "Project created"
     },
+    "local-lg-18650-udds-rpt-transfer": {
+      "date": "2026-06-03",
+      "source": "DataCite record for doi:10.5281/zenodo.20528073",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.20528073"
+    },
     "long-term-sweat-testing-data-for-second-life-batteries": {
       "date": "2025-04-07",
       "source": "figshare record 28732490 (version 1)",
@@ -541,6 +559,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.10117405"
     },
+    "nfm-sodium-ncm-lithium-degradation": {
+      "date": "2026-04-21",
+      "source": "DataCite record for doi:10.17632/4mztcdc4gt",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/4mztcdc4gt"
+    },
     "nmc-pouch-five-ageing-sets": {
       "date": "2026-04-02",
       "source": "DataCite record for doi:10.5281/zenodo.19387649",
@@ -586,6 +610,12 @@
       "source": "DataCite record for doi:10.17632/wykht8y7tg.1",
       "kind": "Released",
       "url": "https://doi.org/10.17632/wykht8y7tg.1"
+    },
+    "parallel-module-soh-cell-to-cell-variation": {
+      "date": "2026-04-21",
+      "source": "DataCite record for doi:10.17632/ssrgfmb8vw",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/ssrgfmb8vw"
     },
     "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling": {
       "date": "2024-04-12",
@@ -670,6 +700,12 @@
       "source": "DataCite record for doi:10.18154/rwth-2026-10225",
       "kind": "Released",
       "url": "https://doi.org/10.18154/rwth-2026-10225"
+    },
+    "samsung-20r-four-fast-charge-protocols": {
+      "date": "2026-09-06",
+      "source": "DataCite record for doi:10.17632/y328pbyvy4",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/y328pbyvy4"
     },
     "samsung-21700-50e-ageing-characterisation": {
       "date": "2026-09-01",
@@ -783,6 +819,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.20680738",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.20680738"
+    },
+    "swelling-under-mechanical-preload": {
+      "date": "2026-01-20",
+      "source": "DataCite record for doi:10.5281/zenodo.18315428",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.18315428"
     },
     "symmetric-bipolar-pulse-capacity-2026": {
       "date": "2026-03-22",
