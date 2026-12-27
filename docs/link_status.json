@@ -2,13 +2,13 @@
   "updated": "2026-12-27",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
-    "ok": 155,
-    "unverified": 28,
-    "broken": 4,
-    "total": 187
+    "ok": 158,
+    "unverified": 25,
+    "broken": 4
   },
   "unreachable_hosts": {
     "https://data.4tu.nl": "2026-12-27",
+    "https://dataverse.csuc.cat": "2026-12-27",
     "https://rdspace.uni-bayreuth.de": "2026-12-27",
     "https://wrap.warwick.ac.uk": "2026-12-27",
     "https://www.batteryarchive.org": "2026-12-27",
@@ -320,8 +320,10 @@
     },
     "li-ion-battery-pack-cycling-dataset-with-cc-cv-charging-and-wltp-constant-discharge-profiles": {
       "url": "https://dataverse.csuc.cat/dataset.xhtml?persistentId=doi:10.34810/data2395",
-      "status": "ok",
-      "http": 200,
+      "status": "unverified",
+      "reason": "host_unreachable",
+      "host": "https://dataverse.csuc.cat",
+      "http": null,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27"
@@ -386,7 +388,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54454-0#Sec19",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -435,7 +437,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54656-6#Sec14",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -535,11 +537,12 @@
     },
     "small-satellite-power-simulation-nasa": {
       "url": "https://data.nasa.gov/dataset/small-satellite-power-simulation",
-      "status": "ok",
-      "http": 200,
-      "consecutive_failures": 0,
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 1,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-27",
+      "reason": "no_response"
     },
     "accelerated-battery-life-testing-nasa": {
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
@@ -746,7 +749,7 @@
       "status": "unverified",
       "reason": "host_unreachable",
       "host": "https://data.4tu.nl",
-      "http": 502,
+      "http": null,
       "consecutive_failures": 2,
       "checked": "2026-12-27",
       "last_ok": "2026-12-26"
@@ -1266,7 +1269,7 @@
       "url": "https://zenodo.org/records/24680720",
       "status": "broken",
       "http": 410,
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "checked": "2026-12-27",
       "last_ok": null,
       "reason": "http_410"
@@ -1432,7 +1435,7 @@
       "url": "https://doi.org/10.17863/cam.129108",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "checked": "2026-12-27",
       "last_ok": "2026-12-27",
       "reason": "http_503"
@@ -1536,48 +1539,48 @@
     },
     "purdue-goali-18650-cooling-discharge": {
       "url": "https://doi.org/10.4231/dp5p-hp26",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27",
+      "redirects_to": "https://purr.purdue.edu/login?return=L3B1YmxpY2F0aW9ucy81MjUwLzE="
     },
     "twentyforty-ehgv-two-electric-trucks": {
       "url": "https://doi.org/10.6084/m9.figshare.35234818",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27",
+      "redirects_to": "https://figshare.com/articles/dataset/TwentyForty_Open_eHGV_Dataset_v1_1_two_battery-electric_trucks_in_UK_commercial_service/35234818"
     },
     "retired-lfp-pulse-informativeness": {
       "url": "https://zenodo.org/records/25284387",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27",
+      "redirects_to": "https://zenodo.org/records/25284388"
     },
     "operando-eis-time-resolution": {
       "url": "https://zenodo.org/records/22750944",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27",
+      "redirects_to": "https://zenodo.org/records/22750945"
     },
     "two-production-96s-pack-indicators": {
       "url": "https://data.mendeley.com/datasets/z7sgbrjh53",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27",
+      "redirects_to": "https://data.mendeley.com/datasets/z7sgbrjh53/1"
     }
   }
 }
