@@ -2,10 +2,9 @@
   "updated": "2026-12-27",
   "note": "Weekly automated check of each dataset's data link. 'unverified' means the link could not be confirmed either way: the site blocks automated checks, or its host did not answer us at all. 'broken' means the host answered and this link failed two checks in a row.",
   "summary": {
-    "ok": 148,
-    "unverified": 27,
-    "broken": 2,
-    "total": 177
+    "ok": 153,
+    "unverified": 19,
+    "broken": 5
   },
   "unreachable_hosts": {
     "https://rdspace.uni-bayreuth.de": "2026-12-27",
@@ -383,7 +382,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54454-0#Sec19",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -432,7 +431,7 @@
       "url": "https://www.nature.com/articles/s41467-024-54656-6#Sec14",
       "status": "broken",
       "http": 503,
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "checked": "2026-12-27",
       "last_ok": "2026-12-20",
       "reason": "http_503"
@@ -540,11 +539,12 @@
     },
     "accelerated-battery-life-testing-nasa": {
       "url": "https://data.nasa.gov/dataset/randomized-and-recommissioned-battery-dataset",
-      "status": "ok",
-      "http": 200,
-      "consecutive_failures": 0,
+      "status": "unverified",
+      "http": null,
+      "consecutive_failures": 1,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-27",
+      "reason": "no_response"
     },
     "magbridge-battery-v1": {
       "url": "https://zenodo.org/records/20260147",
@@ -740,18 +740,18 @@
     },
     "vito-ni-rich-18650-lifecycle-ageing": {
       "url": "https://data.4tu.nl/datasets/e19fe272-4f46-450c-9125-6545c4c1a98b",
-      "status": "unverified",
+      "status": "broken",
       "http": 502,
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "checked": "2026-12-27",
       "last_ok": "2026-12-26",
       "reason": "http_502"
     },
     "vito-module-driving-profile-ageing": {
       "url": "https://data.4tu.nl/datasets/3b2f7917-0448-4860-8ab9-579e8874429d",
-      "status": "unverified",
+      "status": "broken",
       "http": 502,
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "checked": "2026-12-27",
       "last_ok": "2026-12-26",
       "reason": "http_502"
@@ -1259,9 +1259,9 @@
     },
     "vanadium-flow-operando-deis": {
       "url": "https://zenodo.org/records/24680720",
-      "status": "unverified",
+      "status": "broken",
       "http": 410,
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "checked": "2026-12-27",
       "last_ok": null,
       "reason": "http_410"
@@ -1425,75 +1425,68 @@
     },
     "cambridge-stack-pressure-expansion": {
       "url": "https://doi.org/10.17863/cam.129108",
+      "status": "unverified",
+      "http": 503,
+      "consecutive_failures": 1,
+      "checked": "2026-12-27",
+      "last_ok": "2026-12-27",
+      "reason": "http_503"
+    },
+    "swelling-under-mechanical-preload": {
+      "url": "https://zenodo.org/records/18315429",
       "status": "ok",
       "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": "2026-12-27",
-      "redirects_to": "https://www.repository.cam.ac.uk/items/8af8e3b0-46df-4c4d-87bc-b11960595480"
-    },
-    "swelling-under-mechanical-preload": {
-      "url": "https://zenodo.org/records/18315429",
-      "status": "unverified",
-      "http": null,
-      "consecutive_failures": 0,
-      "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "samsung-20r-four-fast-charge-protocols": {
       "url": "https://data.mendeley.com/datasets/y328pbyvy4/3",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "local-lg-18650-udds-rpt-transfer": {
       "url": "https://zenodo.org/records/20528074",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "fibre-optic-surface-temperature-three-formats": {
       "url": "https://data.mendeley.com/datasets/k86rymk5kn/2",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "parallel-module-soh-cell-to-cell-variation": {
       "url": "https://data.mendeley.com/datasets/ssrgfmb8vw/2",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "nfm-sodium-ncm-lithium-degradation": {
       "url": "https://data.mendeley.com/datasets/4mztcdc4gt/1",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     },
     "ev-cell-soc-sample-series": {
       "url": "https://data.mendeley.com/datasets/7dkmgbspfg/1",
-      "status": "unverified",
-      "http": null,
+      "status": "ok",
+      "http": 200,
       "consecutive_failures": 0,
       "checked": "2026-12-27",
-      "last_ok": null,
-      "reason": "not_checked_yet"
+      "last_ok": "2026-12-27"
     }
   }
 }
