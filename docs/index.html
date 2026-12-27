@@ -365,7 +365,7 @@ mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;bor
 .rawcopy-panel li{margin:4px 0}
 @media (min-width:800px){.passport-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Table + coverage */
-.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
+.table-wrap{overflow-x:auto;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m)}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
 thead th{font-size:12.5px;font-weight:600;color:var(--muted);background:var(--sunken);white-space:nowrap;position:sticky;top:0}
@@ -445,8 +445,23 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .tag{border-radius:6px;padding:1px 7px;font-size:12px;line-height:1.5;background:var(--sunken);color:var(--ink-2)}
 .use-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .gap-panel{border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);padding:10px 12px;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
-.gap-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:8px 0}.gap-nav{color:var(--accent-ink);font-weight:650}.views button[data-view=gaps] span{display:inline}.views{flex-wrap:wrap}.gap-explorer{display:grid;gap:14px}.gap-hero{padding:18px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel)}.gap-hero h3{margin:0 0 6px;font-size:21px}.gap-hero p{margin:8px 0;line-height:1.55}.gap-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.gap-stats>div{background:var(--sunken);border-radius:var(--r-s);padding:10px;display:grid;gap:4px}.gap-stats strong{font-size:23px}.gap-stats span{font-size:12px;color:var(--muted)}.gap-explorer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gap-explorer-controls input,.gap-explorer-controls select{height:36px;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--panel);color:var(--ink);padding:0 10px;min-width:0;max-width:100%;font:inherit;font-size:13px}.gap-explorer-controls input{flex:1 1 270px}.gap-scope,.gap-explorer-status{margin:0;font-size:13px;color:var(--muted)}.gap-explorer-list{display:grid;gap:12px}.gap-paper{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:var(--r-m);overflow-wrap:anywhere;min-width:0}.gap-paper-head{padding-bottom:10px}.gap-paper-head h3{margin:0;font-size:16px}.gap-opportunity{border-top:1px solid var(--line);padding:12px 0;font-size:13.5px;line-height:1.55}.gap-opportunity-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gap-question{font-weight:600}.gap-opportunity p{margin:7px 0}.gap-contexts{margin:8px 0;color:var(--ink-2);font-size:12.5px}.gap-contexts summary{cursor:pointer;color:var(--accent-ink)}.gap-context{padding:7px 0;border-bottom:1px solid var(--line)}.gap-dataset-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}.gap-dataset-links .btn{height:auto;min-height:29px;white-space:normal;text-align:left;font-size:12px;padding:4px 8px;max-width:100%}.gap-pagination{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px}.gap-panel summary{cursor:pointer;font-weight:650;color:var(--accent-ink);line-height:1.55}.gap-label{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;white-space:nowrap}.gap-panel p{margin:6px 0;line-height:1.5}.gap-disclaimer{color:var(--muted);font-size:12px}.gap-basis{color:var(--ink-2)}.gap-list{padding-left:21px;margin:9px 0}.gap-list li{padding:6px 0}.gap-list li+li{border-top:1px solid var(--line)}
+.gap-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:8px 0}.gap-nav{color:var(--accent-ink);font-weight:650}.views button[data-view=gaps] span{display:inline}.views{flex-wrap:wrap}.gap-explorer{display:grid;gap:14px;min-width:0}
+.gap-explorer>*{min-width:0}
+/* A grid item defaults to min-width:auto, so the 920px coverage table widened the
+   whole Research Gaps view instead of scrolling inside its own wrapper. */
+.gap-heatmap>*{min-width:0}.gap-hero{padding:18px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel)}.gap-hero h3{margin:0 0 6px;font-size:21px}.gap-hero p{margin:8px 0;line-height:1.55}.gap-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}.gap-stats>div{background:var(--sunken);border-radius:var(--r-s);padding:10px;display:grid;gap:4px}.gap-stats strong{font-size:23px}.gap-stats span{font-size:12px;color:var(--muted)}.gap-explorer-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gap-explorer-controls input,.gap-explorer-controls select{height:36px;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--panel);color:var(--ink);padding:0 10px;min-width:0;max-width:100%;font:inherit;font-size:13px}.gap-explorer-controls input{flex:1 1 270px}.gap-scope,.gap-explorer-status{margin:0;font-size:13px;color:var(--muted)}.gap-explorer-list{display:grid;gap:12px}.gap-paper{border:1px solid var(--line);background:var(--panel);padding:15px;border-radius:var(--r-m);overflow-wrap:anywhere;min-width:0}.gap-paper-head{padding-bottom:10px}.gap-paper-head h3{margin:0;font-size:16px}.gap-opportunity{border-top:1px solid var(--line);padding:12px 0;font-size:13.5px;line-height:1.55}.gap-opportunity-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gap-question{font-weight:600}.gap-opportunity p{margin:7px 0}.gap-contexts{margin:8px 0;color:var(--ink-2);font-size:12.5px}.gap-contexts summary{cursor:pointer;color:var(--accent-ink)}.gap-context{padding:7px 0;border-bottom:1px solid var(--line)}.gap-dataset-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}.gap-dataset-links .btn{height:auto;min-height:29px;white-space:normal;text-align:left;font-size:12px;padding:4px 8px;max-width:100%}.gap-pagination{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px}.gap-panel summary{cursor:pointer;font-weight:650;color:var(--accent-ink);line-height:1.55}.gap-label{font-size:11px;font-weight:600;color:var(--muted);margin-left:5px;white-space:nowrap}.gap-panel p{margin:6px 0;line-height:1.5}.gap-disclaimer{color:var(--muted);font-size:12px}.gap-basis{color:var(--ink-2)}.gap-list{padding-left:21px;margin:9px 0}.gap-list li{padding:6px 0}.gap-list li+li{border-top:1px solid var(--line)}
 .gap-heatmap{padding:15px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--panel);display:grid;gap:10px;min-width:0}.gap-heat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.gap-heat-head h3{margin:0;font-size:17px}.gap-heat-head select{max-width:100%;font:inherit;font-size:13px;padding:7px;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-s)}.gap-heatmap p{margin:5px 0}.gap-heat-table{min-width:920px}.gap-heat-table .hc.z{cursor:pointer}.gap-heat-detail{background:var(--sunken);border-radius:var(--r-s);padding:10px 12px;font-size:13px;overflow-wrap:anywhere}.gap-heat-detail h4{margin:0 0 6px}.gap-heat-detail ul{margin:5px 0;padding-left:20px;max-height:230px;overflow:auto}.gap-heat-detail li{margin:4px 0}
+.unexamined .unex-count{font-size:13px;color:var(--muted)}
+.unex-list{display:grid;gap:8px}
+.unex-item{display:grid;gap:4px;padding:9px 11px;background:var(--sunken);border-radius:var(--r-s);font-size:13px;min-width:0}
+.unex-name{padding:0;font-size:13.5px;font-weight:650;text-align:left;overflow-wrap:anywhere}
+.unex-meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;align-items:center}
+.unex-cat{display:inline-flex;align-items:center;gap:6px}
+.unex-cat::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--cat);flex:none}
+.unex-flags{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px}
+.unex-flags span{border-radius:999px;padding:1px 8px;border:1px solid var(--line)}
+.unex-flags .on{color:var(--accent-ink);background:var(--accent-soft);border-color:transparent}
+.unex-flags .off{color:var(--muted)}
 .rgi-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.rgi-cell{border:1px solid var(--line);border-radius:5px;padding:5px 8px;font:inherit;color:var(--ink);font-weight:600;cursor:default}.gap-heat-table button.rgi-cell{cursor:pointer;min-width:32px}.rgi-candidate{background:color-mix(in srgb,#16856b 25%,var(--panel))}.rgi-verify{background:color-mix(in srgb,#9272d8 25%,var(--panel))}.rgi-mapped{background:color-mix(in srgb,#4388bf 20%,var(--panel))}.rgi-data{background:color-mix(in srgb,#dba13a 23%,var(--panel))}.rgi-unknown{background:var(--sunken)}.rgi-quadrant{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.rgi-box{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.rgi-box h4{margin:0}.rgi-box ul{max-height:160px;overflow:auto;padding-left:18px}.rgi-box .link-btn{text-align:left;white-space:normal}
 .gap-rank{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);font-size:13px;color:var(--ink-2)}.gap-rank summary{cursor:pointer;font-weight:600;color:var(--ink)}.gap-rank-number{color:var(--accent-ink);font-variant-numeric:tabular-nums}.gap-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.gap-rank-grid>div{display:grid;gap:4px}.gap-rank-grid progress{width:100%;height:8px;accent-color:var(--accent)}.gap-rank ul{padding-left:20px;margin:6px 0}
 .use-links a{color:var(--accent-ink);text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
@@ -2193,6 +2208,47 @@ function rgiAssess(records,rows,c,t,passports){
   const bestProposal=Math.max(0,...proposals.map(o=>o.rank.readiness));
   return {c,t,ds,papers,proposals,e1:e1.size,e2:e2.size,bestListed,bestProposal,classification,candidates,novelty:'not_assessed'};
 }
+/* The gap engine works forward from recorded studies, so a resource nobody has
+   published on produces nothing and stays invisible here. This panel reads the
+   other way: resources in the current selection with no study recorded against
+   them, readiest first. The study lists are a floor, not a citation record, so
+   this marks where to look rather than proven unworked data. */
+function unexaminedPanel(records){
+  const open=d=>{const x=data.find(y=>y.id===d.id);if(x)openDetail(x);};
+  const ready=d=>(d.license?1:0)+(d.doi?1:0)+((d.paper||'').trim()?1:0);
+  const none=records.filter(d=>!usesOf(d).length)
+    .map(d=>({d,score:ready(d)}))
+    .sort((a,b)=>b.score-a.score||(a.d.category||'').localeCompare(b.d.category||'')||a.d.name.localeCompare(b.d.name));
+  const box=h('section',{class:'gap-heatmap unexamined','aria-label':'Resources with no recorded study'});
+  if(!records.length) return box;
+  const full=none.filter(x=>x.score===3).length;
+  box.append(
+    h('div',{class:'gap-heat-head'},h('h3',{},'Resources with no recorded study'),
+      h('span',{class:'unex-count'},`${none.length} of ${records.length} selected`)),
+    h('p',{class:'gap-disclaimer'},'The study lists in this catalogue are a floor, not a complete citation record, so a resource with none recorded may still have been used. Treat these as the first places to look for unworked data, not as proof that nobody has worked on them. '+
+      `${full} carry a licence, a DOI and a paper, so they can be cited and reused as they stand.`));
+  if(!none.length){box.append(h('p',{},'Every selected resource has at least one recorded study.'));return box;}
+  const SHOW=18;
+  const listWrap=h('div',{class:'unex-list'});
+  let shown=SHOW;
+  const render=()=>{
+    listWrap.replaceChildren(...none.slice(0,shown).map(({d,score})=>h('div',{class:'unex-item'},
+      h('button',{type:'button',class:'link-btn unex-name',onclick:()=>open(d)},d.name),
+      h('div',{class:'unex-meta'},
+        h('span',{class:'unex-cat',style:`--cat:${catColour(d.category)}`},d.category||'Uncategorised'),
+        known(d.scale)?h('span',{},known(d.scale)):null),
+      h('div',{class:'unex-flags'},
+        h('span',{class:d.license?'on':'off'},d.license?'Licence':'No licence'),
+        h('span',{class:d.doi?'on':'off'},d.doi?'DOI':'No DOI'),
+        h('span',{class:(d.paper||'').trim()?'on':'off'},(d.paper||'').trim()?'Paper':'No paper'))
+    )));
+    if(shown<none.length) listWrap.append(h('button',{type:'button',class:'btn',onclick:()=>{shown=none.length;render();}},`Show the remaining ${none.length-shown}`));
+  };
+  render();
+  box.append(listWrap);
+  return box;
+}
+
 function evidenceIntelligenceMatrix(records,rows){
   const chems=[...new Set(data.flatMap(d=>chemOf(d)))].sort();
   const tasks=[...new Set(data.flatMap(d=>d.tasks||[]))].sort();
@@ -2283,6 +2339,7 @@ function researchGapsView(){
   const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size],['Novelty-screened papers',new Set(rows.filter(r=>noveltyOf(r.paper_key)).map(r=>r.paper_key)).size]];
   wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
     researchCoverageHeatmap(results,rows),
+    unexaminedPanel(results),
     evidenceIntelligenceMatrix(results,rows),
     h('div',{class:'gap-explorer-controls'},search,cat,level,rankSort,noveltySelect,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='reviewed';state.noveltyFilter='';noveltySelect.value='';state.gapSort='preparation';rankSort.value='preparation';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
     h('p',{class:'gap-scope'},'Dataset search and filters above also constrain this view. The opportunity search matches paper titles, authors, methods, questions and experiments. Counts are for the selected datasets.'),
