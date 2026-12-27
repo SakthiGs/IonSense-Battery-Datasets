@@ -73,3 +73,5 @@ jobs:
         run: python scripts/validate_research_directions.py
       - name: Validate research gap hypothesis coverage
         run: node scripts/validate_research_gaps.mjs
+      - name: Check the E3 novelty screens still meet their contract
+        run: python scripts/validate_novelty_screens.py

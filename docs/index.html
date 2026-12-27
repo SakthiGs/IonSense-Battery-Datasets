@@ -1580,7 +1580,7 @@ function renderActive() {
 function gapRows(records, uses, generate){
   return records.flatMap(d => (uses[d.id]?.papers || []).filter(p=>p&&p.title).flatMap(p=>{
     const g=generate(p,d);
-    return g.suggestions.map(s=>({paper_key:g.paper_key,paper_title:g.paper_title,authors:p.authors||'',year:p.year||null,venue:p.venue||'',dataset_id:d.id,dataset_name:d.name,chemistries:(d.chemistries||[d.chemistry]).filter(Boolean),evidence_level:g.evidence_level,category:s.category,question:s.question,experiment:s.experiment,basis:g.basis,review:g.review,verification:g.verification}));
+    return g.suggestions.map(s=>({paper_key:g.paper_key,paper_title:g.paper_title,authors:p.authors||'',year:p.year||null,venue:p.venue||'',dataset_id:d.id,dataset_name:d.name,chemistries:(d.chemistries||[d.chemistry]).filter(Boolean),evidence_level:g.evidence_level,novelty_screen:g.novelty_screen||null,category:s.category,question:s.question,experiment:s.experiment,basis:g.basis,review:g.review,verification:g.verification}));
   }));
 }
 function filterGapRows(rows, query, category, level){
@@ -2085,7 +2085,22 @@ const NOVELTY_SCREENINGS = {
 };
 const noveltyOf=key=>NOVELTY_SCREENINGS[key]||null;
 const noveltyLabel=key=>noveltyOf(key)?'Related work found — exact overlap unverified':'Not screened';
+/* An E3 screen says what was searched, how much was read and why each nearest paper
+   does not answer the question, so it is shown in full rather than summarised. */
+function screenPanelV2(sc){
+ const verdict={open:'no prior work found that answers it',partially_answered:'prior work answers part of it',answered:'already answered'}[sc.conclusion]||sc.conclusion;
+ return h('details',{class:'gap-rank'},
+  h('summary',{},'Novelty screen — '+verdict),
+  h('p',{},`Screened ${sc.screened_on} · ${sc.hits_examined} results examined · ${sc.databases.join('; ')}`),
+  h('p',{},h('strong',{},'Queries run:')),
+  h('ul',{},sc.queries.map(q=>h('li',{},h('code',{},q)))),
+  h('p',{},h('strong',{},'Closest prior work, and why each falls short:')),
+  h('ul',{},sc.closest_prior_work.map(w=>h('li',{},extLink(w.url,w.what||w.url,'link-btn'),' — ',w.why_not))),
+  h('p',{class:'gap-disclaimer'},h('strong',{},'What this screen cannot rule out: '),sc.limitations));
+}
 function noveltyPanel(key){
+ const v2=typeof screenV2Of==='function'?screenV2Of(key):null;
+ if(v2) return screenPanelV2(v2);
  const n=noveltyOf(key);
  return h('details',{class:'gap-rank'},h('summary',{},'Novelty verification — '+noveltyLabel(key)),n?[h('p',{},n.finding),h('p',{},'Screened: '+n.screened_on+' · '+n.scope),h('p',{},'Search query: '+n.query),h('ul',{},n.sources.map(([url,title,relation])=>h('li',{},extLink(http(url),title,'link-btn'),' — '+relation)))]:h('p',{},'No separate literature screening has been recorded for this proposal.'),h('p',{class:'gap-disclaimer'},'Next: inspect full methods, datasets, splits, baselines and outcomes; compare earlier and later work. Novelty is not established by absence of search results.'));
 }
@@ -2299,14 +2314,14 @@ function researchGapsView(){
   const categories=[...new Set(rows.map(r=>r.category))].sort();
   if(state.gapCategory&&!categories.includes(state.gapCategory))state.gapCategory='';
   const levels=[...new Set(rows.map(r=>r.evidence_level))].sort();
-  if(!['reviewed','','E0','E1','E2'].includes(state.gapLevel))state.gapLevel='reviewed';
+  if(!['reviewed','','E0','E1','E2','E3'].includes(state.gapLevel))state.gapLevel='reviewed';
   const wrap=h('section',{class:'gap-explorer','aria-label':'Research Gaps explorer'});
   const list=h('div',{class:'gap-explorer-list'});
   const status=h('p',{class:'gap-explorer-status','aria-live':'polite'});
   const count=h('span',{});
   const search=h('input',{type:'search',placeholder:'Search papers, tasks, methods, opportunities…','aria-label':'Search research opportunities',value:state.gapQuery||'',oninput:e=>{state.gapQuery=e.target.value;state.gapPage=1;draw();writeUrl();}});
   const cat=h('select',{'aria-label':'Filter opportunity category',onchange:e=>{state.gapCategory=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All opportunity categories'),categories.map(c=>h('option',{value:c,selected:c===state.gapCategory},c)));
-  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Source-reviewed directions (E1/E2)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
+  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Source-reviewed directions (E1/E2/E3)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2','E3'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
   const noveltySelect=h('select',{'aria-label':'Novelty screening status',onchange:e=>{state.noveltyFilter=e.target.value;state.gapPage=1;draw();}},h('option',{value:''},'All novelty screening statuses'),h('option',{value:'related_found',selected:state.noveltyFilter==='related_found'},'Related work found'),h('option',{value:'not_screened',selected:state.noveltyFilter==='not_screened'},'Not screened'));
   const rankSort=h('select',{'aria-label':'Sort research opportunities',onchange:e=>{state.gapSort=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'preparation',selected:state.gapSort==='preparation'},'Preparation score (highest first)'),h('option',{value:'recent',selected:state.gapSort==='recent'},'Publication year (newest first)'));
   const exportBtn=h('button',{type:'button',class:'btn',onclick:()=>{
@@ -2873,6 +2888,178 @@ function resultsSection(d) {
 
 /* RESEARCH_GAP_ENGINE_START */
 // Reviewed research directions; source-linked, not guaranteed novel.
+/* E3 — novelty screened.
+
+   E1 and E2 record where a question came from. Neither says anybody looked to see
+   whether it had already been answered, which is why an E2 direction still reads
+   "novelty not established". A screen earns E3 only if it is reproducible and says
+   what it could not rule out: at least two distinct queries against named sources,
+   a count of what was actually examined, the closest prior work found with a reason
+   each one does not answer the question, and a stated limitation.
+
+   A screen that concludes "answered" never produces E3. The question is closed, so
+   it is not a gap, and the direction stays at E2 carrying the work that closed it. */
+const NOVELTY_SCREEN_PROTOCOL = {
+  version: 2,
+  required: ['screened_on','databases','queries','hits_examined','closest_prior_work','conclusion','limitations'],
+  conclusions: ['open','partially_answered','answered']
+};
+const NOVELTY_SCREENS_V2 =
+{
+    "10.1038/s41560-019-0356-8": {
+      "screened_on": "2026-12-27",
+      "databases": [
+        "Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"
+      ],
+      "queries": [
+        "selective prediction rejection option battery early-cycle lifetime prediction error coverage",
+        "battery lifetime prediction abstention out-of-distribution unseen charging protocol reject"
+      ],
+      "hits_examined": 20,
+      "closest_prior_work": [
+        {
+          "url": "https://arxiv.org/pdf/1901.09192",
+          "what": "SelectiveNet: selective prediction with an integrated reject option, risk-coverage curves.",
+          "why_not": "General machine learning. It supplies the error-coverage machinery but is not applied to battery lifetime, and tests no protocol shift."
+        },
+        {
+          "url": "https://www.ippt.pan.pl/repository/open/o10962.pdf",
+          "what": "Protocol-held-out early-life prediction across heterogeneous ageing datasets with conformal uncertainty, four held-out folds and three seeds.",
+          "why_not": "Closest found. It establishes protocol-held-out evaluation with calibrated intervals, but reports intervals rather than a rejection rule, so no error-coverage curve at matched retained coverage is compared against a calibrated baseline."
+        },
+        {
+          "url": "https://arxiv.org/pdf/2204.12420v2.pdf",
+          "what": "Quantile regression forest giving calibrated prediction intervals for cycle life.",
+          "why_not": "Produces intervals, not an abstention decision, and does not evaluate what is gained by refusing to predict."
+        },
+        {
+          "url": "https://www.frontiersin.org/articles/10.3389/fenrg.2022.1058999",
+          "what": "Extensibility test of the feature-based linear model to other datasets.",
+          "why_not": "Documents extrapolation failure, which motivates rejection, but proposes and evaluates no rejection rule."
+        }
+      ],
+      "conclusion": "partially_answered",
+      "limitations": "Titles, abstracts and snippets only; no full-text comparison and no controlled-vocabulary search of Scopus or Web of Science. The protocol-held-out conformal work above should be read in full before any novelty claim, since it may already contain a rejection analysis not visible in the snippet."
+    },
+    "10.1038/s41467-020-15235-7": {
+      "screened_on": "2026-12-27",
+      "databases": [
+        "Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"
+      ],
+      "queries": [
+        "EIS frequency subset selection battery state of health equal acquisition time uncertainty calibration",
+        "optimal impedance frequency selection lithium-ion state of health unseen temperature calibration"
+      ],
+      "hits_examined": 20,
+      "closest_prior_work": [
+        {
+          "url": "https://arxiv.org/abs/2501.06112",
+          "what": "E-optimal experimental design that reduces the EIS frequency set while holding or improving the uncertainty of equivalent-circuit parameter estimates.",
+          "why_not": "Optimises for circuit-parameter uncertainty in a numerical case study, not for predictive health accuracy, and does not hold acquisition time equal across competing subsets or test unseen temperatures."
+        },
+        {
+          "url": "https://www.osti.gov/servlets/purl/1984842",
+          "what": "Exhaustive search for two optimal impedance frequencies for health, giving about 2% mean absolute error, noting impedance sensitivity to temperature, SOC, current and rest.",
+          "why_not": "Closest found on frequency subsets for health, but selects by accuracy alone, with no equal-acquisition-time budget and no calibration assessment on held-out temperatures."
+        },
+        {
+          "url": "https://www.nrel.gov/docs/fy23osti/82892.pdf",
+          "what": "Capacity prediction from impedance recorded under varying temperature and SOC, comparing featurisations and identifying key frequency ranges.",
+          "why_not": "Covers varying temperature and frequency importance but reports point accuracy; it does not fix measurement time or evaluate uncertainty calibration on unseen temperature conditions."
+        },
+        {
+          "url": "https://www.mdpi.com/2032-6653/17/2/88",
+          "what": "Iterative selection of frequency bands and key points to cut EIS measurement time substantially.",
+          "why_not": "Targets measurement time for diagnosis in general, without the paired accuracy-and-calibration comparison at matched time that the question asks for."
+        }
+      ],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets and abstracts only. Frequency-subset selection and varying-temperature health estimation are both well covered; what was not found is the two combined under an equal acquisition-time budget with calibration reported. Absence in this search is not absence in the literature."
+    },
+    "10.1038/s41467-022-29837-w": {
+      "screened_on": "2026-12-27",
+      "databases": [
+        "Web search over indexed scholarly sources, publisher pages and patent databases"
+      ],
+      "queries": [
+        "battery relaxation voltage shortened rest time capacity estimation sequential stopping rule",
+        "adaptive rest duration lithium-ion state of health calibrated error tolerance independent cells"
+      ],
+      "hits_examined": 20,
+      "closest_prior_work": [
+        {
+          "url": "https://eld.bl.uk/catalog/100171847870_0x000001",
+          "what": "Capacity estimation from a fixed 10-minute relaxation window using a dual Gaussian-process framework.",
+          "why_not": "Shortens relaxation to a fixed window chosen in advance. It does not decide per cell when enough relaxation has been observed, so there is no stopping policy to calibrate."
+        },
+        {
+          "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9651628",
+          "what": "Rest-point selection trading relaxation time against tolerated full-charge-capacity error, noting rest can be cut to a few minutes depending on tolerable error.",
+          "why_not": "An error-tolerance rule for choosing a rest point, but a design heuristic in a patent rather than a sequential policy calibrated on validation data and tested on independent cells and conditions."
+        },
+        {
+          "url": "https://eprints.whiterose.ac.uk/id/eprint/244498",
+          "what": "Two-year study of irregular rest periods across four cell types, finding recovery is governed less by rest duration than by prior electrochemical imbalance.",
+          "why_not": "Characterises what rest does to capacity rather than proposing a stopping rule, but it bears directly on whether a duration-based policy can work and should inform the design."
+        }
+      ],
+      "conclusion": "partially_answered",
+      "limitations": "Snippets only, and the search surfaced many patents whose claims are hard to compare with research evaluations. Fixed-window shortening is clearly established; a validation-calibrated sequential stopping policy with error control on independent cells was not found, but patent literature is poorly indexed by this route."
+    },
+    "10.1038/s41586-020-1994-5": {
+      "screened_on": "2026-12-27",
+      "databases": [
+        "Web search over indexed scholarly sources (arXiv, publisher sites, institutional repositories)"
+      ],
+      "queries": [
+        "closed-loop optimization fast charging protocol ranking budget early prediction confirmation",
+        "best arm identification battery charging protocol selection full lifetime validation channel budget"
+      ],
+      "hits_examined": 20,
+      "closest_prior_work": [
+        {
+          "url": "https://arxiv.org/pdf/2402.19090v2",
+          "what": "Best-arm identification under resource constraints, with successive halving and resource rationing where each pull consumes budget.",
+          "why_not": "Supplies exactly the budgeted-selection theory the question needs, but is generic bandit work with no battery experiment and no notion of confirming an uncertain ranking by running cells to end of life."
+        },
+        {
+          "url": "https://escholarship.org/content/qt117547r6/qt117547r6_noSplash_5559418521be7b1b864a46aa25b416b9.pdf",
+          "what": "The source study: 224 candidate protocols narrowed in 16 days against more than 500 days for exhaustive search, using early prediction inside Bayesian optimisation.",
+          "why_not": "Validates the chosen protocols after the search, rather than spending part of the budget mid-search on full-life confirmation of rankings the early-prediction model is least sure about."
+        }
+      ],
+      "conclusion": "open",
+      "limitations": "Snippets and abstracts only, across two queries. Budgeted best-arm identification and closed-loop protocol optimisation are each well established; no work was found that joins them by spending budget on targeted full-life confirmation of uncertain rankings. A null result from one web search is weak evidence of absence, and a Scopus or Web of Science search should be run before any novelty claim is made in print."
+    }
+  };
+const screenV2Of = key => NOVELTY_SCREENS_V2[key] || null;
+function screenIsSound(sc) {
+  if (!sc) return false;
+  const q = Array.isArray(sc.queries) ? sc.queries.filter(x => typeof x === 'string' && x.trim()) : [];
+  const db = Array.isArray(sc.databases) ? sc.databases.filter(x => typeof x === 'string' && x.trim()) : [];
+  const prior = Array.isArray(sc.closest_prior_work) ? sc.closest_prior_work : [];
+  return !!(q.length >= 2 && db.length >= 1
+    && Number.isInteger(sc.hits_examined) && sc.hits_examined > 0
+    && prior.length >= 1
+    && prior.every(w => w && /^https:\/\//.test(String(w.url || '')) && String(w.why_not || '').trim())
+    && NOVELTY_SCREEN_PROTOCOL.conclusions.includes(sc.conclusion)
+    && String(sc.limitations || '').trim() && String(sc.screened_on || '').trim());
+}
+/* A screen only ever lifts E2, and only when it leaves the question open. */
+function effectiveGapLevel(review, key) {
+  const base = review?.evidence_level || 'E0';
+  if (base !== 'E2') return base;
+  const sc = screenV2Of(key);
+  return screenIsSound(sc) && sc.conclusion !== 'answered' ? 'E3' : base;
+}
+function gapStatusFor(review, key) {
+  if (!review) return 'Candidate hypothesis — not a verified literature gap';
+  if (effectiveGapLevel(review, key) !== 'E3') return 'Source-supported research direction — novelty not established';
+  return screenV2Of(key).conclusion === 'open'
+    ? 'Novelty screened — no prior work found that answers this question'
+    : 'Novelty screened — prior work answers part of this question';
+}
+
 const REVIEWED_RESEARCH_GAPS = {
   "10.1038/s41560-019-0356-8": {
     "evidence_level": "E2",
@@ -5999,16 +6186,17 @@ function researchGapCandidates(p,d){
   if(review) suggestions.splice(0,suggestions.length,{category:review.category,question:review.question,experiment:review.experiment});
   return {
     paper_key:key,
-    paper_title:title,dataset_id:d.id,dataset_name:d.name,evidence_level:review?.evidence_level||'E0',
+    paper_title:title,dataset_id:d.id,dataset_name:d.name,evidence_level:effectiveGapLevel(review,key),
     review,
-    status:review?'Source-supported research direction — novelty not established':'Candidate hypothesis — not a verified literature gap',
+    novelty_screen:screenV2Of(key),
+    status:gapStatusFor(review,key),
     basis:{tasks,methods,reported_use:String(p.use||''),recorded_split:split,source_evidence:String(p.evidence||''),catalogue_signals:signalText,source_url:String(p.doi||'').trim()?'https://doi.org/'+String(p.doi).trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,''):String(p.url||p.open_access_url||''),catalogue_reviewed:p.reviewed===true},
     suggestions,
     verification:'Check the full paper and relevant later literature for experiments already performed. Confirm original data access, labels, cohort independence and feasibility. Absence from catalogue metadata is not evidence that the paper omitted an experiment.'
   };
 }
 /* RESEARCH_GAP_ENGINE_END */
-const gapEvidenceLabel=l=>({E0:'E0 · unreviewed idea',E1:'E1 · documented premise',E2:'E2 · paper analysis'}[l]||l);
+const gapEvidenceLabel=l=>({E0:'E0 · unreviewed idea',E1:'E1 · documented premise',E2:'E2 · paper analysis',E3:'E3 · novelty screened'}[l]||l);
 function gapReviewDetails(review){
  if(!review)return null;
  return h('div',{class:'gap-review'},h('p',{},h('strong',{},'Already investigated: '),review.already_done),h('p',{},h('strong',{},'Why this extension matters: '),review.rationale),h('p',{},h('strong',{},'Required data and checks: '),review.prerequisites),h('p',{},h('strong',{},'Success / failure criteria: '),review.success_criterion),h('details',{},h('summary',{},'Reviewed sources and scope'),h('p',{},'Review date: '+review.reviewed_on+' · '+review.review_scope),h('ul',{},review.sources.map(s=>h('li',{},extLink(http(s.url),s.locator,'link-btn'),h('p',{},s.finding))))),h('p',{class:'gap-disclaimer'},'Source support does not establish novelty, data availability, or experimental success. Check later work before proposing a new publication.'));
