@@ -462,6 +462,10 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .unex-flags span{border-radius:999px;padding:1px 8px;border:1px solid var(--line)}
 .unex-flags .on{color:var(--accent-ink);background:var(--accent-soft);border-color:transparent}
 .unex-flags .off{color:var(--muted)}
+.tool-group{margin-top:14px}
+.tool-group h4{margin:0 0 8px;font-size:14px}
+.tool-group .unex-item{margin-bottom:8px}
+.tool-group .unex-item p{margin:2px 0 4px;color:var(--ink-2)}
 .rgi-legend{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}.rgi-cell{border:1px solid var(--line);border-radius:5px;padding:5px 8px;font:inherit;color:var(--ink);font-weight:600;cursor:default}.gap-heat-table button.rgi-cell{cursor:pointer;min-width:32px}.rgi-candidate{background:color-mix(in srgb,#16856b 25%,var(--panel))}.rgi-verify{background:color-mix(in srgb,#9272d8 25%,var(--panel))}.rgi-mapped{background:color-mix(in srgb,#4388bf 20%,var(--panel))}.rgi-data{background:color-mix(in srgb,#dba13a 23%,var(--panel))}.rgi-unknown{background:var(--sunken)}.rgi-quadrant{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.rgi-box{padding:10px;border:1px solid var(--line);border-radius:8px;font-size:13px}.rgi-box h4{margin:0}.rgi-box ul{max-height:160px;overflow:auto;padding-left:18px}.rgi-box .link-btn{text-align:left;white-space:normal}
 .gap-rank{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);font-size:13px;color:var(--ink-2)}
 .rel-tag{display:inline-block;margin-right:6px;padding:0 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:11.5px;font-weight:600}.gap-rank summary{cursor:pointer;font-weight:600;color:var(--ink)}.gap-rank-number{color:var(--accent-ink);font-variant-numeric:tabular-nums}.gap-rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}.gap-rank-grid>div{display:grid;gap:4px}.gap-rank-grid progress{width:100%;height:8px;accent-color:var(--accent)}.gap-rank ul{padding-left:20px;margin:6px 0}
@@ -780,6 +784,7 @@ button.cmp-name:hover{color:var(--accent-ink);text-decoration:underline;text-und
             <button type="button" data-view="table" aria-pressed="false" aria-label="Table"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Table</span></button>
             <button type="button" data-view="coverage" aria-pressed="false" aria-label="Coverage"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="3.6" height="3.6" rx=".8" fill="currentColor"/><rect x="6.2" y="1.5" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="10.9" y="1.5" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".2"/><rect x="1.5" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="6.2" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor"/><rect x="10.9" y="6.2" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="1.5" y="10.9" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".2"/><rect x="6.2" y="10.9" width="3.6" height="3.6" rx=".8" fill="currentColor" opacity=".45"/><rect x="10.9" y="10.9" width="3.6" height="3.6" rx=".8" fill="currentColor"/></svg><span>Coverage</span></button>
             <button type="button" data-view="gaps" aria-pressed="false" aria-label="Research Gaps"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.5 10.5 4 4M7 4.7v4.6M4.7 7h4.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><span>Research Gaps</span></button>
+            <button type="button" data-view="tools" aria-pressed="false" aria-label="Tools"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.3 1.9a3.4 3.4 0 0 0-3.9 4.4L2 10.7l1.4 1.4 4.4-4.4a3.4 3.4 0 0 0 4.4-3.9L10.4 5.6 8.9 4.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Tools</span></button>
           </div>
         </div>
       </div>
@@ -2311,6 +2316,51 @@ function evidenceIntelligenceMatrix(records,rows){
 
 
 
+/* Code is indexed separately from data, and shown that way: a tool's claim to a
+   licence is only as good as the machine read behind it, so an unread repository
+   says so rather than showing a blank. */
+function toolsView(){
+  const doc = TOOLS || { tools: [] };
+  const list = doc.tools || [];
+  const wrap = h('section', { class: 'gap-explorer', 'aria-label': 'Battery software tools' });
+  const verified = list.filter(t => (t.repo_metadata || {}).status === 'verified').length;
+  wrap.append(h('div', { class: 'gap-hero' },
+    h('h3', {}, 'Tools that work on battery data'),
+    h('p', {}, 'Open-source software for simulating, processing and benchmarking battery data. '
+      + 'Code is indexed apart from the datasets because it carries none of what a deposit carries: no chemistry, no cells, no deposit DOI.'),
+    h('p', { class: 'gap-disclaimer' }, verified
+      ? `${verified} of ${list.length} have had their licence and language read from the GitHub API.`
+      : 'Licence and language are read from the GitHub API by a scheduled job and are blank until it has run. Nothing here is hand-entered.')));
+  if (!list.length) { wrap.append(h('p', { class: 'empty' }, 'No tools recorded.')); return wrap; }
+
+  const byKind = new Map();
+  for (const t of list) { if (!byKind.has(t.kind)) byKind.set(t.kind, []); byKind.get(t.kind).push(t); }
+  for (const [kind, items] of [...byKind].sort((a, b) => b[1].length - a[1].length)) {
+    const box = h('div', { class: 'tool-group' }, h('h4', {}, kind, h('span', { class: 'unex-count' }, ` ${items.length}`)));
+    for (const t of items) {
+      const md = t.repo_metadata || {};
+      const flags = h('div', { class: 'unex-flags' },
+        h('span', { class: md.license_spdx ? 'on' : 'off' }, md.license_spdx || 'Licence not read yet'),
+        md.language || t.language_stated ? h('span', { class: md.language ? 'on' : 'off' }, md.language || t.language_stated) : null,
+        md.pushed_at ? h('span', { class: 'off' }, 'pushed ' + md.pushed_at) : null,
+        md.archived ? h('span', { class: 'off' }, 'archived') : null);
+      const links = h('div', { class: 'unex-meta' },
+        extLink(t.repo, 'Repository', 'link-btn'),
+        t.paper ? extLink(t.paper, 'Paper', 'link-btn') : null);
+      const uses = (t.works_with || []).map(id => {
+        const d = data.find(x => x.id === id);
+        return d ? h('button', { type: 'button', class: 'link-btn', onclick: () => openDetail(d) }, d.name) : null;
+      }).filter(Boolean);
+      box.append(h('div', { class: 'unex-item' },
+        h('div', { class: 'unex-name' }, t.name),
+        h('p', {}, t.purpose), links, flags,
+        uses.length ? h('div', { class: 'unex-meta' }, h('span', {}, 'Works with:'), ...uses) : null));
+    }
+    wrap.append(box);
+  }
+  return wrap;
+}
+
 function researchGapsView(){
   const rows=gapRows(results,USES,researchGapCandidates);
   const allPapers=groupGapRows(rows);
@@ -2383,6 +2433,12 @@ function renderResults() {
     view.replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'Reading the evidence record\u2026'),
       h('p', {}, 'Research Gaps compares the readiness passports with the published studies.')));
   }
+  else if (state.view === 'tools' && !TOOLS) {
+    ensureTools().then(() => { if (state.view === 'tools') renderResults(); });
+    view.setAttribute('aria-busy', 'true');
+    view.replaceChildren(h('div', { class: 'empty' }, h('h3', {}, 'Reading the tool index\u2026')));
+  }
+  else if (state.view === 'tools') view.replaceChildren(toolsView());
   else if (state.view === 'gaps') view.replaceChildren(researchGapsView());
   else if (!n) view.replaceChildren(emptyState());
   else if (state.view === 'table') view.replaceChildren(tableView());
@@ -6894,7 +6950,7 @@ function readUrl() {
   if (p.has('knee') && FACET.task.options.includes('Knee onset')) state.sel.task.add('Knee onset');
   for (const k of Object.keys(state.mode)) if (p.get(k + 'Match') === 'all') state.mode[k] = 'all';
   if (['name', 'category', 'documented', 'newest'].includes(p.get('sort'))) state.sort = p.get('sort');
-  if (['cards', 'table', 'coverage', 'gaps'].includes(p.get('view'))) state.view = p.get('view');
+  if (['cards', 'table', 'coverage', 'gaps', 'tools'].includes(p.get('view'))) state.view = p.get('view');
   state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.has('gapevidence')?p.get('gapevidence'):'reviewed'; state.gapSort=p.get('gapsort')==='recent'?'recent':'preparation'; state.gapHeatMode=['datasets','papers','reviewed','qml'].includes(p.get('gapheat'))?p.get('gapheat'):'datasets'; state.gapPage=1;
   $('#sort').value = state.sort;
   const ids = (p.get('compare') || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -7045,6 +7101,17 @@ function track(name, params) {
   } catch (e) { /* analytics must never break the catalogue */ }
 }
 const trackable = v => String(v == null ? '' : v).slice(0, 100);
+
+let TOOLS = null, toolsPromise = null;
+/* Tools load on demand, like the evidence files: most visits never open the view. */
+function ensureTools() {
+  if (toolsPromise) return toolsPromise;
+  toolsPromise = fetch('./tools.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error('Tools not available: ' + r.status); return r.json(); })
+    .then(j => { TOOLS = j; })
+    .catch(err => { console.warn('Tool index could not be loaded.', err); TOOLS = { tools: [] }; });
+  return toolsPromise;
+}
 
 let EVIDENCE_READY = false, evidencePromise = null;
 function ensureEvidence() {

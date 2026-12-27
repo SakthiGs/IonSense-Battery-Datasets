@@ -10,6 +10,8 @@ on:
       - scripts/validate_datasets.py
       - scripts/validate_stated_counts.py
       - README.md
+      - docs/tools.json
+      - scripts/validate_tools.py
       - scripts/metadata_gap_baseline.json
       - .github/workflows/validate-datasets.yml
   pull_request:
@@ -21,6 +23,8 @@ on:
       - scripts/validate_datasets.py
       - scripts/validate_stated_counts.py
       - README.md
+      - docs/tools.json
+      - scripts/validate_tools.py
       - scripts/metadata_gap_baseline.json
   workflow_dispatch:
 
@@ -42,3 +46,5 @@ jobs:
         run: python scripts/validate_social_card.py
       - name: Check every stated catalogue size still matches
         run: python scripts/validate_stated_counts.py
+      - name: Check the tool contract
+        run: python scripts/validate_tools.py

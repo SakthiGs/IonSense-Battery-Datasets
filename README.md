@@ -164,6 +164,7 @@ These validators check **audit consistency only**; they are not substitutes for 
 - [`docs/phase2_file_evidence_2026-11-15.json`](docs/phase2_file_evidence_2026-11-15.json) — subsequent locally inspected source-copy evidence for NASA, OSF and MagBridge staging; publisher archive matching remains pending.
 - [`docs/phase2_all_resources.json`](docs/phase2_all_resources.json) — 177-resource Phase 2 audit tracking snapshot; missing checks remain explicitly unverified.
 - [`scripts/validate_phase2_all_resources.py`](scripts/validate_phase2_all_resources.py) — cross-check the 177-record register with the catalogue and recorded source/file evidence.
+- [`docs/tools.json`](docs/tools.json) — open-source software for working with battery data, indexed separately from the datasets. Licence, language and last-push are machine-read from the GitHub API by `scripts/fetch_tool_metadata.py`; the validator refuses a hand-entered licence.
 - [`research/novelty-screens-pending.json`](research/novelty-screens-pending.json) — novelty screens awaiting review. Not served: GitHub Pages publishes `docs/` only. Each is held to the same protocol 3 contract as a published screen; moving one into `NOVELTY_SCREENS_V2` promotes its direction from E2 to E3 on the site.
 - [`docs/readiness_passports.json`](docs/readiness_passports.json) — 177 resource passports (eight evidence-graded dimensions each; metadata-only initial assessment).
 - [`docs/READINESS_METHOD.md`](docs/READINESS_METHOD.md) — assessment rubric, limitations, verification protocol and maintenance rules.
