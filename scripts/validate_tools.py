@@ -41,9 +41,33 @@ for t in tools:
     if paper is not None and not re.match(r"^https://doi\.org/", str(paper)):
         bad("paper must be a https://doi.org/ link or null.")
 
-    for ds in t.get("works_with", []):
+    # A tool-dataset association is a claim about what the tool supports, so it may not
+    # rest on a shared programme or a guessed file format. It is recorded only where the
+    # tool's own documentation names the dataset, and the evidence must travel with it.
+    BASES = {"named_in_tool_docs"}
+    links = t.get("works_with", []) or []
+    for ds in links:
         if ds not in records:
             bad(f"claims to work with {ds!r}, which is not a catalogue record.")
+    if len(set(links)) != len(links):
+        bad("works_with repeats a record.")
+    ev = ("works_with_basis", "works_with_source", "works_with_checked_on", "works_with_note")
+    if links:
+        if t.get("works_with_basis") not in BASES:
+            bad(f"works_with needs works_with_basis, one of {sorted(BASES)}.")
+        src = str(t.get("works_with_source", ""))
+        if not src.startswith("https://"):
+            bad("works_with needs works_with_source, an https link to the documentation that "
+                "names the datasets.")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(t.get("works_with_checked_on", ""))):
+            bad("works_with needs works_with_checked_on as an ISO date.")
+        if len(str(t.get("works_with_note", "")).strip()) < 60:
+            bad("works_with needs works_with_note saying what the documentation names and how "
+                "it was matched to catalogue records.")
+    else:
+        for field in ev:
+            if field in t:
+                bad(f"carries {field} but claims no works_with associations.")
 
     # Licence must come from the machine, never from a person.
     for field in ("license", "licence", "license_spdx", "language"):
