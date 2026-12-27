@@ -48,14 +48,17 @@
     "nmc-graphite-synthetic-diagnostic": "2026-12-27",
     "nmc-pouch-five-ageing-sets": "2026-12-26",
     "offenburg-large-format-lfp-aging-2026": "2026-11-28",
+    "operando-eis-time-resolution": "2026-12-27",
     "oxford-energy-trading-degradation": "2026-12-27",
     "parallel-module-soh-cell-to-cell-variation": "2026-12-27",
     "printed-electrode-quality-images": "2026-12-06",
     "ptma-organic-cells": "2026-12-06",
+    "purdue-goali-18650-cooling-discharge": "2026-12-27",
     "pybamm-calibration-real-world-driving": "2026-12-26",
     "rapid-impedance-relaxation": "2026-12-06",
     "real-world-bess-lfp-clusters": "2026-12-26",
     "retired-battery-vision-screening": "2026-12-26",
+    "retired-lfp-pulse-informativeness": "2026-12-27",
     "reused-battery-deep-sorting": "2026-12-06",
     "samsung-20r-four-fast-charge-protocols": "2026-12-27",
     "samsung-21700-50e-ageing-characterisation": "2026-12-26",
@@ -71,6 +74,8 @@
     "swelling-under-mechanical-preload": "2026-12-27",
     "symmetric-bipolar-pulse-capacity-2026": "2026-11-28",
     "thermal-electrochemical-parameterisation": "2026-12-06",
+    "twentyforty-ehgv-two-electric-trucks": "2026-12-27",
+    "two-production-96s-pack-indicators": "2026-12-27",
     "two-self-describing-pack-datasets": "2026-12-26",
     "ubfc-nmc-static-dynamic-ageing": "2026-12-26",
     "vanadium-flow-operando-deis": "2026-12-26",
@@ -121,6 +126,14 @@
           "name": "Local LG 18650 NMC UDDS/RPT Dataset for Second-Life SOH Transfer"
         },
         {
+          "id": "purdue-goali-18650-cooling-discharge",
+          "name": "NSF GOALI Cycling Degradation of 18650 Cells: Discharge Rate and Cooling"
+        },
+        {
+          "id": "operando-eis-time-resolution",
+          "name": "Operando Electrochemical Impedance Spectroscopy for Time Resolution"
+        },
+        {
           "id": "oxford-energy-trading-degradation",
           "name": "Oxford Energy Trading Battery Degradation Dataset"
         },
@@ -129,8 +142,20 @@
           "name": "Parallel-Connected Battery Modules Across Module Health and Cell-to-Cell Variation"
         },
         {
+          "id": "two-production-96s-pack-indicators",
+          "name": "Per-Cell Indicator Features for Two Production 96-Series NMC/Graphite Packs"
+        },
+        {
+          "id": "retired-lfp-pulse-informativeness",
+          "name": "Pulse Excitation for Quantifying Capacity Loss in Retired LFP Batteries"
+        },
+        {
           "id": "fibre-optic-surface-temperature-three-formats",
           "name": "Spatially Resolved Surface Temperature in Three Cylindrical Cell Formats"
+        },
+        {
+          "id": "twentyforty-ehgv-two-electric-trucks",
+          "name": "TwentyForty Open eHGV Dataset: Two Battery-Electric Trucks in UK Service"
         }
       ]
     },
@@ -525,12 +550,12 @@
         {
           "datasets": [
             {
-              "id": "unibo-powertools-dataset",
-              "name": "UNIBO Powertools Dataset"
-            },
-            {
               "id": "randomized-battery-usage-data-set-nasa",
               "name": "Randomized Battery Usage Data Set (NASA)"
+            },
+            {
+              "id": "unibo-powertools-dataset",
+              "name": "UNIBO Powertools Dataset"
             }
           ],
           "title": "To Charge or to Sell? EV Pack Useful Life Estimation via LSTMs, CNNs, and Autoencoders",
@@ -835,20 +860,20 @@
         {
           "datasets": [
             {
-              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
-              "name": "HUST Battery Dataset (77 LFP cells)"
-            },
-            {
               "id": "data-driven-capacity-estimation-from-voltage-relaxation",
               "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
+            },
+            {
+              "id": "early-cycle-life",
+              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
             },
             {
-              "id": "early-cycle-life",
-              "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+              "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
+              "name": "HUST Battery Dataset (77 LFP cells)"
             }
           ],
           "title": "Battery health prognosis using Physics-informed neural network with Quantum Feature mapping",
@@ -859,20 +884,20 @@
         {
           "datasets": [
             {
-              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
-              "name": "XJTU Battery Degradation Dataset"
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
               "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
               "name": "HUST Battery Dataset (77 LFP cells)"
             },
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
-            },
-            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
+              "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
+              "name": "XJTU Battery Degradation Dataset"
             }
           ],
           "title": "Coupled Quantum Reservoir Features for Multi-Chemistry Battery State-of-Health Estimation",
@@ -887,12 +912,12 @@
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
             },
             {
-              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
-              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
-            },
-            {
               "id": "physics-informed-neural-network-for-lithium-ion-battery-degradation-modelling",
               "name": "XJTU Battery Degradation Dataset"
+            },
+            {
+              "id": "data-driven-capacity-estimation-from-voltage-relaxation",
+              "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
               "id": "real-time-personalized-health-status-prediction-via-deep-transfer-learning",
@@ -907,16 +932,16 @@
         {
           "datasets": [
             {
+              "id": "nasa-battery-data-set",
+              "name": "NASA Battery Data Set"
+            },
+            {
               "id": "calce-battery-data",
               "name": "CALCE Battery Data (University of Maryland)"
             },
             {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
-            },
-            {
-              "id": "nasa-battery-data-set",
-              "name": "NASA Battery Data Set"
             }
           ],
           "title": "Multi-dataset battery health prediction model for sustainable electric vehicle systems using quantum machine learning",
@@ -931,12 +956,12 @@
               "name": "Tongji (TJU) Battery Dataset: Voltage Relaxation"
             },
             {
-              "id": "calce-battery-data",
-              "name": "CALCE Battery Data (University of Maryland)"
-            },
-            {
               "id": "early-cycle-life",
               "name": "MIT–Stanford–TRI Battery Cycle Life Dataset (MATR)"
+            },
+            {
+              "id": "calce-battery-data",
+              "name": "CALCE Battery Data (University of Maryland)"
             }
           ],
           "title": "Quantum-Enhanced Recurrent Neural Networks via Variational Quantum Gating for Battery State of Health Prediction",
@@ -947,12 +972,12 @@
         {
           "datasets": [
             {
-              "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
-              "name": "Discovery Learning Predicts Battery Cycle Life from Minimal Experiments"
-            },
-            {
               "id": "tum-commercial-aging",
               "name": "Experimental Degradation Study of Commercial Li-Ion Cells"
+            },
+            {
+              "id": "discovery-learning-predicts-battery-cycle-life-from-minimal-experiments",
+              "name": "Discovery Learning Predicts Battery Cycle Life from Minimal Experiments"
             }
           ],
           "title": "Discovery Learning predicts battery cycle life from minimal experiments",
@@ -995,12 +1020,12 @@
         {
           "datasets": [
             {
-              "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
-              "name": "Second-Life Lithium-Ion Battery Aging Dataset Based on Grid Storage Cycling"
-            },
-            {
               "id": "lithium-ion-battery-aging-dataset-based-on-ev-real-driving-profiles",
               "name": "Lithium-Ion Battery Aging Dataset Based on EV Real-Driving Profiles"
+            },
+            {
+              "id": "second-life-lithium-ion-battery-aging-dataset-based-on-grid-storage-cycling",
+              "name": "Second-Life Lithium-Ion Battery Aging Dataset Based on Grid Storage Cycling"
             }
           ],
           "title": "Second-life lithium-ion battery aging dataset based on grid storage cycling",

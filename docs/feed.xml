@@ -80,6 +80,22 @@
     <summary type="text">Single-cell measurements under drive-cycle style dynamic loads, constant-current charging and rest, with sparse reference capacity and health labels, published as a target-domain benchmark for transferring models trained on public data.</summary>
   </entry>
   <entry>
+    <title>NSF GOALI Cycling Degradation of 18650 Cells: Discharge Rate and Cooling</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/purdue-goali-18650-cooling-discharge/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/purdue-goali-18650-cooling-discharge/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Lab Aging &amp; Degradation"/>
+    <summary type="text">A factorial study of how discharge protocol and cooling condition together affect ageing in 18650 cells, with cell surface and coolant temperature recorded and C/25 reference discharges before and after.</summary>
+  </entry>
+  <entry>
+    <title>Operando Electrochemical Impedance Spectroscopy for Time Resolution</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/operando-eis-time-resolution/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/operando-eis-time-resolution/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Electrochemical Characterisation"/>
+    <summary type="text">Processed impedance measured during operation on lithium-ion and lithium-sulfur coin cells, with distribution-of-relaxation-times analysis, drift correction and the scripts for each case.</summary>
+  </entry>
+  <entry>
     <title>Oxford Energy Trading Battery Degradation Dataset</title>
     <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/oxford-energy-trading-degradation/"/>
     <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/oxford-energy-trading-degradation/</id>
@@ -96,12 +112,36 @@
     <summary type="text">Module-level and cell-level characterisation for modules built from three parallel-connected cells, spanning a wide range of module health and of how much the cells inside each module differ from one another.</summary>
   </entry>
   <entry>
+    <title>Per-Cell Indicator Features for Two Production 96-Series NMC/Graphite Packs</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/two-production-96s-pack-indicators/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/two-production-96s-pack-indicators/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="State Estimation &amp; Health Monitoring"/>
+    <summary type="text">Normalised per-cell features from twenty ageing tests on two production packs, covering end-of-discharge voltage, DC internal resistance, differential-capacity features and a voltage-swing proxy, against an open-circuit-voltage health reference.</summary>
+  </entry>
+  <entry>
+    <title>Pulse Excitation for Quantifying Capacity Loss in Retired LFP Batteries</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/retired-lfp-pulse-informativeness/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/retired-lfp-pulse-informativeness/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Second-Life &amp; Recycling"/>
+    <summary type="text">Bipolar pulse responses across currents from half to two and a half C, durations from 30 ms to 5 s and charge levels from 5% to 90%, measured on 254 retired iron-phosphate cells of three capacities alongside reference capacity.</summary>
+  </entry>
+  <entry>
     <title>Spatially Resolved Surface Temperature in Three Cylindrical Cell Formats</title>
     <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/fibre-optic-surface-temperature-three-formats/"/>
     <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/fibre-optic-surface-temperature-three-formats/</id>
     <updated>2026-12-27T00:00:00Z</updated>
     <category term="Safety &amp; Failure"/>
     <summary type="text">Dense time-resolved surface temperature measured by distributed fibre-optic sensing across three cylindrical designs with different tab arrangements, cycled at several rates.</summary>
+  </entry>
+  <entry>
+    <title>TwentyForty Open eHGV Dataset: Two Battery-Electric Trucks in UK Service</title>
+    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/twentyforty-ehgv-two-electric-trucks/"/>
+    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/twentyforty-ehgv-two-electric-trucks/</id>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <category term="Field &amp; Real-World"/>
+    <summary type="text">Telematics and depot charging records from two electric heavy goods vehicles in commercial service, a tractor unit and a rigid, with driver and customer details removed.</summary>
   </entry>
   <entry>
     <title>A Parts-per-Million Scale Electrolyte Additive for Durable Aqueous Zinc Batteries</title>
@@ -446,45 +486,5 @@
     <updated>2026-12-06T00:00:00Z</updated>
     <category term="Self-Driving Laboratories"/>
     <summary type="text">Formation and cycling records from automated synthesis, electrode printing and robotic assembly.</summary>
-  </entry>
-  <entry>
-    <title>Industrial Dry Coating of NMC Electrodes</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/dry-coating-nmc-extrusion/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/dry-coating-nmc-extrusion/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Battery Manufacturing"/>
-    <summary type="text">Data for industrial dry coating by extrusion mixing, including impedance analysis for electrode tortuosity.</summary>
-  </entry>
-  <entry>
-    <title>KIT/Jülich Electrolyte Conductivity — 5,035 Experiments</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/kit-electrolyte-5035/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/kit-electrolyte-5035/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Materials Discovery"/>
-    <summary type="text">Measured conductivity of lithium-ion electrolyte formulations at various temperatures.</summary>
-  </entry>
-  <entry>
-    <title>LCO Pouch Cell Available Power Measurements</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lco-available-power-measurements/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/lco-available-power-measurements/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Charging &amp; Energy Management"/>
-    <summary type="text">Experimental dataset for available-power characterization of a lithium-ion pouch cell.</summary>
-  </entry>
-  <entry>
-    <title>MIT Autonomous Polymer Electrolyte Discovery</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mit-polymer-electrolyte-discovery/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/mit-polymer-electrolyte-discovery/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Self-Driving Laboratories"/>
-    <summary type="text">Experimental ionic conductivities of polycaprolactone formulations with varied salts, concentrations and temperatures.</summary>
-  </entry>
-  <entry>
-    <title>Printed Electrode Surface Quality Images</title>
-    <link href="https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/printed-electrode-quality-images/"/>
-    <id>https://sakthigs.github.io/IonSense-Battery-Datasets/datasets/printed-electrode-quality-images/</id>
-    <updated>2026-12-06T00:00:00Z</updated>
-    <category term="Battery Manufacturing"/>
-    <summary type="text">Optical images of screen-printed tin, zinc and titanium electrodes grouped by surface-quality class.</summary>
   </entry>
 </feed>
