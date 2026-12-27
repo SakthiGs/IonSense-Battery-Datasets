@@ -612,6 +612,12 @@
       "source": "GitHub repository shiyunliu-battery/battery-charging-data-of-on-road-electric-vehicles",
       "kind": "Repository created"
     },
+    "operando-eis-time-resolution": {
+      "date": "2026-09-14",
+      "source": "DataCite record for doi:10.5281/zenodo.22750944",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.22750944"
+    },
     "osf-battery-magnetometry-archive": {
       "date": "2020-02-27",
       "source": "OSF project cw8zv",
@@ -671,6 +677,12 @@
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.8348589"
     },
+    "purdue-goali-18650-cooling-discharge": {
+      "date": "2026-12-18",
+      "source": "DataCite record for doi:10.4231/dp5p-hp26",
+      "kind": "Released",
+      "url": "https://doi.org/10.4231/dp5p-hp26"
+    },
     "pybamm-calibration-real-world-driving": {
       "date": "2026-12-15",
       "source": "DataCite record for doi:10.5281/zenodo.25245943",
@@ -706,6 +718,12 @@
       "source": "DataCite record for doi:10.5281/zenodo.20054161",
       "kind": "Released",
       "url": "https://doi.org/10.5281/zenodo.20054161"
+    },
+    "retired-lfp-pulse-informativeness": {
+      "date": "2026-12-16",
+      "source": "DataCite record for doi:10.5281/zenodo.25284387",
+      "kind": "Released",
+      "url": "https://doi.org/10.5281/zenodo.25284387"
     },
     "retired-lithium-ion-batteries-dataset": {
       "date": "2024-12-27",
@@ -885,6 +903,18 @@
       "source": "DataCite record for doi:10.17632/4fx8cjprxm",
       "kind": "Released",
       "url": "https://doi.org/10.17632/4fx8cjprxm"
+    },
+    "twentyforty-ehgv-two-electric-trucks": {
+      "date": "2026-12-06",
+      "source": "DataCite record for doi:10.6084/m9.figshare.35234818",
+      "kind": "Released",
+      "url": "https://doi.org/10.6084/m9.figshare.35234818"
+    },
+    "two-production-96s-pack-indicators": {
+      "date": "2026-12-01",
+      "source": "DataCite record for doi:10.17632/z7sgbrjh53",
+      "kind": "Released",
+      "url": "https://doi.org/10.17632/z7sgbrjh53"
     },
     "two-self-describing-pack-datasets": {
       "date": "2026-12-15",
