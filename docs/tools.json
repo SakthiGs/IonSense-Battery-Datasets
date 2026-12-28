@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_on": "2026-12-27",
+  "generated_on": "2026-12-28",
   "scope_note": "Open-source software for working with battery data. Code is not a dataset: it has no chemistry, no cells and no DOI of the kind a deposit carries, so it is recorded separately rather than forced through the dataset schema. Licence, language and last-push are filled from the GitHub API by scripts/fetch_tool_metadata.py and are blank until that bot has run.",
   "evidence_note": "purpose and paper come from the tool's own publication. repo_metadata is machine-read from the GitHub API, never hand-entered. works_with is only recorded where the tool's own documentation names a dataset held here: a shared research programme, a shared institution or a plausible file format is not evidence of support. Most tools in this index support cycler file formats rather than named datasets, and the catalogue does not record a file format per dataset, so they carry no associations rather than guessed ones.",
   "tools": [
@@ -15,13 +15,13 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/pybamm-team/PyBaMM",
         "license_spdx": "BSD-3-Clause",
         "language": "Python",
-        "pushed_at": "2026-12-23",
+        "pushed_at": "2026-12-28",
         "archived": false,
-        "stars": 1769
+        "stars": 1770
       }
     },
     {
@@ -35,7 +35,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/pybop-team/PyBOP",
         "license_spdx": "BSD-3-Clause",
         "language": "Python",
@@ -55,7 +55,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/pybamm-team/pybamm-eis",
         "license_spdx": "MIT",
         "language": "Python",
@@ -75,7 +75,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/pybamm-team/liionpack",
         "license_spdx": "MIT",
         "language": "Python",
@@ -95,11 +95,11 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/ImperialCollegeLondon/PyProBE",
         "license_spdx": "BSD-3-Clause",
         "language": "Python",
-        "pushed_at": "2026-12-21",
+        "pushed_at": "2026-12-28",
         "archived": false,
         "stars": 59
       }
@@ -115,11 +115,11 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/jepegit/cellpy",
         "license_spdx": "MIT",
         "language": "Python",
-        "pushed_at": "2026-12-26",
+        "pushed_at": "2026-12-28",
         "archived": false,
         "stars": 114
       }
@@ -137,7 +137,7 @@
       ],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/TRI-AMDD/beep",
         "license_spdx": "Apache-2.0",
         "language": "Python",
@@ -174,7 +174,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "stale",
-        "last_error": "HTTPError on 2026-12-27"
+        "last_error": "HTTPError on 2026-12-28"
       }
     },
     {
@@ -188,7 +188,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/the-grey-group/navani",
         "license_spdx": "MIT",
         "language": "Jupyter Notebook",
@@ -208,7 +208,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/ROVI-org/battery-data-toolkit",
         "license_spdx": "Apache-2.0",
         "language": "Jupyter Notebook",
@@ -236,7 +236,7 @@
       ],
       "repo_metadata": {
         "status": "verified",
-        "checked_on": "2026-12-27",
+        "checked_on": "2026-12-28",
         "source": "https://api.github.com/repos/microsoft/BatteryML",
         "license_spdx": "MIT",
         "language": "Jupyter Notebook",
