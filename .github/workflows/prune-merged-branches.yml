@@ -1,0 +1,89 @@
+name: Prune merged branches
+
+# Branch deletion is irreversible enough to be worth a few guards, so this runs only
+# when someone presses the button, defaults to listing rather than deleting, refuses
+# the default branch outright, and skips anything with an open pull request.
+#
+# "Automatically delete head branches" handles everything merged from now on. This is
+# for a backlog that built up before that setting was turned on.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List what would be deleted without deleting it"
+        type: boolean
+        default: true
+      also:
+        description: "Extra branches to include, comma separated (for branches whose PR was closed rather than merged)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Work out which branches are safe to remove
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ALSO: ${{ inputs.also }}
+        run: |
+          set -euo pipefail
+          default_branch=$(gh api "repos/$REPO" --jq .default_branch)
+          echo "Default branch is $default_branch; it will never be deleted."
+
+          gh api --paginate "repos/$REPO/pulls?state=all&per_page=100" \
+            --jq '.[] | select(.head.repo.full_name == "'"$REPO"'") | [.head.ref, (.merged_at // "null"), .state] | @tsv' \
+            > prs.tsv
+
+          awk -F'\t' '$2 != "null" {print $1}' prs.tsv | sort -u > merged.txt
+          awk -F'\t' '$3 == "open"   {print $1}' prs.tsv | sort -u > open.txt
+          tr ',' '\n' <<< "$ALSO" | sed 's/[[:space:]]//g' | grep -v '^$' | sort -u > also.txt || true
+
+          gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' | sort -u > live.txt
+
+          # a branch qualifies if its PR merged, or the operator named it explicitly
+          cat merged.txt also.txt | sort -u > wanted.txt
+          comm -12 live.txt wanted.txt > candidates.txt
+
+          # never the default branch, never anything with a pull request still open
+          grep -vx "$default_branch" candidates.txt > t1.txt || true
+          comm -23 t1.txt open.txt > to_delete.txt || true
+
+          echo "Branches on the remote : $(wc -l < live.txt)"
+          echo "With a merged PR       : $(wc -l < merged.txt)"
+          echo "Named in 'also'        : $(wc -l < also.txt)"
+          echo "Skipped, PR still open : $(comm -12 t1.txt open.txt | wc -l)"
+          echo "Will be deleted        : $(wc -l < to_delete.txt)"
+          echo "---"
+          cat to_delete.txt
+
+      - name: Delete them
+        if: ${{ inputs.dry_run == false }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          failed=0
+          while read -r b; do
+            [ -z "$b" ] && continue
+            if gh api -X DELETE "repos/$REPO/git/refs/heads/$b" --silent 2>/dev/null; then
+              echo "deleted $b"
+            else
+              echo "could not delete $b (protected by a ruleset?)"
+              failed=$((failed+1))
+            fi
+          done < to_delete.txt
+          echo "---"
+          echo "Remaining branches: $(gh api --paginate "repos/$REPO/branches?per_page=100" --jq '.[].name' | wc -l)"
+          [ "$failed" -eq 0 ] || echo "::warning::$failed branch(es) could not be deleted"
+
+      - name: Say what a dry run did not do
+        if: ${{ inputs.dry_run == true }}
+        run: echo "::notice::Dry run - nothing was deleted. Run again with 'List what would be deleted' unticked."
