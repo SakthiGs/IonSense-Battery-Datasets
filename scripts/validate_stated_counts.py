@@ -94,7 +94,24 @@ else:
 # string-specific check did not cover. These are derived from the data every run.
 lic = sum(1 for d in records if d.get("license"))
 doi = sum(1 for d in records if d.get("doi"))
-paper = sum(1 for d in records if d.get("paper"))
+# The dashboard counts a linked publication only when it is distinct from the record's
+# own URL: three records point their paper link back at themselves, which is not a
+# publication a reader can follow. Counting the raw field instead gave 98 here against
+# the page's 95 -- the same catalogue contradicting itself in two places. This mirrors
+# paperOf() in docs/index.html, so the two cannot drift apart again.
+def _http(value):
+    text = str(value or "").strip()
+    return text if text.startswith(("http://", "https://")) else ""
+
+def _linked_publication(d):
+    # paperOf(): first usable http link, but only if it is not the record's own URL
+    link = _http(d.get("paper_url")) or _http(d.get("paper"))
+    if link and link != d.get("url"):
+        return True
+    # the page falls through to the source type even when paperOf() came back empty
+    return str(d.get("source_type") or "").startswith("publication")
+
+paper = sum(1 for d in records if _linked_publication(d))
 passports = len(json.loads((ROOT / "docs/readiness_passports.json").read_text(encoding="utf-8"))["passports"])
 gaps = sum(1 for d in records if not d.get("license"))
 checks = len(list((ROOT / "scripts").glob("validate_*.py"))) + 1  # + build_seo_pages --check

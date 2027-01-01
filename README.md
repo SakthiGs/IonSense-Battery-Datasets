@@ -16,7 +16,7 @@ with the evidence behind them — or recorded as absent. Nothing is inferred to 
 |---|---|
 | Licence recorded | **152 of 187**, each with the page it was read from |
 | DOI recorded | **151 of 187** |
-| Linked publication | **98 of 187** |
+| Linked publication | **95 of 187**, counting only a publication distinct from the record itself |
 | Data Readiness Passport | **187 of 187**, across eight dimensions |
 | Checked in CI | **15 validators**, which fail a merge that states a number the data does not support |
 
