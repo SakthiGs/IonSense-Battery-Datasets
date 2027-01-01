@@ -208,12 +208,12 @@ We welcome dataset suggestions, corrections to domain or chemistry labels, sourc
 
 If you use the **dashboard/catalogue** to discover, compare, or select research resources, cite the software and metadata catalogue:
 
-> Gunasekar, S. P., & Rangarajan, P. K. (2026). *IonSense: Battery Research Dataset Finder* (v1.1.0) [Software and metadata catalogue]. Zenodo. https://doi.org/10.5281/zenodo.24902449
+> Gunasekar, S. P. (2026). *IonSense: Battery Research Dataset Finder* (v1.1.0) [Software and metadata catalogue]. Zenodo. https://doi.org/10.5281/zenodo.24902449
 
 ```bibtex
 @misc{gunasekar2026ionsensedashboard,
   title        = {{IonSense}: Battery Research Dataset Finder},
-  author       = {Gunasekar, Sakthi Prabhu and Rangarajan, Prasanna Kumar},
+  author       = {Gunasekar, Sakthi Prabhu},
   year         = {2026},
   version      = {1.1.0},
   publisher    = {Zenodo},
