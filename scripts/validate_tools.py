@@ -80,11 +80,20 @@ for t in tools:
         if status not in {"verified", "stale", "not_github"}:
             bad(f"repo_metadata status {status!r} is not recognised.")
         if status == "verified":
-            for field in ("checked_on", "source", "language"):
+            for field in ("checked_on", "source"):
                 if not md.get(field):
                     bad(f"repo_metadata is verified but has no {field}.")
-            if not re.match(r"^https://api\.github\.com/", str(md.get("source", ""))):
-                bad("repo_metadata source is not a GitHub API URL.")
+            src = str(md.get("source", ""))
+            if not re.match(r"^https://(api\.github\.com/|gitlab\.com/api/v4/)", src):
+                bad("repo_metadata source is not a GitHub or GitLab API URL.")
+            # GitHub reports a language and an SPDX id; GitLab's project endpoint reports
+            # neither, so a verified record must carry a licence under whichever name its
+            # host uses, and only GitHub records are required to name a language.
+            if src.startswith("https://api.github.com/") and not md.get("language"):
+                bad("repo_metadata is verified from GitHub but has no language.")
+            if md.get("license_spdx") and md.get("license_name"):
+                bad("repo_metadata carries both license_spdx and license_name; "
+                    "record the identifier the host actually returned, not both.")
 
 if errors:
     print(f"Tools failed their contract ({len(tools)} tools):")
