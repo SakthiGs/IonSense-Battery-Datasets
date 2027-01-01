@@ -554,6 +554,8 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .tag{border-radius:6px;padding:1px 7px;font-size:12px;line-height:1.5;background:var(--sunken);color:var(--ink-2)}
 .use-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .gap-panel{border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);padding:10px 12px;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
+.gap-method{font-size:12px;color:var(--ink-2);margin:8px 0 0;line-height:1.55}
+.gap-fulltext{font-size:12px;margin:0 0 8px;padding:4px 9px;border-radius:999px;display:inline-block;border:1px solid var(--line);color:var(--ink-2);background:var(--panel)}.gap-fulltext[data-opened="true"]{border-color:var(--gap-line);color:var(--gap-ink);background:var(--gap-soft)}
 .gap-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:8px 0}.gap-nav{color:var(--accent-ink);font-weight:650}.views button[data-view=gaps] span{display:inline}.views{flex-wrap:wrap}.gap-explorer{display:grid;gap:14px;min-width:0}
 .gap-explorer>*{min-width:0}
 /* A grid item defaults to min-width:auto, so the 920px coverage table widened the
@@ -2534,6 +2536,10 @@ function toolsView(){
 function researchGapsView(){
   const rows=gapRows(results,USES,researchGapCandidates);
   const allPapers=groupGapRows(rows);
+  /* The E2 rung means the publication record was checked, not that the original was read:
+     107 of 127 review scopes say in words that the source was not fully reopened. Opening
+     the full text is therefore tracked as its own flag, not folded into the level. */
+  const fullTextCount=new Set(rows.filter(r=>r.review&&r.review.source_opened===true).map(r=>r.paper_key)).size;
   const categories=[...new Set(rows.map(r=>r.category))].sort();
   if(state.gapCategory&&!categories.includes(state.gapCategory))state.gapCategory='';
   /* Every suggestion carries its own opportunity label, so "category" holds 127 values for
@@ -2559,7 +2565,7 @@ function researchGapsView(){
   const cat=h('select',{'aria-label':'Filter opportunity category',onchange:e=>{state.gapCategory=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All opportunity categories'),categories.map(c=>h('option',{value:c,selected:c===state.gapCategory},c)));
   const taskSel=h('select',{'aria-label':'Filter research task',onchange:e=>{state.gapTask=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All research tasks'),taskList.map(t=>h('option',{value:t,selected:t===state.gapTask},t)));
   const chemSel=h('select',{'aria-label':'Filter cell chemistry',onchange:e=>{state.gapChem=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All chemistries'),chemList.map(c=>h('option',{value:c,selected:c===state.gapChem},c)));
-  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Source-reviewed directions (E1/E2/E3)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2','E3'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
+  const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Reviewed directions (E1/E2/E3)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2','E3'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
   const noveltySelect=h('select',{'aria-label':'Novelty screening status',onchange:e=>{state.noveltyFilter=e.target.value;state.gapPage=1;draw();}},h('option',{value:''},'All novelty screening statuses'),h('option',{value:'related_found',selected:state.noveltyFilter==='related_found'},'Related work found'),h('option',{value:'not_screened',selected:state.noveltyFilter==='not_screened'},'Not screened'));
   const rankSort=h('select',{'aria-label':'Sort research opportunities',onchange:e=>{state.gapSort=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'preparation',selected:state.gapSort==='preparation'},'Preparation score (highest first)'),h('option',{value:'recent',selected:state.gapSort==='recent'},'Publication year (newest first)'));
   const exportBtn=h('button',{type:'button',class:'btn',onclick:()=>{
@@ -2589,8 +2595,8 @@ function researchGapsView(){
     const pagination=h('div',{class:'gap-pagination'},h('button',{class:'btn',type:'button',disabled:state.gapPage<=1,onclick:()=>{state.gapPage--;draw();status.scrollIntoView({block:'nearest'});}},'Previous'),h('span',{},`Page ${state.gapPage} of ${maxPage}`),h('button',{class:'btn',type:'button',disabled:state.gapPage>=maxPage,onclick:()=>{state.gapPage++;draw();status.scrollIntoView({block:'nearest'});}},'Next'));
     list.replaceChildren(...(cards.length?[...cards,pagination]:[h('div',{class:'empty'},h('h3',{},'No matching research opportunities'),h('p',{},'Try another research search or category, clear dataset filters, or select All ideas and directions to include unreviewed E0 hypotheses.'))]));
   }
-  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Research tasks',taskList.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size],['Novelty-screened papers',new Set(rows.filter(r=>noveltyOf(r.paper_key)).map(r=>r.paper_key)).size]];
-  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E3 = checked against later literature; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
+  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Research tasks',taskList.length],['Papers with a written review',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size],['Original full text opened',fullTextCount],['Novelty-screened papers',new Set(rows.filter(r=>noveltyOf(r.paper_key)).map(r=>r.paper_key)).size]];
+  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},`Default: reviewed research directions. E0 = generated from keyword rules, nothing read; E1 = catalogue evidence and the publication identifier only; E2 = the publication record, abstract or excerpts checked; E3 = E2 plus a recorded novelty search. Opening the original full text is tracked separately: ${fullTextCount} of ${allPapers.length} entries did. Every card states its own review scope. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.`),h('p',{class:'gap-method'},'Written with AI assistance under single-curator direction: 27 regular expressions draft each question, a language model rewrites it from the sources that entry names, and no entry has been independently audited or peer reviewed. ',extLink('https://github.com/SakthiGs/IonSense-Battery-Datasets/blob/main/docs/curation/RESEARCH_GAP_METHOD.md','How these are produced','link-btn'))),
     researchCoverageHeatmap(results,rows),
     unexaminedPanel(results),
     evidenceIntelligenceMatrix(results,rows),
@@ -3370,7 +3376,7 @@ function effectiveGapLevel(review, key) {
 }
 function gapStatusFor(review, key) {
   if (!review) return 'Candidate hypothesis — not a verified literature gap';
-  if (effectiveGapLevel(review, key) !== 'E3') return 'Source-supported research direction — novelty not established';
+  if (effectiveGapLevel(review, key) !== 'E3') return 'Reviewed research direction — novelty not established';
   return screenV2Of(key).conclusion === 'open'
     ? 'Novelty screened — no prior work found that answers this question'
     : 'Novelty screened — prior work answers part of this question';
@@ -3379,6 +3385,7 @@ function gapStatusFor(review, key) {
 const REVIEWED_RESEARCH_GAPS = {
   "10.1038/s41560-019-0356-8": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original article and targeted follow-up literature; not an exhaustive novelty search.",
     "already_done": "Severson et al. evaluated early-cycle LFP/graphite lifetime prediction and early short/long-life classification, including cycle-index sensitivity. A 2022 follow-up already tested extrapolation to new chemistries and reported substantial errors. More recent work studies uncertainty and charging-protocol shift.",
@@ -3413,6 +3420,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-024-48779-z": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text sections and targeted subsequent work; proposed experiment is an IonSense inference, not the authors' own proposal.",
     "already_done": "The study evaluates 387 cells across four datasets, one- and two-target-cell learning, source-only transfer, and pairwise fine-tuning with the dynamics network frozen. The authors identify stronger transfer between chemically related datasets as a direction for further study. Later studies already investigate partial-charge and cross-chemistry transfer.",
@@ -3442,6 +3450,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "two points are enough": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v1 main text; later-literature search incomplete.",
     "already_done": "The preprint evaluates two-point features selected by Pearson correlation on six datasets spanning five chemistries, with distinct features for different data types and tasks. It includes independent training/test sets and comparisons against more elaborate features.",
@@ -3461,6 +3470,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "batteryml: an open-source platform for machine learning on battery degradation": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "ICLR 2024 paper, arXiv v5 full text; no systematic follow-up search.",
     "already_done": "BatteryML implements common data representation, standard/custom cell splits and conventional and neural baselines for RUL, SOH and SOC. The paper explicitly substitutes observed discharge capacity for RPT capacity where reference performance tests are unavailable.",
@@ -3480,6 +3490,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-020-15235-7": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original paper abstract and frequency-selection discussion; targeted later publisher abstracts. Full supplemental audit and systematic novelty search pending.",
     "already_done": "The 2020 study uses Gaussian process learning on impedance spectra and attributes predictive information to low frequencies, including selected 17.80 and 2.16 Hz points. Later papers already address partial-spectrum SOH inference and frequency selection robust to operating conditions.",
@@ -3509,6 +3520,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-022-29837-w": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text cycling and estimation sections; targeted later article summaries, not exhaustive.",
     "already_done": "The paper compares ElasticNet, XGBoost and SVR on post-charge relaxation statistics, examines alternative splits and duration, and applies transfer learning across commercial cell datasets. Original sampling intervals are 120 s or 30 s; the base model uses 30 minutes. Subsequent work already studies short relaxation and even 5-second capacity estimation.",
@@ -3538,6 +3550,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-024-52653-3": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original article discussion and methods; later databank-based studies checked at abstract/summary level.",
     "already_done": "The study compares regression models for predicting heat-release distributions from post-event mass measurements with zero/few calorimetry observations on held-out cell types. It identifies cases where mass is not informative, and explicitly limits applicability to similar cell chemistry, SOC and test conditions. The paper cautions against replacing actual safety measurements.",
@@ -3567,6 +3580,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41598-023-33018-0": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original abstract, reported results and application discussion available via indexed article text; full supplementary material and follow-up novelty review pending.",
     "already_done": "The hybrid Bayesian physics-informed model uses fleet-derived priors, cell-specific updates from full or partial discharges, and accounts for missing history and uncertainty using NASA data. The paper already proposes uncertainty-guided acquisition of new reference discharges.",
@@ -3591,6 +3605,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/en14041206": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text early-prediction and conclusion sections; targeted later knee-prediction article summaries.",
     "already_done": "Strange et al. define resistance elbows and onset, use retrospective labels and an RVM using 50 early cycles in leave-one-cell-out evaluation, and include model-imputed resistance for some cells. They report noisier elbow labels than capacity knees and explicitly leave more noise-tolerant prediction and cross-dataset relationships for future work. Later research already studies curvature-based capacity knee onset and cross-chemistry onset prediction.",
@@ -3620,6 +3635,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41586-020-1994-5": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract and indexed optimization methods; targeted follow-up abstracts; supplementary files not audited.",
     "already_done": "Attia et al. combined early lifetime prediction and Bayesian optimization to select promising protocols from 224 candidates in 16 days. The method already accounts for early prediction noise. Later hierarchical Bayesian protocol prediction, multiobjective optimization including knee capacity, and parallel acquisition methods also exist.",
@@ -3654,6 +3670,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/ac2704": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original author/institution abstract and subsequent full-text benchmark excerpts; original full text inaccessible in this session.",
     "already_done": "Attia, Severson and Witmer introduce a capacity-matrix representation and compare interpretable univariate and multivariate predictors with existing models on an established benchmark. A subsequent open benchmark study tests variance and discharge features on multiple external datasets and observes poor extrapolation and limited universality.",
@@ -3683,6 +3700,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1109/access.2024.3524321": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original abstract, indexed article text and author implementation README; later article full-text excerpts. Complete original ablation tables not independently retrieved.",
     "already_done": "SambaMixer uses Mamba state-space models with anchor resampling and time positional encoding on NASA discharge data. The authors report comparison metrics on several held-out batteries and describe filtered and unfiltered preprocessing. A 2026 follow-up already adds impedance fusion and tests an elevated-temperature battery.",
@@ -3712,6 +3730,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.apenergy.2021.118317": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher abstract, introduction, model and experimental-data excerpts; subsequent article abstracts; full results and supplements not audited.",
     "already_done": "EISGAN uses InfoGAN to learn latent impedance features without capacity labels and GPR to estimate capacity. Original experiments use commercial 45 mAh coin-cell spectra under different SOC, DC and relaxation states. Subsequent VAEGAN, semi-supervised CNN and DRT/co-training studies also exploit limited labels.",
@@ -3746,6 +3765,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1039/d2dd00067a": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract and indexed article text including ensemble roll-out; later publisher abstracts; full calibration tables and supplements not retrieved.",
     "already_done": "Rieger et al. demonstrate autoregressive early degradation-trajectory prediction with arbitrary observed prefixes, ensemble uncertainty, explainability and in/out-of-distribution evaluation. Later work integrates empirical fade models to improve uncertainty calibration under shift. Adding uncertainty or predicting full trajectories alone is therefore not a new contribution.",
@@ -3775,6 +3795,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/en18225865": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract and indexed architecture and ablation discussion; later publisher abstract; complete tables and code not audited.",
     "already_done": "The 2025 KAN-PINN combines a Kolmogorov–Arnold representation with a Verhulst-based degradation constraint and a composite objective incorporating data error, physical residual and smoothness. The authors already report architecture and regularization ablations. A subsequent PIKAN study evaluates SOH and RUL under different fast-charging protocols.",
@@ -3799,6 +3820,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/su16156316": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract, indexed transfer results and conclusion; targeted later paper summaries; full code and split construction not inspected.",
     "already_done": "The authors optimize LSTM hidden units and training epochs with Harris hawk optimization, transfer the model between battery datasets, and compare a target-only training strategy using the initial 30% of CALCE data. They explicitly identify charging-protocol and chemistry transfer as future work. Later studies already investigate cross-chemistry SOH and few-shot LSTM adaptation with other search methods.",
@@ -3828,6 +3850,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/electronics13163244": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract and indexed multi-stage results; targeted later original article summaries; complete implementation not inspected.",
     "already_done": "The 2024 paper introduces a mixed-attention U-Net and a multi-stage degradation division strategy based on geometric knee points. The authors compare staged and non-staged versions in Tables 3 and 4. Subsequent papers already propose online knee identification and transferable degradation diagnosis.",
@@ -3857,6 +3880,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/app15179452": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract and indexed performance claims; later benchmark abstract and cross-domain comparison; exact anomaly label construction and complete split not verified.",
     "already_done": "The original paper combines a variational quantum neural network with Isolation Forest and reports ROC-AUC of 0.9820 versus a classical Isolation Forest comparison. Later open battery anomaly detection benchmarks cover a broad collection of classical statistical and machine-learning detectors. Matched classical/quantum anomaly comparisons are also studied in other domains.",
@@ -3886,6 +3910,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s44172-024-00304-2": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher/PMC article excerpts, results and explicit diagnostic limitation; targeted related article summary.",
     "already_done": "Lanubile et al. develop five physics-guided health indicators computed from operating signals, examine partial-data availability and evaluate single-source-cell and leave-one-cell-out scenarios on five cells. The paper explicitly notes that power autocorrelation cannot be directly used as an indicator during unconstrained real driving, although it may be useful during a periodic diagnostic. The study is based on laboratory cycling using driving profiles, not an independently monitored fleet.",
@@ -3915,6 +3940,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41597-024-03831-x": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text Usage Notes and Technical Validation excerpts, repository metadata and a related newer dataset description. Raw logs and subsequent modelling literature not systematically audited.",
     "already_done": "The dataset documents raw logs, diagnostic results and plausibility checks. The authors warn that periodic check-ups contribute cycling exposure to nominal calendar-aging cells, that actual current histories differ from nominal rates, and that published SOC/OCV estimates are inaccurate for aged cells under load and unsuitable as direct SOC validation references.",
@@ -3944,6 +3970,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s44172-023-00153-5": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original article indexed results and explicit future-work discussion; related article abstracts. Full original methods and raw data not independently audited.",
     "already_done": "The authors compare parallel strings with thermal gradients and identify convergent and divergent current/aging behaviour linked to cathode impedance growth. They explicitly suggest realistic loading, alternative cooling strategies and other cathode chemistries for future investigation. A later fast-charging study already investigates thermal gradients in parallel cells and reports convergence and cathode degradation.",
@@ -3973,6 +4000,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-023-38895-7": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text Discussion, Table 2 and Fig. 7 plus subsequent related article summary. Digital-twin files and physical degradation-mode labels not verified.",
     "already_done": "The original work compares voltage-versus-capacity and voltage-versus-time diagnosis using synthetic degradation responses driven by clear-sky and measured cloudy irradiance. The Discussion reports greater errors for time-based features under duty-cycle shifts and difficulty estimating a small degradation mode when another mode is large. Later work already examines two years of observed irradiance using synthetic battery responses.",
@@ -4002,6 +4030,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-024-54656-6": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original indexed experimental setup and discussion excerpt, related Nature Energy commentary and subsequent virtual-sensor article summary. Publisher full-text access blocked; complete source maps not inspected.",
     "already_done": "The authors use operando diffraction to examine a commercial cell equipped with an internal optical temperature sensor and reference electrode, comparing local graphite lithiation behaviour. They identify local sensor-induced perturbations and propose modelling the effect of geometry to reduce those perturbations. A later virtual reference-electrode study offers a different measurement approach.",
@@ -4031,6 +4060,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41560-024-01675-8": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher indexed methods/results and later correction; targeted related aging study abstracts. Complete supplement and raw cycling records not independently audited.",
     "already_done": "The authors compare 47 dynamic discharge profiles on 92 commercial cells over two years, showing that matched average-current and voltage-window cycling can yield different lifetimes. They already study feature importance and low-frequency current pulses. Later work on realistic versus constant-power aging and temporal path dependence addresses related questions. A 2026 correction changes a mileage statement from miles to kilometers.",
@@ -4065,6 +4095,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41597-024-03859-z": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text Technical Validation and Usage Notes; related aging dataset documentation. No raw-data audit or systematic novelty search.",
     "already_done": "The two-stage experimental-design study provides 279 cells under 93 conditions and explicitly documents tester malfunctions, missing logs, test pauses, and other irregularities. It recommends excluding technically corrupted records unless studying robustness. Related aging datasets also document diagnostic-related stress and plausibility checks.",
@@ -4089,6 +4120,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-025-67565-z": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text Results and Discussion, Methods and related hysteresis literature; reproduction files not independently executed.",
     "already_done": "The authors compare mechanistic priors, correction and compensation residual learners across three dynamic-aging datasets and examine reduced sampling and unseen operating profiles. They explicitly state that validation was performed separately within the datasets and identify cross-material application, particularly LFP hysteresis and flat OCV, as future work.",
@@ -4113,6 +4145,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s44172-025-00409-2": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher abstract and indexed validation/model descriptions, plus related statistical fault-monitoring literature. Complete threshold logic, raw files and supplemental tests not independently audited.",
     "already_done": "The method combines a lumped thermal model and neural network, uses eight temperature sensors from a larger installed set and detects several recorded cooling and sensor faults. Statistical residual monitoring, control charts and other model-constrained pack fault detection methods already exist.",
@@ -4142,6 +4175,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s44172-024-00221-4": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original indexed model description and validation conditions; related temperature-aware and empirical hysteresis studies. Full parameter estimation and raw loops not audited.",
     "already_done": "The paper introduces a probability-distributed equivalent circuit motivated by physical hysteresis behaviour and validates using a cylindrical LFP cell. Existing research includes Preisach, temperature-dependent hysteresis models and minor-loop-aware SOC estimation.",
@@ -4171,6 +4205,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "accurate battery lifetime prediction across diverse aging conditions with deep learning": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv abstract and peer-reviewed 2025 journal version's indexed methods and reference-cell analysis; related 2026 study. Code and complete benchmark files not independently audited.",
     "already_done": "BatLiNet combines inter-cell and individual-cell learning and already compares transfer across chemistries and reference-cell choices. The peer-reviewed journal version explicitly examines reference selection. Later retrieval-augmented battery lifetime work also leverages historical examples.",
@@ -4200,6 +4235,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.dib.2022.107995": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text data description, Table 3 and experimental methods; targeted related study and newer dataset summaries. No raw-data audit.",
     "already_done": "Pozzato et al. describe a controlled UDDS-based aging campaign on ten NMC/graphite-silicon cells at 23 °C, using four charge rates and periodic capacity, HPPC and EIS tests. Table 3 documents unequal follow-up; W3 was removed following unusually high impedance and W7 following inconsistent impedance measurements. Later domain-guided SOH work uses five cells from this cohort.",
@@ -4229,6 +4265,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "second-life lithium-ion battery aging dataset based on grid storage cycling": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original indexed Data in Brief descriptions including first-life variation and diagnostic conditions; PMC full-text open blocked during this review. Targeted later data and research articles.",
     "already_done": "The dataset follows six previously aged cells through grid-storage cycling with varying temperature and periodic diagnostics. First-life charge rates and retirement capacities differ. A 2026 study already uses a first-life historical degradation vector to guide second-life SOH prediction on this data. A separate 2025 dataset follows 18 cells through controlled first-life and second-life exposure; another long-term dataset has no first-life records.",
@@ -4263,6 +4300,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1039/d2ee01676a": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original indexed publisher text including Fig. 1 input definition and Fig. 5 sensitivity analysis; direct publisher page inaccessible. Targeted related abstracts; full methods, supplement and implementation not reproduced.",
     "already_done": "The original transfer framework predicts capacity and RUL for unseen discharge protocols using recent partial-charge observations and differences relative to cycle 10. Fig. 5 already varies input-cycle count and sampling rate, and the paper reports cross-chemistry feasibility. Later partial-charge life prediction and zero-shot adaptation are also studied.",
@@ -4292,6 +4330,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.xcrp.2024.102258": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published article abstract and institutional publication record; targeted related workshop abstract and public implementation description. Original full text and exact fault thresholds not audited.",
     "already_done": "The published Gaussian-process field study separates operating-point-dependent resistance from time-dependent resistance using data from 28 warranty-returned LFP systems, each comprising eight cells. It already develops online monitoring and fault analysis. The associated workshop study describes recursive spatiotemporal Gaussian-process methods.",
@@ -4321,6 +4360,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.etran.2025.100518": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract through publisher index and TUM institutional record; related dataset documentation and accelerated-aging study summary. Full paper and raw records not audited.",
     "already_done": "Schreiber et al. contrast common laboratory stress conditions with load spectra from seven production EVs over more than 72,000 km. They report generally shallower cycling and lower average currents and temperatures in the field. Related work already compares synthetic constant-power loads with dynamic driving spectra at different stress levels.",
@@ -4350,6 +4390,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1145/3711896.3737372": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v1 HTML Sections 4.1–4.6 and later censor-aware evaluation article; final conference version and raw archive not independently audited.",
     "already_done": "BatteryLife benchmarks CyclePatch and other architectures, different observation lengths, unseen conditions and transfer among battery domains. Its preprint excludes cells ending more than 2.5 percentage points above the target SOH and extrapolates near-threshold unfinished tests. CALB uses a different endpoint from other datasets. Later work already addresses censor-aware evaluation for online RUL.",
@@ -4374,6 +4415,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "evbattery: a large-scale electric vehicle dataset for battery health and capacity estimation": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv abstract and indexed author manuscript transcription Sections 3–5; later peer-reviewed fault detection article abstract. Original PDF and data files not audited.",
     "already_done": "EVBattery supplies vehicle-level anomaly labels and sparse snippet-level capacity labels. Section 5 uses DyAD and aggregates high reconstruction errors into a vehicle score; the authors explicitly distinguish vehicle-level classification from timestamp-level fault labels. Later realistic EV fault detection also uses large observational charging datasets.",
@@ -4403,6 +4445,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41524-024-01286-7": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published article PDF, p. 8 and p. 14 (visually checked); public model-weight record and related sodium transfer paper. Proprietary training data and model checkpoints not audited.",
     "already_done": "ARCANA uses public and proprietary pretraining streams, evaluates adaptation to unseen coin cells and fine-tunes on sodium-ion cells. The article reports different uncertainty behaviour for the two training streams. Public pretrained weights and code are identified; lithium-to-sodium transfer is also the subject of later research.",
@@ -4432,6 +4475,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s42256-021-00312-3": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract and original preprint PDF supplement, Tables 15–17 (p. 29 visually checked); later trustworthy SOH review. Code and published final supplementary version not audited.",
     "already_done": "Roman et al. construct a feature-engineering and selection pipeline with calibrated uncertainty for SOH across multiple cohorts. The preprint uses separate training, calibration and test cells: the TRI cohort has ten calibration cells while Oxford has one. The later literature already emphasizes calibration, grouped dependence and domain mismatch.",
@@ -4461,6 +4505,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/en11051031": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original HTML Conclusions and degradation discussion; related sample-size article abstract. Original raw records and external validation cohorts not audited.",
     "already_done": "Devie et al. screen 51 same-batch cells and age 15 under controlled cycling, finding no correlation between initial measured variability and subsequent degradation rate in this sample. Incremental capacity analysis suggests similar degradation modes progressing at different rates. Subsequent research examines the sample sizes needed to characterize cell-to-cell variability.",
@@ -4485,6 +4530,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41560-024-01620-9": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published article indexed text on field capacity tests and current-offset estimation; original repository metadata and related dissertation abstract. Full publisher HTML was inaccessible and raw records not audited.",
     "already_done": "Figgener et al. estimate usable capacity from operational measurements of 21 home storage systems, validating against periodic field capacity tests. They explicitly distinguish usable capacity from cell-level health and report a systematic difference between field-test values and estimated trends in the LFP system group. The method already accounts for current measurement offset.",
@@ -4514,6 +4560,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-024-54454-0": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher and PMC indexed abstract and latent-space scaling method; public repository description and later PulseBat preprint abstract. Full article access blocked; code and raw records not audited.",
     "already_done": "The study develops generative augmentation for SOH of retired cells under varying retirement SOC, using pulse observations across multiple cell designs and chemistries. The indexed scaling method uses source and target SOC-distribution means and prior knowledge of retirement conditions. Later PulseBat work expands the range of pulse measurements and diagnostic tasks.",
@@ -4543,6 +4590,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1002/batt.202000160": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full HTML Results, Discussion and Conclusions; targeted subsequent articles on coupled aging and degradation path prediction. No data downloads or model reproduction.",
     "already_done": "Raj et al. compare four NCA/graphite aging groups with equal calendar-to-cycle exposure ratios but differing scheduling and cycling rates. They observe more pronounced path dependence at C/2 than C/4 and investigate capacity, resistance and electrode-sensitive diagnostic features. Subsequent research already models coupled calendar/cycle aging and predicts degradation paths under dynamic sequences.",
@@ -4572,6 +4620,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/abae37": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original indexed abstract and figure-caption text; Sandia institutional summary and follow-up temperature-dependent characterization article. Full original HTML unavailable; raw data not audited.",
     "already_done": "Preger et al. compare LFP, NCA and NMC commercial cells across cycling conditions, reporting capacity retention, cumulative discharge energy and round-trip efficiency. The original figure caption explicitly notes extrapolation of equivalent full cycles for cells not yet at the 80% capacity threshold. Later Sandia characterization examines temperature-dependent mechanisms in NMC and NCA cells.",
@@ -4601,6 +4650,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41597-023-02180-5": {
     "evidence_level": "E1",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original full-text Methods, Table 2, Data Records and Technical Validation; targeted 2026 cell-held-out and multi-constraint EOL studies. No raw-data audit.",
     "already_done": "The eVTOL dataset records mission-cycle voltage, current, energy and temperature with reference tests every 50 missions. The authors explicitly use mission-specific voltage/temperature termination criteria, so end-of-test capacities differ across cells. Later work already benchmarks leakage-safe mission-phase SOH/RUL and develops multi-constraint end-of-life prediction.",
@@ -4630,6 +4680,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.joule.2024.11.013": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published article indexed introduction, early prediction and discussion excerpts; follow-up study indexed results and recent article abstract. Publisher and repository full-text access blocked; original raw files not inspected.",
     "already_done": "Lam et al. analyze long-duration storage tests on 232 commercial cells covering eight cell types and compare conventional temperature and time dependence with observed degradation. They identify limitations of Arrhenius extrapolation and early power-law lifetime prediction. Their 2025 follow-up already compares semi-empirical, symbolic regression and data-driven models for transfer across cell types and conditions. Recent silicon-cell work includes uncertainty quantification for early calendar-life prediction.",
@@ -4664,6 +4715,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.xcrp.2024.101891": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher indexed early-feature and hierarchical-model discussion, original abstract, institutional abstract and related paper abstract. Full text and supplementary protocol unavailable during this review.",
     "already_done": "Li et al. use early capacity-voltage information from a 225-cell NMC/graphite campaign with varied charge and discharge conditions, grouping cell-level and condition-level features in a hierarchical Bayesian model. They already assess extrapolation to out-of-distribution conditions and discuss the possibility of using additional weeks of observations to reduce uncertainty for a subset of cells.",
@@ -4693,6 +4745,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.xcrp.2023.101743": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original institutional full abstract and related publisher indexed articles; original full text inaccessible; exact task order, replay policy and implementation not verified.",
     "already_done": "Che et al. report incremental SOH adaptation from initially limited battery data using sparse labels and unlabelled observations from new scenarios. They evaluate 55 batteries and report mitigation of catastrophic forgetting. Subsequent battery SOC continual learning already studies different training orders, and newer SOH incremental-learning research discusses replay and memory overhead.",
@@ -4722,6 +4775,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "comprehensive performance comparison among different types of features in data-driven battery state of health estimation": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Catalogue preprint abstract, peer-reviewed publisher indexed feature-extraction section and published abstract; related partial-SOC relaxation article. Full PDF inaccessible; original feature code and exact fit failures not audited.",
     "already_done": "Feng et al. systematically compare equivalent-circuit, statistical and directly sampled voltage features for relaxation-based SOH estimation using multiple ML methods. Their published description extracts six second-order RC model features and reports competitive GPR results on short relaxation data. Related work already investigates 10-minute relaxation across multiple charge SOCs.",
@@ -4751,6 +4805,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "prognosis of multivariate battery state of performance and health via transformers": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv abstract inspected directly, associated processed-data repository description and related trajectory forecasting article abstract. Full preprint methods and descriptor definitions unavailable; this is a source-supported candidate extension, not a verified omission.",
     "already_done": "Paulson et al. motivate health as a collection of related descriptors rather than a single capacity fraction. Their transformer predicts 28 descriptors across two cycling datasets and multiple chemistries, reporting lifetime prediction results on the LFP fast-charging cohort. Later trajectory forecasting research already uses sparse transformer designs and uncertainty evaluation.",
@@ -4780,6 +4835,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "pulsebat: a field-accessible dataset for second-life battery diagnostics from realistic histories using multidimensional rapid pulse test": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original preprint abstract, related release repository's indexed data-processing notes, and published independent rapid-pulse diagnostic study. Full preprint HTML unavailable; raw data and overlap between releases not audited.",
     "already_done": "PulseBat documents repeated pulse characterization across ten pulse widths, ten magnitudes and multiple SOC/SOH conditions on retired cells. Related release documentation warns that voltage-protection clipping can introduce SOC drift across adjacent pulses. Independent rapid-pulse diagnostic research already investigates health and SOC inference.",
@@ -4809,6 +4865,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41597-025-05360-7": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher and PMC indexed dataset description, methods and capacity-test text; related 2026 article summary. Direct full-text access blocked; source files and number of independent modules per application not audited.",
     "already_done": "The dataset follows repurposed EV battery modules across six second-life use cases without available first-life histories. Each use case begins with a capacity measurement to establish an initial performance reference. Related transfer-learning research already uses this dataset for health estimation.",
@@ -4833,6 +4890,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41586-025-09951-7": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published Nature abstract and Zenodo data record; direct publisher article inaccessible. Full acquisition policy, protocol details, supplementary material and data files have not been independently reviewed.",
     "already_done": "Discovery Learning trains on public battery data from different cell designs and reports 7.2% test error using early physical features from 50 cycles of 51% of prototypes. Its purpose is already to reduce experimental burden through learning across designs. A public dataset accompanies the article.",
@@ -4862,6 +4920,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.joule.2021.09.015": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract and indexed introduction, plus subsequent Joule feature-design article and recent trajectory-prediction summary. Full original methods unavailable; source records not inspected.",
     "already_done": "Weng et al. identify post-formation low-SOC resistance as an early predictor of lifetime and caution that an optimal formation protocol is not necessarily transferable to other battery designs. A later feature-design study reports dependence of the resistance feature on formation temperature and proposes formation-curve features without additional diagnostic cycles. A recent related study links formation data to resistance and degradation trajectories.",
@@ -4891,6 +4950,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "data-driven analysis of battery formation reveals the role of electrode utilization in extending cycle life": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract and indexed experimental-design text including three replicates per protocol; institutional publication and dataset records. Full paper and raw records not independently audited.",
     "already_done": "The study compares 62 formation protocols on 186 cells, identifying formation current and temperature as important variables and relating lifetime improvements to distinct electrode-utilization and interphase effects. The experimental design includes three replicates per condition and periodic reference diagnostics. Later feature-design work already predicts lifetime from formation curves.",
@@ -4925,6 +4985,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-022-32422-w": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original PMC full-text Introduction, Results, Discussion and Methods; targeted subsequent research abstracts. Code and raw data not reproduced.",
     "already_done": "Jones et al. use a pre-charge impedance spectrum and the known future charge/discharge protocol to forecast discharge capacity on 88 coin cells, without prior usage history. They already compare state-only and action-only inputs, multi-step forecasts, manufacturer and temperature shift. Their discussion proposes forecasting from other initial SOCs. Later iMOE work already addresses uncertain second-life usage.",
@@ -4954,6 +5015,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41597-020-00602-2": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original published abstract and indexed Technical Validation excerpts, including warning-flag precision results; targeted later battery text-mining research. Direct full-text access blocked; database records not audited.",
     "already_done": "The database extracts chemical-property relations for five battery-material properties using a battery-adapted ChemDataExtractor. The authors report roughly 80% overall precision and show that removing flagged records improves precision while discarding substantial data. Later transformer-based text mining already extends extraction to end-to-end battery recipes.",
@@ -4983,6 +5045,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1088/2516-1083/ac692c": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published institutional abstract, LiionDB project description and versioned PyBaMM parameter documentation. Original full review methods not independently inspected; no parameter sets assembled or simulations run.",
     "already_done": "Wang et al. review measurement and inference of parameters for isothermal Doyle–Fuller–Newman models, discussing practical limitations, and provide a literature-derived parameter database. PyBaMM already distributes named parameter sets with distinct source provenance and model assumptions.",
@@ -5012,6 +5075,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-025-56832-8": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract and indexed model/alert descriptions, associated Zenodo record and related EVBattery study abstract. Direct PMC full-text access blocked; exact split, timestamps and alert logic not audited.",
     "already_done": "The study integrates physical model constraints and deep learning for online fault diagnosis and evaluates data from 515 vehicles. Indexed text describes a first-level alert followed by fault-type probabilities and reports point/type discrimination. The released dataset identifies three anonymized battery manufacturers.",
@@ -5046,6 +5110,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41560-024-01476-z": {
     "evidence_level": "E1",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract and indexed figure/context text, author explanation of utilization coefficient and later related full-cell inventory article summary. Direct original full-text access blocked; experimental files and calculation implementation not audited.",
     "already_done": "The original work converts measured electrode capacity into active lithium inventory analysis using theoretical specific capacity and introduces a cathode utilization coefficient. The approach is applied to high-energy rechargeable lithium-metal cells. A 2026 study independently investigates quantitative lithium reservoirs in anode-free cells using complementary structural, chemical and electrochemical measurements.",
@@ -5075,6 +5140,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "capacity estimation of lithium-ion batteries using invariance property in open circuit voltage relationship": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v1 full HTML Sections 2–4 and later journal-version abstract; related partial-window and adaptive-filter studies. Published final methods and raw data not independently audited.",
     "already_done": "Wang et al. align aged OCV curves to an initial reference, estimating capacity and initial SOC jointly. They evaluate one NMC/graphite-silicon cell over 344 aging cycles, including three partial OCV segments and dynamically identified OCV. Section 4 explicitly restricts the empirical invariance result to the studied cell and assumes constant temperature. The journal version is indexed in October 2026. Other studies already estimate capacity and degradation from partial voltage curves.",
@@ -5109,6 +5175,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "dual time-scale state-coupled co-estimation of soc, soh and rul for lithium-ion batteries (diican)": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v1 full HTML architecture and Sections 4.1–4.4; targeted later coupled-estimation articles. Code and raw Oxford measurements not independently audited.",
     "already_done": "DIICAN uses inter-cycle degradation representations and intra-cycle features to estimate SOC, SOH and RUL. The Oxford eight-cell study uses leave-one-cell-out validation and compares SOC predictions with and without state coupling. The authors report reduced SOC error when the inter-cycle representation is supplied, while noting worse lifetime forecasts for shorter-lived cells. Later work already addresses interference between coupled battery states.",
@@ -5138,6 +5205,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "estimating state of charge for xev batteries using 1d convolutional neural networks and transfer learning": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v2 full HTML Sections II-D, IV and V; later related transfer and robustness article summaries. No code execution or raw-drive-cycle audit.",
     "already_done": "Bhattacharjee et al. transfer a Panasonic-trained 1D CNN to LG data, freeze its dense layers and retrain convolutional layers. They vary sampling frequency, history length and additive noise, and evaluate training with randomly retained 40% of target drive cycles. Later SOC transfer research uses staged adaptation and evaluates cross-temperature and noisy operation.",
@@ -5167,6 +5235,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/batteries10050159": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original published full HTML Results, Discussion and Conclusions; targeted 2026 blended-anode diagnosis abstract. Synthetic data and model implementations not independently executed.",
     "already_done": "Beck and Dubarry compare a parallel-current representation with constant-current electrode blending for three illustrative blends. At low rates the full-cell voltage difference is often small, whereas the more detailed representation is much more computationally expensive. The released synthetic datasets use the simpler approach to generate over 260,000 degradation combinations. The authors warn that component-specific loss can resemble other degradation modes. Later work on silicon-graphite anodes improves half-cell reference curves and checks them against three-electrode measurements.",
@@ -5191,6 +5260,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.joule.2021.11.006": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v1 full HTML Methods and Conclusions, including Table 1 and workshop repair-label description; related field-monitoring study. No data downloads or code execution.",
     "already_done": "Aitio and Howey infer calibrated resistance and end-of-life probabilities from 1,027 off-grid lead-acid systems, using workshop repair outcomes as labels. Their preprocessing selects eligible charging segments by duration, voltage, starting current and recorded gap size, then interpolates the retained data. They already address model input uncertainty and evaluate failure prediction weeks ahead. Later home-storage work estimates usable capacity from operational signals in a different battery-system domain.",
@@ -5215,6 +5285,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1109/access.2026.3727788": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Author-maintained repository README; full article not independently inspected. Catalogue author's own study.",
     "already_done": "CQRF uses a fixed feature map and 125-parameter readout; QRR uses recurrent feedback. Transfer experiments and hardware feasibility are already reported.",
@@ -5234,6 +5305,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.apenergy.2021.118134": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original indexed abstract and MIT accepted manuscript record; full methodological audit pending.",
     "already_done": "Hsu et al. predict residual life and voltage using one cycle; reported residual-life MAPE is 6.46% in the specified experiment.",
@@ -5258,6 +5330,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "battery health prognosis using physics-informed neural network with quantum feature mapping": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv v1 Sections II–V; no code execution or exhaustive follow-up search.",
     "already_done": "QPINN combines a fixed Nyström quantum-kernel embedding with a trainable encoder and physics losses. Table II already evaluates source-only and fine-tuned transfers; discussion acknowledges limited zero-shot accuracy and labelled adaptation.",
@@ -5277,6 +5350,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "quantum-enhanced recurrent neural networks via variational quantum gating for battery state of health prediction": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original arXiv abstract only; full-text baseline audit pending.",
     "already_done": "The preprint embeds variational circuits in LSTM gates and reports classical sequence comparisons, gate-placement ablations, qubit scaling and noise experiments.",
@@ -5296,6 +5370,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1007/s11227-026-08620-4": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher abstract and availability statement; subscription full text not inspected. Related cross-dataset article summary.",
     "already_done": "Hybrid-QLSTM integrates variational circuits and classical LSTM, with battery-wise splits and separate NASA, CALCE and MIT results. Abstract does not establish whether complete datasets were withheld.",
@@ -5320,6 +5395,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.62411/jimat.v2i2.15055": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher abstract and catalogue split record; full preprocessing and feature-window audit pending.",
     "already_done": "The study combines simulated variational quantum encoding of 42 engineered features from 124 MIT cells with gradient boosting, reporting 93-cycle RMSE against 115 for its best classical baseline.",
@@ -5339,6 +5415,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "battery data set": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "NASA official dataset documentation and related study abstracts; dataset release, not a peer-reviewed method paper.",
     "already_done": "NASA documents charge, discharge and impedance operations at varying temperatures and loads, with differing discharge cutoffs and a stated 30% capacity-fade stopping criterion. Protocol dependence is already investigated in subsequent research.",
@@ -5363,6 +5440,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1109/access.2022.3151975": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original article abstract and methods page 19624; complete code and experimental split audit pending.",
     "already_done": "The model jointly learns denoising with an autoencoder and capacity prediction with a transformer encoder; NASA and CALCE evaluations are already reported.",
@@ -5382,6 +5460,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1109/greentech56823.2023.10173794": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Author preprint Sections II-C and introduction; full numerical protocol not independently audited.",
     "already_done": "The work formulates capacity degradation as regression from operational cycle number and compares quantum and classical neural regression models.",
@@ -5406,6 +5485,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "feature extraction from electrochemical impedance spectroscopy for state of health estimation of lithium-ion batteries under different temperatures": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "TU Delft published abstract and catalogue split record; exact feature-selection ordering requires full-text audit.",
     "already_done": "The method selects an imaginary impedance component at a specific frequency using correlation and validates a feed-forward model on nine cells across three temperatures. Later research already uses nested validation for EIS feature optimization.",
@@ -5430,6 +5510,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.apenergy.2023.121660": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
     "already_done": "The original LSTM transfer study already pretrains on 20 NCA cells at two temperatures and adapts using two NCM cells at 25 °C before testing at 45 °C.",
@@ -5449,6 +5530,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2024.234106": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
     "already_done": "The databank paper describes hundreds of existing calorimetry tests covering multiple commercial cell designs and conditions.",
@@ -5468,6 +5550,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/ac4fef": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
     "already_done": "The original work compares internal dynamics, heat and mass measurements across cell designs and test types and explicitly motivates repeated measurements and statistical analysis.",
@@ -5487,6 +5570,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/app14199107": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
     "already_done": "The article uses several optimized ML classifiers for retrospective thermal-runaway cause diagnosis and analyzes feature importance, identifying a heat-loss-rate feature as influential.",
@@ -5506,6 +5590,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.apenergy.2025.125524": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Published abstract or institutional record and existing catalogue description; full methods, raw data and systematic novelty search not audited. Proposed experiment is an IonSense inference.",
     "already_done": "The catalogue describes a long-duration LCO/graphite aging experiment measuring reversible and irreversible thickness changes; the institutional record confirms the associated paper on differential mechanical diagnostics.",
@@ -5525,6 +5610,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/wevj17010055": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
     "already_done": "The catalogue identifies a review reusing the group's LCO cycling experiment for deformation-based SOC estimation, differential expansion diagnostics and ageing-model validation.",
@@ -5544,6 +5630,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1039/d5ta09520d": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
     "already_done": "The catalogue describes measured coulombic efficiency across SOC, charge rate and health, followed by optimization and comparison with conventional charging.",
@@ -5563,6 +5650,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2022.232498": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
     "already_done": "The catalogue identifies commercial NCA/silicon-graphite cell ageing measurements under calendar and cycling conditions, cited by subsequent modelling studies.",
@@ -5582,6 +5670,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "physics-based modeling of cyclic and calendar aging of libs with si-gr composite anodes": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
     "already_done": "The catalogue describes a physics-based model separating SEI growth from silicon-specific ageing effects and evaluated on calendar and cyclic ageing records.",
@@ -5601,6 +5690,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.dib.2024.110227": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier; original source not independently opened in this pass. Conditional research proposal, not a verified literature omission; full-text and novelty audit pending.",
     "already_done": "The data article is catalogued as describing 54 module tests on four parallel-connected cells and single-cell characterization of 39 cells.",
@@ -5620,6 +5710,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.est.2024.110783": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
     "already_done": "The study uses SHAP, partial dependence and individual conditional expectation to interpret parallel-module performance on factorial experiments.",
@@ -5639,6 +5730,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.est.2023.109884": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
     "already_done": "The original benchmark publishes common preprocessing and compares several standard deep-learning architectures for SOH on 55 cells, according to the indexed abstract and catalogue.",
@@ -5658,6 +5750,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.aei.2025.103211": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
     "already_done": "The paper combines refined composite multiscale Hilbert cumulative residual entropy features with BatteryPINN for SOH estimation. Catalogue reports within-batch evaluations.",
@@ -5677,6 +5770,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.joule.2022.10.016": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
     "already_done": "The study uses cycle-level electrochemical features to distinguish predominant degradation mechanisms in 44 batteries spanning two cathode compositions, two loadings and five charging rates.",
@@ -5696,6 +5790,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "estimation of the state of charge and health of lithium-ion batteries based on deep learning": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Original publisher or institutional abstract/indexed summary checked; full methods, raw data and systematic novelty search pending. Conditional research proposal, not established novelty.",
     "already_done": "The master's thesis investigates deep-learning SOC and SOH estimation; the catalogue describes voltage/current/temperature windows and held-out ageing conditions for SOH.",
@@ -5715,6 +5810,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.est.2025.115357": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "TUM author abstract and catalogue; full methods not audited.",
     "already_done": "The authors already compare realistic highway and commuter profiles with accelerated cycling and field observations, documenting mismatched degradation mechanisms and better agreement for commuter testing.",
@@ -5734,6 +5830,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "taking second-life batteries from exhausted to empowered using experiments, data analysis, and health estimation": {
     "evidence_level": "E2",
+      "source_opened": true,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publication metadata and existing catalogue Table 2 extraction; arXiv HTML access failed. Full methods not independently verified.",
     "already_done": "The catalogue reports four regression baselines for second-life SOH estimation, with six training cells and two test cells. The published DOI is 10.1016/j.xcrp.2024.101941.",
@@ -5758,6 +5855,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/adde16": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Indexed author manuscript page summaries and related published abstract; complete methods and figures not audited.",
     "already_done": "The study compares three long-term calendar ageing models. Indexed results note that a held-out cell type can have a related type from the same manufacturer and chemistry in training, and that the data-driven model struggles with end-of-life prediction.",
@@ -5782,6 +5880,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2025.236290": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher indexed abstract and TUM publication abstract; publisher full text inaccessible.",
     "already_done": "The comparison examines two commercial sodium-ion designs and one LFP design over 10–45 °C, measuring electrical performance across operating conditions.",
@@ -5801,6 +5900,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2025.238764": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher indexed abstract and Oxford dataset record; full model methods not independently inspected.",
     "already_done": "The authors implement a reduced-dimensional physics-based electrochemical-thermal model for high-power LFP pouch cells, representing electrical response and spatial temperature gradients; Oxford hosts accompanying data.",
@@ -5825,6 +5925,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "magbridge-battery: a synthetic bridge dataset for li-ion magnetometry and state-of-health diagnostics": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The preprint releases 6,760 synthetic signatures combining measured magnetic morphology with independently sourced PulseBat health labels; the catalogue documents parent-cell-disjoint evaluation.",
@@ -5844,6 +5945,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.apenergy.2024.125221": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The article develops a universal differential equation parameterization methodology for degradation; catalogue describes 39 storage conditions and capacity and active-material-loss errors.",
@@ -5863,6 +5965,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2024.234185": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The original paper and released Zenodo archive concern cycle ageing of commercial 21700 cells; catalogue reports capacity, resistance and degradation-mode observations across conditions.",
@@ -5882,6 +5985,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.joule.2025.102272": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The paper already introduces a normalized surface-strain failure-proximity index for retrospective tracking of cycling to failure.",
@@ -5901,6 +6005,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "experimental data of lithium-ion batteries under galvanostatic discharge tests at different rates and temperatures of operation": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The data article indexes measured discharge traces by chemistry, cell sample, rate and ambient temperature; the chemistry-specific discharge cutoffs differ.",
@@ -5920,6 +6025,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.dib.2023.109157": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The data article accompanies rapid EIS-based health grading; the catalogue describes impedance and reference measurements at five health levels.",
@@ -5939,6 +6045,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.egyai.2025.100662": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The publication addresses ultrasonic SOC estimation and transfer learning for heterogeneity in large-format batteries; catalogue reports sensor-pair transfer.",
@@ -5958,6 +6065,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "dataset of lithium-ion battery degradation based on a forklift mission profile for state-of-health estimation and lifetime prediction": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The original data release describes forklift-mission-profile degradation; the catalogue records three cells at different temperatures.",
@@ -5977,6 +6085,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/batteries10110399": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The paper introduces GRU-BPP for SOH forecasting; catalogue reports random 80/20 sample splits and comparison models.",
@@ -5996,6 +6105,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.36001/phmconf.2023.v15i1.3463": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Source search result or indexed abstract/publication record checked alongside existing catalogue; full methods, raw data and systematic novelty search not audited. Conditional proposal rather than established literature omission.",
     "already_done": "The conference publication addresses prognosis under large load variations using a hybrid physics-informed network; catalogue describes voltage and ageing prediction.",
@@ -6015,6 +6125,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41560-024-01602-x": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The study analyzes operational data from a large Chinese electric-truck fleet; the catalogue records 61,598 vehicles and a year of operation.",
@@ -6034,6 +6145,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "prognostics of battery capacity based on charging data and data-driven methods for on-road vehicles": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The publisher describes pack-capacity prognostics using charging records from 20 commercial EVs over approximately 29 months.",
@@ -6053,6 +6165,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1038/s41467-024-52030-0": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The original lifecycle study compares economic and carbon outcomes for reuse and recycling and already varies lithium salt price, electricity generation and SOH ranges in its sensitivity analysis.",
@@ -6072,6 +6185,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "a dataset of over one thousand computed tomography scans of battery cells": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The data article releases 1,015 CT scans and standardized cross-sectional images; it already documents differences between nominal and measured dimensions.",
@@ -6091,6 +6205,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "adaptation of an electrochemistry-based li-ion battery model to account for deterioration observed under randomized use": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The conference paper adapts electrochemical state estimates during randomized battery use using unscented Kalman filtering, as described in the catalogue and indexed original record.",
@@ -6110,6 +6225,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/en16062837": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The paper compares autoencoder plus CNN and autoencoder plus LSTM on NASA randomized-use data, compressing each cycle into a 14-dimensional representation.",
@@ -6129,6 +6245,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "verification of a remaining flying time prediction system for small electric aircraft": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "NASA's 2015 publication addresses verification of remaining-flight-time predictions; later NASA publications already extend this evaluation, including fault-related flight tests.",
@@ -6148,6 +6265,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "a battery certification testbed for small satellite missions": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "NASA describes generalized testbeds for evaluating batteries for small satellite missions, with reference to existing flight heritage and safety requirements.",
@@ -6167,6 +6285,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2011.08.040": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The original paper combines Dempster–Shafer theory with Bayesian Monte Carlo estimation for SOH and early RUL prediction.",
@@ -6186,6 +6305,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "diagnosis and prognosis of degradation in lithium-ion batteries": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Publisher or institutional indexed publication records and available excerpts checked alongside catalogue. Full methods, raw data and systematic novelty search not audited. Conditional research proposal, not established novelty.",
     "already_done": "The Oxford thesis is linked to the Oxford Battery Degradation Dataset 1; related published work investigates degradation diagnostics and the interplay of physical and chemical mechanisms.",
@@ -6205,6 +6325,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3850/978-981-94-3281-3_esrel-sra-e2025-p9886-cd": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "Catalogue records mixture-density-network RUL forecasts and six-fold cell-level evaluation for eVTOL batteries.",
@@ -6224,6 +6345,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1073/pnas.1917172117": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The study uses sensitive magnetometry to examine heterogeneous charge storage and transient internal currents in lithium-ion cells.",
@@ -6243,6 +6365,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "robust xev battery state-of-charge estimator design using deep neural networks": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The associated study develops a feedforward neural SOC estimator using drive-cycle measurements.",
@@ -6262,6 +6385,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "long short-term memory networks for accurate state-of-charge estimation of li-ion batteries": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The original study estimates SOC using an LSTM and measured voltage, current and temperature, according to the catalogue.",
@@ -6281,6 +6405,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1145/3462203.3475878": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The catalogue identifies deep LSTM SOC estimation across battery specifications and discharge cycles.",
@@ -6300,6 +6425,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/ac2d3e": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The original study investigates reversible and irreversible expansion under multiple stress factors; the catalogue links expansion to capacity loss.",
@@ -6319,6 +6445,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2021.230024": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The study predicts capacity trajectories from early cycling data using sequence-to-sequence learning; catalogue reports a 100-cycle observation window and held-out cells.",
@@ -6338,6 +6465,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.3390/wevj11020041": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The study examines electrothermal recuperation for winter range extension through vehicle simulation using drive and heating data.",
@@ -6357,6 +6485,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2022.231127": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The paper develops early-cycle features for battery lifetime prediction across cathode chemistries.",
@@ -6376,6 +6505,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/abc8c0": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The catalogue describes a study of degradation before safety testing using cells aged to specified capacity-fade levels under different cycling histories.",
@@ -6395,6 +6525,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.est.2023.106798": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The catalogue identifies the original study as a methodological paper defining mechanical test records and a retrospective severity scoring scheme.",
@@ -6414,6 +6545,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1016/j.jpowsour.2020.228806": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The catalogue identifies mechanistically generated synthetic voltage curves and their use for training battery diagnosis models.",
@@ -6433,6 +6565,7 @@ const REVIEWED_RESEARCH_GAPS = {
   },
   "10.1149/1945-7111/ab9050": {
     "evidence_level": "E2",
+      "source_opened": false,
     "reviewed_on": "2026-12-06",
     "review_scope": "Existing IonSense catalogue evidence and linked publication identifier only; original source not independently reopened in this pass. Conditional research proposal; full-text and novelty verification pending.",
     "already_done": "The catalogue describes experimental parameterization of an LG M50 physics-based cell model and comparison with measured discharge and relaxation data.",
@@ -6512,10 +6645,13 @@ function researchGapCandidates(p,d){
   };
 }
 /* RESEARCH_GAP_ENGINE_END */
-const gapEvidenceLabel=l=>({E0:'E0 · unreviewed idea',E1:'E1 · documented premise',E2:'E2 · paper analysis',E3:'E3 · novelty screened'}[l]||l);
+const gapEvidenceLabel=l=>({E0:'E0 · generated from keywords',E1:'E1 · catalogue evidence only',E2:'E2 · publication record checked',E3:'E3 · novelty search recorded'}[l]||l);
 function gapReviewDetails(review){
  if(!review)return null;
- return h('div',{class:'gap-review'},h('p',{},h('strong',{},'Already investigated: '),review.already_done),h('p',{},h('strong',{},'Why this extension matters: '),review.rationale),h('p',{},h('strong',{},'Required data and checks: '),review.prerequisites),h('p',{},h('strong',{},'Success / failure criteria: '),review.success_criterion),h('details',{},h('summary',{},'Reviewed sources and scope'),h('p',{},'Review date: '+review.reviewed_on+' · '+review.review_scope),h('ul',{},review.sources.map(s=>h('li',{},extLink(http(s.url),s.locator,'link-btn'),h('p',{},s.finding))))),h('p',{class:'gap-disclaimer'},'Source support does not establish novelty, data availability, or experimental success. Check later work before proposing a new publication.'));
+ /* The level badge says how far the review went; this says whether the paper itself was
+    opened. Kept outside the collapsed details because it qualifies every claim above it. */
+ const opened=review.source_opened===true;
+ return h('div',{class:'gap-review'},h('p',{class:'gap-fulltext','data-opened':String(opened)},opened?'Original full text opened for this review.':'Original full text not opened. This review rests on the publication record, abstract or excerpts.'),h('p',{},h('strong',{},'Already investigated: '),review.already_done),h('p',{},h('strong',{},'Why this extension matters: '),review.rationale),h('p',{},h('strong',{},'Required data and checks: '),review.prerequisites),h('p',{},h('strong',{},'Success / failure criteria: '),review.success_criterion),h('details',{},h('summary',{},'Reviewed sources and scope'),h('p',{},'Review date: '+review.reviewed_on+' · '+review.review_scope),h('ul',{},review.sources.map(s=>h('li',{},extLink(http(s.url),s.locator,'link-btn'),h('p',{},s.finding))))),h('p',{class:'gap-disclaimer'},'Source support does not establish novelty, data availability, or experimental success. Check later work before proposing a new publication.'));
 }
 function researchGapPanel(p,d){
  const g=researchGapCandidates(p,d);

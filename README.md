@@ -18,11 +18,15 @@ with the evidence behind them — or recorded as absent. Nothing is inferred to 
 | DOI recorded | **151 of 187** |
 | Linked publication | **95 of 187**, counting only a publication distinct from the record itself |
 | Data Readiness Passport | **187 of 187**, across eight dimensions |
-| Checked in CI | **15 validators**, which fail a merge that states a number the data does not support |
+| Checked in CI | **16 validators**, which fail a merge that states a number the data does not support |
 
 Every figure carries its own denominator, and "not found" is recorded as not found. The
 gaps are published rather than hidden: the [licence worklist](docs/curation/LICENCE_GAPS.md)
-names all 35 records still missing one, and the reason each could not be read.
+names all 35 records still missing one, and the reason each could not be read, and the
+[research gap method](docs/curation/RESEARCH_GAP_METHOD.md) states how the 127 research
+directions were produced, including that they are AI-written under single-curator
+direction, that 20 of 127 opened the original full text, and that none has been
+independently audited.
 
 ## About
 
