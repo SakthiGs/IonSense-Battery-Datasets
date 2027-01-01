@@ -555,6 +555,9 @@ dialog.sheet::backdrop{background:var(--scrim)}
 .use-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .gap-panel{border:1px solid var(--line);border-radius:var(--r-s);background:var(--sunken);padding:10px 12px;margin-top:5px;font-size:13px;overflow-wrap:anywhere}
 .gap-method{font-size:12px;color:var(--ink-2);margin:8px 0 0;line-height:1.55}
+.gap-cites{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin-top:6px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);white-space:nowrap}
+.gap-cites-q{font-size:11px;opacity:.85;border-left:1px solid var(--line);padding-left:6px}
+.gap-cites[data-loose="true"]{border-style:dashed}
 .gap-fulltext{font-size:12px;margin:0 0 8px;padding:4px 9px;border-radius:999px;display:inline-block;border:1px solid var(--line);color:var(--ink-2);background:var(--panel)}.gap-fulltext[data-opened="true"]{border-color:var(--gap-line);color:var(--gap-ink);background:var(--gap-soft)}
 .gap-entry{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);margin:8px 0}.gap-nav{color:var(--accent-ink);font-weight:650}.views button[data-view=gaps] span{display:inline}.views{flex-wrap:wrap}.gap-explorer{display:grid;gap:14px;min-width:0}
 .gap-explorer>*{min-width:0}
@@ -1183,7 +1186,7 @@ const PASSPORT_LEVELS = {
   not_applicable: 'Not applicable'
 };
 const relationshipsOf = d => RELATIONS.filter(r => r.a === d.id || r.b === d.id);
-let CITES = {}, CITES_META = {};  /* citations.json: OpenAlex counts for each dataset's original paper */
+let CITES = {}, CITES_META = {}, CITE_PAPERS = {};  /* citations.json: OpenAlex counts. CITES is each dataset's original paper; CITE_PAPERS is every recorded paper, keyed as paperOf() keys them. */
 let USES = {};  /* research_uses.json, keyed by dataset id; empty if the file is missing */
 const usesOf = d => (USES[d.id] && Array.isArray(USES[d.id].papers)) ? USES[d.id].papers.filter(p => p && p.title) : [];
 
@@ -2586,7 +2589,7 @@ function researchGapsView(){
     status.textContent=`${plural(groups.length,'paper')} · ${plural(uniqueQuestions,'grouped candidate question')} · ${plural(selected.length,'dataset-linked suggestion instance')}`;
     exportBtn.disabled=!selected.length;
     const cards=groups.slice(first,first+size).map(p=>h('article',{class:'gap-paper'},
-      h('div',{class:'gap-paper-head'},http(p.source_url)?extLink(http(p.source_url),p.title,'use-title'):h('h3',{},p.title),h('div',{class:'use-by'},[p.authors,p.year,p.venue].filter(Boolean).join(' · '))),
+      h('div',{class:'gap-paper-head'},http(p.source_url)?extLink(http(p.source_url),p.title,'use-title'):h('h3',{},p.title),h('div',{class:'use-by'},[p.authors,p.year,p.venue].filter(Boolean).join(' · ')),citationChip(p.key)),
       p.opportunities.map(o=>h('div',{class:'gap-opportunity'},h('div',{class:'gap-opportunity-head'},h('strong',{},o.category),h('span',{class:'gap-label'},gapEvidenceLabel(o.evidence_level))),
         h('p',{class:'gap-question'},o.question),h('p',{},h('strong',{},'Possible experiment: '),o.experiment),
         opportunityRankingPanel(o.rank),noveltyPanel(p.key),gapReviewDetails(o.review),
@@ -6645,6 +6648,20 @@ function researchGapCandidates(p,d){
   };
 }
 /* RESEARCH_GAP_ENGINE_END */
+/* A citation count is attention and age, never quality, and a title match is weaker
+   than a DOI match, so the chip says which rather than presenting one number for both. */
+function citationChip(key){
+  const c=CITE_PAPERS[key];
+  if(!c||typeof c.count!=='number')return null;
+  const loose=c.matched_by==='title';
+  const title='Cited '+c.count.toLocaleString()+' times according to OpenAlex'
+    +(c.year?', published '+c.year:'')+'. '
+    +(loose?'Matched to OpenAlex by title, not by DOI, so this may be the wrong record. '
+           :'Matched by '+(c.matched_by==='arxiv'?'arXiv identifier':'DOI')+'. ')
+    +'A citation count measures attention and age, not quality; a recent paper cannot carry an older one\u2019s number.';
+  return h('span',{class:'gap-cites','data-loose':String(loose),title},
+    c.count.toLocaleString()+' citation'+(c.count===1?'':'s'),loose?h('span',{class:'gap-cites-q'},'title match'):null);
+}
 const gapEvidenceLabel=l=>({E0:'E0 · generated from keywords',E1:'E1 · catalogue evidence only',E2:'E2 · publication record checked',E3:'E3 · novelty search recorded'}[l]||l);
 function gapReviewDetails(review){
  if(!review)return null;
@@ -7417,7 +7434,8 @@ document.addEventListener('keydown', e => {
 /* research_uses.json is optional: if it is missing or malformed the catalogue still loads, just without "Used in research". */
 const citesReady = fetch('./citations.json', { cache: 'no-cache' })
   .then(r => r.ok ? r.json() : null)
-  .then(j => { if (j && j.datasets && typeof j.datasets === 'object') { CITES = j.datasets; CITES_META = j; } })
+  .then(j => { if (j && j.datasets && typeof j.datasets === 'object') { CITES = j.datasets; CITES_META = j; }
+                if (j && j.papers && typeof j.papers === 'object') CITE_PAPERS = j.papers; })
   .catch(() => {});
 let RELEASES = {};  /* release_dates.json: when each dataset was first made public */
 const relReady = fetch('./release_dates.json', { cache: 'no-cache' })
