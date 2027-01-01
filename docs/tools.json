@@ -160,7 +160,15 @@
       "language_stated": "MATLAB",
       "works_with": [],
       "repo_metadata": {
-        "status": "not_github"
+        "status": "verified",
+        "checked_on": "2027-01-01",
+        "source": "https://gitlab.com/api/v4/projects/dattes%2Fdattes?license=true",
+        "license_spdx": null,
+        "license_name": "GNU General Public License v3.0 or later",
+        "language": null,
+        "pushed_at": "2026-10-28",
+        "archived": false,
+        "stars": 1
       }
     },
     {
