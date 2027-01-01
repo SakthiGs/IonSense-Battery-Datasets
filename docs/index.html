@@ -1148,7 +1148,7 @@ const COLLAPSE_OVER = 10, COLLAPSED_ROWS = 8;
 /* ---------- State ---------- */
 const state = {
   q: '', sort: 'documented', view: 'cards', open: null, lastAdded: null, compare: [],
-  gapQuery: '', gapCategory: '', gapLevel: 'reviewed', gapPage: 1, gapSort: 'preparation', gapHeatMode: 'datasets',
+  gapQuery: '', gapCategory: '', gapTask: '', gapLevel: 'reviewed', gapPage: 1, gapSort: 'preparation', gapHeatMode: 'datasets',
   sel: Object.fromEntries(FACETS.map(f => [f.key, new Set()])),
   mode: { task: 'any', signal: 'any' },
   expanded: {}
@@ -2527,6 +2527,13 @@ function researchGapsView(){
   const allPapers=groupGapRows(rows);
   const categories=[...new Set(rows.map(r=>r.category))].sort();
   if(state.gapCategory&&!categories.includes(state.gapCategory))state.gapCategory='';
+  /* Every suggestion carries its own opportunity label, so "category" holds 127 values for
+     127 directions: a list of titles rather than a taxonomy, and useless as a filter. The
+     research task is a real controlled vocabulary, already used by the catalogue facets and
+     the heatmap columns, and every paper here carries at least one. */
+  const taskList=[...new Set(rows.flatMap(r=>(r.basis&&r.basis.tasks)||[]))].sort();
+  if(state.gapTask&&!taskList.includes(state.gapTask))state.gapTask='';
+  const taskMatch=r=>!state.gapTask||((r.basis&&r.basis.tasks)||[]).includes(state.gapTask);
   const levels=[...new Set(rows.map(r=>r.evidence_level))].sort();
   if(!['reviewed','','E0','E1','E2','E3'].includes(state.gapLevel))state.gapLevel='reviewed';
   const wrap=h('section',{class:'gap-explorer','aria-label':'Research Gaps explorer'});
@@ -2535,18 +2542,19 @@ function researchGapsView(){
   const count=h('span',{});
   const search=h('input',{type:'search',placeholder:'Search papers, tasks, methods, opportunities…','aria-label':'Search research opportunities',value:state.gapQuery||'',oninput:e=>{state.gapQuery=e.target.value;state.gapPage=1;draw();writeUrl();}});
   const cat=h('select',{'aria-label':'Filter opportunity category',onchange:e=>{state.gapCategory=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All opportunity categories'),categories.map(c=>h('option',{value:c,selected:c===state.gapCategory},c)));
+  const taskSel=h('select',{'aria-label':'Filter research task',onchange:e=>{state.gapTask=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:''},'All research tasks'),taskList.map(t=>h('option',{value:t,selected:t===state.gapTask},t)));
   const level=h('select',{'aria-label':'Filter evidence level',onchange:e=>{state.gapLevel=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'reviewed',selected:state.gapLevel==='reviewed'},'Source-reviewed directions (E1/E2/E3)'),h('option',{value:'',selected:state.gapLevel===''},'All ideas and directions'),['E0','E1','E2','E3'].map(l=>h('option',{value:l,selected:l===state.gapLevel},gapEvidenceLabel(l))));
   const noveltySelect=h('select',{'aria-label':'Novelty screening status',onchange:e=>{state.noveltyFilter=e.target.value;state.gapPage=1;draw();}},h('option',{value:''},'All novelty screening statuses'),h('option',{value:'related_found',selected:state.noveltyFilter==='related_found'},'Related work found'),h('option',{value:'not_screened',selected:state.noveltyFilter==='not_screened'},'Not screened'));
   const rankSort=h('select',{'aria-label':'Sort research opportunities',onchange:e=>{state.gapSort=e.target.value;state.gapPage=1;draw();writeUrl();}},h('option',{value:'preparation',selected:state.gapSort==='preparation'},'Preparation score (highest first)'),h('option',{value:'recent',selected:state.gapSort==='recent'},'Publication year (newest first)'));
   const exportBtn=h('button',{type:'button',class:'btn',onclick:()=>{
-    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'').filter(r=>!state.noveltyFilter||(noveltyOf(r.paper_key)?.status||'not_screened')===state.noveltyFilter);
+    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'').filter(taskMatch).filter(r=>!state.noveltyFilter||(noveltyOf(r.paper_key)?.status||'not_screened')===state.noveltyFilter);
     if(!selected.length)return;
-    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'E0 brainstorming and source-supported E1/E2 directions. No claim of novelty or experimental validation. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected,novelty_screenings:Object.fromEntries([...new Set(selected.map(r=>r.paper_key))].map(k=>[k,noveltyOf(k)||{status:'not_screened'}])),ranking_rubric:OPPORTUNITY_RUBRIC,ranking:groupGapRows(selected).flatMap(p=>p.opportunities.map(o=>({paper_key:p.key,question:o.question,...opportunityRank(o,PASSPORTS)})))};
+    const payload={schema_version:1,generated_at_utc:new Date().toISOString(),catalogue:'IonSense Research Gap Intelligence',catalogue_url:'https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps',project_doi:'10.5281/zenodo.24902449',scope:'E0 brainstorming and source-supported E1/E2 directions. No claim of novelty or experimental validation. Cite original papers and dataset creators.',dataset_filters:{query:state.q,facets:Object.fromEntries(FACETS.map(f=>[f.key,[...state.sel[f.key]]])),match_mode:{...state.mode}},opportunity_filters:{query:state.gapQuery||'',category:state.gapCategory||'',task:state.gapTask||'',evidence:state.gapLevel||''},paper_count:groupGapRows(selected).length,suggestion_instances:selected.length,opportunities:selected,novelty_screenings:Object.fromEntries([...new Set(selected.map(r=>r.paper_key))].map(k=>[k,noveltyOf(k)||{status:'not_screened'}])),ranking_rubric:OPPORTUNITY_RUBRIC,ranking:groupGapRows(selected).flatMap(p=>p.opportunities.map(o=>({paper_key:p.key,question:o.question,...opportunityRank(o,PASSPORTS)})))};
     const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
     const a=h('a',{href:url,download:'ionsense-research-gap-hypotheses.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }},'Export filtered opportunities');
   function draw(){
-    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'').filter(r=>!state.noveltyFilter||(noveltyOf(r.paper_key)?.status||'not_screened')===state.noveltyFilter);
+    const selected=filterGapRows(rows,state.gapQuery||'',state.gapCategory||'',state.gapLevel||'').filter(taskMatch).filter(r=>!state.noveltyFilter||(noveltyOf(r.paper_key)?.status||'not_screened')===state.noveltyFilter);
     const groups=groupGapRows(selected).map(p=>({...p,opportunities:p.opportunities.map(o=>({...o,rank:opportunityRank(o,PASSPORTS)}))}));
     if(state.gapSort==='preparation'){for(const p of groups)p.opportunities.sort((a,b)=>b.rank.score-a.rank.score);groups.sort((a,b)=>Math.max(...b.opportunities.map(o=>o.rank.score))-Math.max(...a.opportunities.map(o=>o.rank.score))||(b.year||0)-(a.year||0)||a.title.localeCompare(b.title));}
     const size=12,maxPage=Math.max(1,Math.ceil(groups.length/size));
@@ -2565,12 +2573,12 @@ function researchGapsView(){
     const pagination=h('div',{class:'gap-pagination'},h('button',{class:'btn',type:'button',disabled:state.gapPage<=1,onclick:()=>{state.gapPage--;draw();status.scrollIntoView({block:'nearest'});}},'Previous'),h('span',{},`Page ${state.gapPage} of ${maxPage}`),h('button',{class:'btn',type:'button',disabled:state.gapPage>=maxPage,onclick:()=>{state.gapPage++;draw();status.scrollIntoView({block:'nearest'});}},'Next'));
     list.replaceChildren(...(cards.length?[...cards,pagination]:[h('div',{class:'empty'},h('h3',{},'No matching research opportunities'),h('p',{},'Try another research search or category, clear dataset filters, or select All ideas and directions to include unreviewed E0 hypotheses.'))]));
   }
-  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Opportunity categories',categories.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size],['Novelty-screened papers',new Set(rows.filter(r=>noveltyOf(r.paper_key)).map(r=>r.paper_key)).size]];
-  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
+  const metrics=[['Papers',allPapers.length],['Dataset-linked suggestions',rows.length],['Research tasks',taskList.length],['Source-reviewed papers',new Set(rows.filter(r=>r.review).map(r=>r.paper_key)).size],['Novelty-screened papers',new Set(rows.filter(r=>noveltyOf(r.paper_key)).map(r=>r.paper_key)).size]];
+  wrap.append(h('div',{class:'gap-hero'},h('h3',{},'Research Gap Intelligence'),h('p',{},'Find candidate research questions and suggested experiments across the papers in your selected datasets.'),h('div',{class:'gap-stats'},metrics.map(([label,n])=>h('div',{},h('strong',{},String(n)),h('span',{},label)))),h('p',{class:'gap-disclaimer'},'Default: source-reviewed research directions. E1 = documented premise; E2 = original-paper analysis; E3 = checked against later literature; E0 = unreviewed brainstorming. No direction is certified novel. Check later literature, data rights, labels and feasibility before starting.')),
     researchCoverageHeatmap(results,rows),
     unexaminedPanel(results),
     evidenceIntelligenceMatrix(results,rows),
-    h('div',{class:'gap-explorer-controls'},search,cat,level,rankSort,noveltySelect,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapLevel='reviewed';state.noveltyFilter='';noveltySelect.value='';state.gapSort='preparation';rankSort.value='preparation';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
+    h('div',{class:'gap-explorer-controls'},search,cat,taskSel,level,rankSort,noveltySelect,h('button',{class:'btn',type:'button',onclick:()=>{state.gapQuery='';state.gapCategory='';state.gapTask='';state.gapLevel='reviewed';state.noveltyFilter='';noveltySelect.value='';taskSel.value='';state.gapSort='preparation';rankSort.value='preparation';state.gapPage=1;search.value='';cat.value='';level.value='reviewed';draw();writeUrl();}},'Clear opportunity filters'),exportBtn),
     h('p',{class:'gap-scope'},'Dataset search and filters above also constrain this view. The opportunity search matches paper titles, authors, methods, questions and experiments. Counts are for the selected datasets.'),
     h('details',{class:'gap-rank'},h('summary',{},'How the preparation ranking works'),h('p',{},'Review documentation: up to 30 points reserved (10 catalogue-only, 20 scoped review, 0 unreviewed; the final 10 are reserved for future independently audited review evidence). Plan documentation: 5 points per populated question, experiment, prerequisite, success criterion, rationale and prior-work field (30 max). Dataset readiness: up to 40 points from eight passport dimensions; source reviewed = 5, desk reviewed = 2.5, catalogue recorded = 1.25, other or missing = 0. Highest-scoring selected dataset context is used, not a sum across datasets. Scores do not measure scientific novelty or probability of success.')),status,list);
   draw();
@@ -7140,7 +7148,7 @@ function writeUrl() {
     for (const [k, m] of Object.entries(state.mode)) if (m === 'all' && state.sel[k].size) p.set(k + 'Match', 'all');
     if (state.sort !== 'documented') p.set('sort', state.sort);
     if (state.view !== 'cards') p.set('view', state.view);
-    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); p.set('gapevidence',state.gapLevel); if(state.gapSort!=='preparation')p.set('gapsort',state.gapSort); if(state.gapHeatMode!=='datasets')p.set('gapheat',state.gapHeatMode); }
+    if (state.view === 'gaps') { if(state.gapQuery) p.set('gapq',state.gapQuery); if(state.gapCategory) p.set('gapcat',state.gapCategory); if(state.gapTask) p.set('gaptask',state.gapTask); p.set('gapevidence',state.gapLevel); if(state.gapSort!=='preparation')p.set('gapsort',state.gapSort); if(state.gapHeatMode!=='datasets')p.set('gapheat',state.gapHeatMode); }
     if (state.open) p.set('dataset', state.open);
     if (state.compare.length) p.set('compare', state.compare.join(','));
     if (cmpDlg.open) p.set('panel', 'compare');
@@ -7160,7 +7168,7 @@ function readUrl() {
   for (const k of Object.keys(state.mode)) if (p.get(k + 'Match') === 'all') state.mode[k] = 'all';
   if (['name', 'category', 'documented', 'newest'].includes(p.get('sort'))) state.sort = p.get('sort');
   if (['cards', 'table', 'coverage', 'gaps', 'tools'].includes(p.get('view'))) state.view = p.get('view');
-  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapLevel=p.has('gapevidence')?p.get('gapevidence'):'reviewed'; state.gapSort=p.get('gapsort')==='recent'?'recent':'preparation'; state.gapHeatMode=['datasets','papers','reviewed','qml'].includes(p.get('gapheat'))?p.get('gapheat'):'datasets'; state.gapPage=1;
+  state.gapQuery=p.get('gapq')||''; state.gapCategory=p.get('gapcat')||''; state.gapTask=p.get('gaptask')||''; state.gapLevel=p.has('gapevidence')?p.get('gapevidence'):'reviewed'; state.gapSort=p.get('gapsort')==='recent'?'recent':'preparation'; state.gapHeatMode=['datasets','papers','reviewed','qml'].includes(p.get('gapheat'))?p.get('gapheat'):'datasets'; state.gapPage=1;
   $('#sort').value = state.sort;
   const ids = (p.get('compare') || '').split(',').map(s => s.trim()).filter(Boolean);
   state.compare = [...new Set(ids)].filter(id => data.some(d => d.id === id)).slice(0, COMPARE_MAX);
