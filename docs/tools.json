@@ -166,7 +166,7 @@
     {
       "id": "galvanalyze",
       "name": "GalvAnalyze",
-      "repo": "https://github.com/Lukas-Rier/GalvAnalyze",
+      "repo": "https://github.com/LukasRier/GalvAnalyze",
       "kind": "Data processing",
       "purpose": "Processes galvanostatic cycling data from a range of cyclers through a graphical interface, aimed at users who do not write code.",
       "paper": "https://doi.org/10.1002/batt.202300038",
@@ -174,7 +174,7 @@
       "works_with": [],
       "repo_metadata": {
         "status": "stale",
-        "last_error": "HTTPError on 2026-12-28"
+        "last_error": "URL corrected 2027-01-01; no machine read attempted since."
       }
     },
     {
