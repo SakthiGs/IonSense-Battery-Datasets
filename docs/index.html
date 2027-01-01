@@ -2577,7 +2577,7 @@ function researchGapsView(){
     state.gapPage=Math.min(maxPage,Math.max(1,state.gapPage||1));
     const first=(state.gapPage-1)*size;
     const uniqueQuestions=groups.reduce((n,p)=>n+p.opportunities.length,0);
-    status.textContent=`${groups.length} papers · ${uniqueQuestions} grouped candidate questions · ${selected.length} dataset-linked suggestion instances`;
+    status.textContent=`${plural(groups.length,'paper')} · ${plural(uniqueQuestions,'grouped candidate question')} · ${plural(selected.length,'dataset-linked suggestion instance')}`;
     exportBtn.disabled=!selected.length;
     const cards=groups.slice(first,first+size).map(p=>h('article',{class:'gap-paper'},
       h('div',{class:'gap-paper-head'},http(p.source_url)?extLink(http(p.source_url),p.title,'use-title'):h('h3',{},p.title),h('div',{class:'use-by'},[p.authors,p.year,p.venue].filter(Boolean).join(' · '))),
