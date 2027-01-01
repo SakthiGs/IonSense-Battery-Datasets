@@ -4,9 +4,25 @@
 
 ![IonSense — Battery Research Dataset Finder: 187 indexed resources in 15 categories](battery_banner.svg)
 
-**Discover battery research resources across electric mobility, stationary energy storage, laboratory testing, diagnostics, safety, recycling, and specialised applications.**
+**187 battery research resources, each one checked rather than simply listed.**
+Licence, DOI, chemistry and publication are read from the original source and recorded
+with the evidence behind them — or recorded as absent. Nothing is inferred to fill a gap.
 
-[**Explore the Dataset Finder**](https://sakthigs.github.io/IonSense-Battery-Datasets/) · [**Compare datasets**](https://sakthigs.github.io/IonSense-Battery-Datasets/) · [**Coverage view**](https://sakthigs.github.io/IonSense-Battery-Datasets/?view=coverage) · [**Suggest a dataset**](https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new)
+[**Explore the catalogue**](https://sakthigs.github.io/IonSense-Battery-Datasets/) · [**Coverage**](https://sakthigs.github.io/IonSense-Battery-Datasets/?view=coverage) · [**Research gaps**](https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps) · [**Tools**](https://sakthigs.github.io/IonSense-Battery-Datasets/?view=tools) · [**Suggest a dataset**](https://github.com/SakthiGs/IonSense-Battery-Datasets/issues/new)
+
+### What makes this different from a list of links
+
+| | |
+|---|---|
+| Licence recorded | **152 of 187**, each with the page it was read from |
+| DOI recorded | **151 of 187** |
+| Linked publication | **98 of 187** |
+| Data Readiness Passport | **187 of 187**, across eight dimensions |
+| Checked in CI | **15 validators**, which fail a merge that states a number the data does not support |
+
+Every figure carries its own denominator, and "not found" is recorded as not found. The
+gaps are published rather than hidden: the [licence worklist](docs/curation/LICENCE_GAPS.md)
+names all 35 records still missing one, and the reason each could not be read.
 
 ## About
 
@@ -28,15 +44,15 @@ The current index contains **187 entries in 15 research categories**. It covers 
 - **Visit original sources** and linked publications. Source owners retain control of their data and licensing terms.
 - **Suggest corrections or new records** through GitHub Issues.
 
-## Research Gap Intelligence (E0 hypotheses)
+## Research gap intelligence (evidence levels E0-E3)
 
 Open the [Research Gaps explorer](https://sakthigs.github.io/IonSense-Battery-Datasets/?view=gaps#results) to search candidate questions by paper, task, method or category and export matching opportunities. Alternatively, expand **Research Gap Intelligence** below any paper in a dataset's **Used in research** section. IonSense proposes task- and method-aware research questions and possible experiments using existing catalogue metadata. The research manifest also exports these suggestions. The explorer defaults to the source-reviewed E1/E2 directions (64 papers), which include source locators, existing work, prerequisites and success/failure criteria. All remaining hypotheses are E0 and accessible via the evidence filter. They are **not verified novel literature gaps or claims of novelty**; check full papers and later literature, source access, labels and feasibility before pursuing them. See the [evidence policy](docs/RESEARCH_GAP_METHOD.md).
 
-## Data Readiness Passports (initial metadata-only snapshot)
+## Data Readiness Passports
 
 Each of the **187 indexed resources** has a passport in its detail view. Passports added with later records start from a conservative baseline and are raised only when a source is reviewed. Each passport covers identity/provenance, data-file accessibility, measurements, chemistry, ground-truth labels/tasks, cohort independence, licensing and reproducibility. Individual passports and filtered research manifests can be downloaded as JSON.
 
-**Do not interpret the 170 passports as fully verified datasets.** The initial passports were generated from existing catalogue fields, 58 previously source-reviewed chemistry annotations, 13 existing knee desk audits, and three documented relationships affecting six records. None of the 187 data access records has been marked as file-downloaded or verified; the code/model/paper/portal entries are not automatically raw datasets. Missing checks are deliberately shown as **Not assessed**, not as failures or implicit approvals.
+**Do not interpret the 187 passports as fully verified datasets.** The initial passports were generated from existing catalogue fields, 58 previously source-reviewed chemistry annotations, 13 existing knee desk audits, and three documented relationships affecting six records. None of the 187 data access records has been marked as file-downloaded or verified; the code/model/paper/portal entries are not automatically raw datasets. Missing checks are deliberately shown as **Not assessed**, not as failures or implicit approvals.
 
 See the [readiness assessment rubric and future verification protocol](docs/READINESS_METHOD.md). Researchers must verify original files, labels, reuse terms and cell-level independence before training and reporting benchmarks.
 
@@ -145,7 +161,7 @@ The [landing-page monitor snapshot](docs/link_status.json), dated **29 November 
 
 The [15-resource source-review register](docs/phase2_source_audit_2026-11-15.json) documents original-source claims and limitations. The separate [local file evidence register](docs/phase2_file_evidence_2026-11-15.json) records actual byte-level checks from connected storage. None of the original-provenance hashes has been matched to a publisher-hosted archive in this phase. The MagBridge local **staging** split differs from the officially published Zenodo split; do not treat them as interchangeable.
 
-**What counts as a completed raw-data audit:** obtain the canonical provider release with its version, recompute and compare its hashes, read original measurements and labels, establish cell and batch identities, verify any split-leakage claims, inspect the applicable data licence, and document task-specific reproducibility. For portals, code repositories and research papers, first identify which distinct underlying experimental dataset is being evaluated; the catalogue contains research **resources**, not 109 independent cohorts.
+**What counts as a completed raw-data audit:** obtain the canonical provider release with its version, recompute and compare its hashes, read original measurements and labels, establish cell and batch identities, verify any split-leakage claims, inspect the applicable data licence, and document task-specific reproducibility. For portals, code repositories and research papers, first identify which distinct underlying experimental dataset is being evaluated; the catalogue contains research **resources**, not 187 independent cohorts.
 
 Use the [Phase 2 audit protocol](docs/curation/PHASE2_AUDIT_PROTOCOL.md), `python scripts/audit_local_archive.py /path/to/permitted-original-file.zip` for local inventories, and validators:
 `python scripts/validate_phase2_source_audit.py`,
@@ -178,7 +194,7 @@ These validators check **audit consistency only**; they are not substitutes for 
 ## Metadata quality and research cautions
 
 1. **Original sources first.** Read the dataset owner's description, licence, documentation, and associated papers before using or redistributing data. Cite **the original dataset creators**.
-2. **Application labels are provisional.** The new application filter is based on information already present in the catalogue; it has **not** been independently verified for all 170 records. Uncertain end-uses are marked **Not specified**.
+2. **Application labels are provisional.** The new application filter is based on information already present in the catalogue; it has **not** been independently verified for all 187 records. Uncertain end-uses are marked **Not specified**.
 3. **Chemistry is not guessed.** An unknown cathode chemistry is not inferred merely from lithium-ion or from a battery product name.
 4. **Access is not guaranteed.** Links may lead to a paper, software repository or landing page rather than raw measurements. An accessible URL is not proof that a dataset can be downloaded or reused.
 5. **Synthetic data is identified as such.** For example, MagBridge-Battery is a synthetic research resource, not an experimental magnetometry recording.

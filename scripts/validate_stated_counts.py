@@ -88,6 +88,46 @@ else:
             errors.append(f"{f}: still cites the superseded v1.0.0 version DOI {stale}; "
                           "cite the concept DOI so the reference follows the newest archive.")
 
+# The README landing table states coverage figures and a validator count. Those are the
+# first numbers a visitor reads, so they are the worst ones to let rot -- and this file
+# has now found stale catalogue totals in the README three separate times, in places a
+# string-specific check did not cover. These are derived from the data every run.
+lic = sum(1 for d in records if d.get("license"))
+doi = sum(1 for d in records if d.get("doi"))
+paper = sum(1 for d in records if d.get("paper"))
+passports = len(json.loads((ROOT / "docs/readiness_passports.json").read_text(encoding="utf-8"))["passports"])
+gaps = sum(1 for d in records if not d.get("license"))
+checks = len(list((ROOT / "scripts").glob("validate_*.py"))) + 1  # + build_seo_pages --check
+
+for label, value in (("Licence recorded", lic), ("DOI recorded", doi),
+                     ("Linked publication", paper), ("Data Readiness Passport", passports)):
+    if f"| {label} | **{value} of {n}**" not in readme:
+        errors.append(f"README.md: the landing table does not state {label.lower()} as {value} of {n}.")
+if f"| Checked in CI | **{checks} validators**" not in readme:
+    errors.append(f"README.md: the landing table does not state {checks} validators.")
+if f"names all {gaps} records still missing one" not in readme:
+    errors.append(f"README.md: the landing text does not state {gaps} records missing a licence.")
+
+# A catch-all for the drift this check kept missing: a catalogue total written in front of
+# a noun that means "catalogue record". Per-dataset cell counts are a different thing and
+# are left alone, so the nouns are listed rather than guessed at.
+#
+# Two kinds of line are exempt, both deliberately narrow. A line carrying a date is a
+# historical statement, and history is allowed to report the total as it stood then --
+# "extended to all 109 records on 5 December 2026" is true and must not be rewritten to
+# 187. And the licence-gap sentence states a subset, not a total, and has its own check
+# directly above.
+DATED = re.compile(r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|September"
+                   r"|October|November|December) \d{4}\b")
+SUBSET = "records still missing one"
+COUNT_CLAIM = re.compile(r"\*{0,2}(\d{2,4})\*{0,2}\s+(records|resources|passports|cohorts"
+                         r"|indexed resources)\b")
+for line in readme.splitlines():
+    if DATED.search(line) or SUBSET in line:
+        continue
+    for num, noun in COUNT_CLAIM.findall(line):
+        if int(num) != n:
+            errors.append(f"README.md: says {num} {noun}; the catalogue holds {n}.")
 if errors:
     print(f"Stated counts disagree with the catalogue ({n} resources):")
     for e in errors:
