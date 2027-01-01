@@ -26,8 +26,6 @@ abstract: >-
 authors:
   - family-names: Gunasekar
     given-names: Sakthi Prabhu
-  - family-names: Rangarajan
-    given-names: Prasanna Kumar
 repository-code: "https://github.com/SakthiGs/IonSense-Battery-Datasets"
 url: "https://sakthigs.github.io/IonSense-Battery-Datasets/"
 keywords:
